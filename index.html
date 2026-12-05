@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nuts Away Level Editor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a focused workshop tool, friendly like the game it builds.
+   IDEA: the designer's workbench next to the phone — the board is the real game board.
+   PICTURE: the live 360x435 board with draggable pipe handles, nuts and gates.
+   COLOUR and TYPE: the game's lavender board, its six nut colours, violet accent; Nunito.
+   LAYOUT: levels | board | inspector; stacks under 980px. */
+:root{color-scheme:light dark;--bg:light-dark(#eceff6,#14121b);--panel:light-dark(#ffffff,#1e1b28);--line:light-dark(#dfe3ee,#2f2b3d);--ink:light-dark(#293148,#ecebf4);--mute:light-dark(#6b7489,#a19cb4);--acc:light-dark(#7056b8,#a58cf0);--accbg:light-dark(#ece6f8,#2c2640);--board:light-dark(#e9e0f4,#262033);--bad:light-dark(#b63b56,#ff8aa2);--warn:light-dark(#9a6510,#f2c36b);--ok:light-dark(#15805a,#5fd3a2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:10px;background:var(--accbg);color:var(--acc);font-weight:800;padding:8px 12px;min-height:36px}
+button:hover{filter:brightness(.97)}button:disabled{opacity:.4;cursor:default}button.primary{background:var(--acc);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input,select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:7px 9px;font-size:15px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px max(2vw,14px);background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand{font-weight:900;font-size:21px;letter-spacing:-.5px;margin-right:auto}.brand span{color:var(--acc)}.brand small{display:block;font-size:12px;color:var(--mute);font-weight:700;letter-spacing:0}
+.saved{font-size:12px;color:var(--mute);font-weight:700}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr) 360px;gap:14px;padding:14px max(2vw,14px) 28px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+h2{font-size:15px;margin:0 0 8px;font-weight:900}h3{font-size:13px;margin:14px 0 6px;color:var(--mute);font-weight:800}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+@media(max-width:980px){.wrap{grid-template-columns:minmax(0,1fr)}.levels{order:2}.inspect{order:3}}
+</style>
+<header class="top">
+  <div class="brand">Nuts <span>Away!</span> Level Editor<small>Edit, validate, solve and playtest levels · exports the Unity loader JSON</small></div>
+  <span class="saved" id="saved"></span>
+  <button id="undo" title="Undo (Ctrl+Z)">↶ Undo</button><button id="redo" title="Redo (Ctrl+Y)">↷ Redo</button>
+  <button id="importBtn">Import</button><button id="exportBtn" class="primary">Export JSON</button>
+</header>
+<main class="wrap">
+<style>
+.levels .list{display:flex;flex-direction:column;gap:4px;max-height:62vh;overflow:auto;margin:8px -4px 10px;padding:0 4px}
+.lv{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:6px;align-items:center;text-align:left;background:transparent;color:var(--ink);font-weight:700;padding:7px 8px;border-radius:10px;min-height:40px}
+.lv b{color:var(--mute);font-size:12px}.lv.on{background:var(--acc);color:#fff}.lv.on b,.lv.on i{color:#fff}
+.lv span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lv i{font-style:normal;font-size:11px;color:var(--mute)}
+.lv.bad span::after{content:' •';color:var(--bad)}
+</style>
+<section class="card levels" aria-label="Levels">
+  <h2>Levels</h2>
+  <div class="row"><button id="lvAdd">+ New</button><button id="lvDup">Duplicate</button><button id="lvUp" title="Move up">↑</button><button id="lvDown" title="Move down">↓</button><button id="lvDel">Delete</button></div>
+  <div class="list" id="lvList"></div>
+  <div class="row"><button id="resetAll">Reset to 25 originals</button></div>
+</section>
+<style>
+.stage{display:flex;flex-direction:column;gap:10px}
+.tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tools .on{background:var(--acc);color:#fff}.sep{width:1px;height:26px;background:var(--line);margin:0 4px}
+.sw{width:30px;height:30px;min-height:30px;padding:0;border-radius:9px;border:3px solid transparent}.sw.on{border-color:var(--ink)}
+.boardbox{background:var(--board);border-radius:18px;padding:10px;position:relative}
+#board{width:100%;max-height:72vh;display:block;touch-action:none;user-select:none}
+.hint{font-size:13px;color:var(--mute)}
+.playbar{display:none;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.box{--c:#aaa;width:84px;height:58px;border-radius:14px;border:5px solid var(--c);background:color-mix(in srgb,var(--c) 28%,white);display:grid;place-items:center;font-size:11px;font-weight:900;color:#353048}
+.box.empty{border-color:#b5a9ca;background:#ded5ec;opacity:.6}
+.holes{display:flex;gap:4px}.holes i{width:13px;height:13px;border-radius:50%;background:var(--c);opacity:.25}.holes i.f{opacity:1}
+.buf{display:flex;gap:5px}.buf i{width:30px;height:27px;border-radius:8px;border:2px solid #b6a7cb;background:#cabbde80}.buf i.f{background:var(--c);border-color:color-mix(in srgb,var(--c) 70%,#333)}
+.banner{position:absolute;inset:auto 10px 10px;background:var(--panel);border-radius:14px;padding:12px;text-align:center;font-weight:900;box-shadow:0 6px 20px #0003;display:none}
+.playing .playbar{display:flex}
+.refbar{display:none;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--mute);font-weight:700;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 10px}.refbar.show{display:flex}
+.refbar input[type=range]{width:110px;padding:0}.refbar .on{background:var(--acc);color:#fff}
+.boardbox.drop{outline:3px dashed var(--acc);outline-offset:-6px}
+.shapes{display:flex;gap:6px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px}.shapes[hidden]{display:none}
+.shp{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;padding:6px 8px;min-width:70px;background:var(--bg);color:var(--ink)}.shp svg{width:44px;height:36px}.shp.on{background:var(--acc);color:#fff}
+.tf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:6px}.tf button{min-height:32px;padding:4px;font-size:12px}
+kbd{font:700 12px ui-monospace,monospace;background:var(--bg);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 6px}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px;overflow:auto}
+</style>
+<section class="stage" aria-label="Board">
+  <div class="tools">
+    <button id="tSel" title="Select / move (V)">⬚ Select</button><button id="tDraw" title="Click points to draw a pipe (D)">✎ Points</button><button id="tPen" title="Freehand: drag to draw a smooth pipe (P)">〰 Freehand</button><button id="tShape" title="Pipe shape library (S)">◠ Shapes</button>
+    <label class="hint" title="Points tool makes smooth curves through the points"><input type="checkbox" id="smooth"> Smooth</label>
+    <span class="sep"></span><label class="hint"><input type="checkbox" id="snap" checked> Snap 5px</label><label class="hint" title="Snap to other pipes' points"><input type="checkbox" id="magnet" checked> Magnet</label><label class="hint"><input type="checkbox" id="grid" checked> Grid</label>
+    <span class="sep"></span><button class="mini" id="zOut" title="Zoom out (−)">−</button><button class="mini" id="zFit" title="Show whole board (0)">Fit</button><button class="mini" id="zIn" title="Zoom in (+)">+</button><button class="mini" id="helpBtn" title="All shortcuts (?)">?</button>
+    <span class="sep"></span><span class="hint">Nut colour</span><span class="row" id="brush"></span>
+    <span class="sep"></span><button id="refBtn" title="Add a reference image to trace (or drop / paste one on the board)">+ Reference image</button><input type="file" id="refFile" accept="image/*" hidden>
+    <span class="sep"></span><button id="playBtn" class="primary">▶ Playtest</button>
+  </div>
+  <div class="shapes" id="shapes" hidden></div>
+  <div class="playbar" id="playbar"></div>
+  <div class="boardbox" id="boardbox"><svg id="board" viewBox="0 0 360 435" aria-label="Level board"></svg><div class="banner" id="banner"></div></div>
+  <div class="refbar" id="refbar"></div>
+  <div class="hint" id="toolHint"></div>
+</section>
+<style>
+.inspect{display:flex;flex-direction:column;gap:12px}
+.field{display:flex;flex-direction:column;gap:3px;margin-bottom:8px;font-size:13px;color:var(--mute);font-weight:700}.field input,.field textarea{color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.stat{background:var(--bg);border-radius:10px;padding:6px;text-align:center;font-size:11px;color:var(--mute)}.stat b{display:block;font-size:18px;color:var(--ink)}
+.msgs{list-style:none;margin:8px 0 0;padding:0;font-size:13px}.msgs li{padding:3px 0}.msgs .e{color:var(--bad)}.msgs .w{color:var(--warn)}.msgs .o{color:var(--ok)}
+.chips{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0}
+.chip{display:flex;align-items:center;gap:2px;border-radius:9px;padding:3px 3px 3px 8px;color:#fff;font-size:12px;font-weight:900;text-shadow:0 1px 1px #0004}
+.chip button{background:#ffffff38;color:#fff;min-height:24px;padding:0 6px;border-radius:7px}
+.nut{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:6px;align-items:center;padding:5px;border-radius:10px}.nut.on{background:var(--accbg)}
+.nut b{font-size:12px;color:var(--mute);text-align:center}.mini{min-height:28px;padding:3px 7px;font-size:12px}
+.nut .sw{width:22px;height:22px;min-height:22px;border-width:2px;border-radius:6px}
+.seg{display:grid;grid-template-columns:22px 90px minmax(0,1fr) auto;gap:6px;align-items:center;font-size:12px;padding:3px 0}.seg code{color:var(--mute);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.lock{display:flex;gap:6px;align-items:center;font-size:13px;padding:3px 0}.lock input{width:62px}
+.err{color:var(--bad);font-size:12px;min-height:16px}
+</style>
+<aside class="inspect" id="inspect"></aside>
+</main>
+<style>
+.modal{position:fixed;inset:0;background:#1c142b88;display:none;align-items:center;justify-content:center;padding:16px;z-index:20}.modal.show{display:flex}
+.dlg{background:var(--panel);border-radius:18px;padding:18px;width:min(720px,100%);max-height:90vh;display:flex;flex-direction:column;gap:10px}
+.dlg textarea{width:100%;min-height:300px;font:12px/1.4 ui-monospace,Menlo,monospace;resize:vertical}
+</style>
+<div class="modal" id="modal"><div class="dlg" id="dlg"></div></div>
+<svg width="0" height="0" style="position:absolute"><path id="measure" d="M0 0"/></svg>
+<script type="application/json" id="seed">{"game":"Nuts Away","version":"Prototype 0.1","colors":["Cyan","Green","Pink","Orange","Purple","Red"],"rules":{"activeBoxes":2,"boxCapacity":3,"temporarySlots":5,"failAtSlots":5,"hiddenUnlockLevel":8,"lockUnlockLevel":16,"autoTransfer":true,"queuePolicy":"Earliest queued color different from other active box; wait if none","winPriority":"Failure first if fifth slot fills; otherwise win when all nuts are removed","lockProgress":"All successful rescues on any pipe; locks run in parallel","pathDirection":"SVG path from open end to stopper; no cross-pipe collision"},"levels":[{"id":1,"name":"First Steps","lesson":"Learn open ends and matching colors.","pipes":[{"id":1,"d":"M100 100 V320","nuts":[1,1],"hidden":[],"locks":[]},{"id":2,"d":"M180 100 V320","nuts":[0,0],"hidden":[],"locks":[]},{"id":3,"d":"M260 100 V320","nuts":[0,1],"hidden":[],"locks":[]}],"queue":[0,1],"totalNuts":6,"colorCount":2,"hiddenCount":0,"lockCount":0,"solution":[1,1,2,2,3,3],"verifiedPeakBuffer":0},{"id":2,"name":"Sideways","lesson":"Reverse removal direction.","pipes":[{"id":1,"d":"M50 120 H310","nuts":[0,1,1],"hidden":[],"locks":[]},{"id":2,"d":"M310 210 H50","nuts":[1,0,1],"hidden":[],"locks":[]},{"id":3,"d":"M50 300 H310","nuts":[1,1,0],"hidden":[],"locks":[]}],"queue":[0,1,1],"totalNuts":9,"colorCount":2,"hiddenCount":0,"lockCount":0,"solution":[1,1,1,2,2,2,3,3,3],"verifiedPeakBuffer":0},{"id":3,"name":"Color Choice","lesson":"Introduce unmatched nuts and the buffer.","pipes":[{"id":1,"d":"M50 100 H310","nuts":[0,1,0],"hidden":[],"locks":[]},{"id":2,"d":"M310 210 H110","nuts":[1,2,2],"hidden":[],"locks":[]},{"id":3,"d":"M50 320 H310","nuts":[2,0,1],"hidden":[],"locks":[]}],"queue":[2,0,1],"totalNuts":9,"colorCount":3,"hiddenCount":0,"lockCount":0,"solution":[1,3,3,1,1,2,2,2,3],"verifiedPeakBuffer":1},{"id":4,"name":"Staircase","lesson":"Choose the order across offset pipes.","pipes":[{"id":1,"d":"M45 85 H135 Q155 85 155 105 V160","nuts":[2,1,0],"hidden":[],"locks":[]},{"id":2,"d":"M125 185 H215 Q235 185 235 205 V260","nuts":[0,0,0],"hidden":[],"locks":[]},{"id":3,"d":"M195 285 H285 Q305 285 305 305 V360","nuts":[2,0,0],"hidden":[],"locks":[]},{"id":4,"d":"M55 250 V365 H140","nuts":[1,2,1],"hidden":[],"locks":[]}],"queue":[0,2,0,1],"totalNuts":12,"colorCount":3,"hiddenCount":0,"lockCount":0,"solution":[1,2,2,2,3,3,3,1,1,4,4,4],"verifiedPeakBuffer":1},{"id":5,"name":"Rainbow","lesson":"Follow curved pipes.","pipes":[{"id":1,"d":"M35 315 V205 A145 145 0 0 1 325 205 V315","nuts":[1,1,2,1,0],"hidden":[],"locks":[]},{"id":2,"d":"M80 315 V205 A100 100 0 0 1 280 205 V315","nuts":[0,2,1,1],"hidden":[],"locks":[]},{"id":3,"d":"M235 315 V205 A55 55 0 0 0 125 205 V315","nuts":[2,1,0],"hidden":[],"locks":[]}],"queue":[1,2,1,0],"totalNuts":12,"colorCount":3,"hiddenCount":0,"lockCount":0,"solution":[1,1,1,1,3,3,2,2,1,2,2,3],"verifiedPeakBuffer":1},{"id":6,"name":"Umbrella","lesson":"Balance long and short routes.","pipes":[{"id":1,"d":"M35 185 Q180 -20 325 185","nuts":[3,2,1,0,1],"hidden":[],"locks":[]},{"id":2,"d":"M80 185 Q180 55 280 185","nuts":[0,2,0,0],"hidden":[],"locks":[]},{"id":3,"d":"M180 205 V335 Q180 390 130 390 Q80 390 80 340","nuts":[0,3,3],"hidden":[],"locks":[]},{"id":4,"d":"M250 240 V365","nuts":[1,0,2],"hidden":[],"locks":[]}],"queue":[1,3,0,0,2],"totalNuts":15,"colorCount":4,"hiddenCount":0,"lockCount":0,"solution":[1,4,3,3,3,2,4,1,1,1,1,2,2,2,4],"verifiedPeakBuffer":1},{"id":7,"name":"Switchback","lesson":"Practice buffer management.","pipes":[{"id":1,"d":"M45 85 H315","nuts":[0,1,2,0],"hidden":[],"locks":[]},{"id":2,"d":"M315 170 H45","nuts":[1,0,3,3],"hidden":[],"locks":[]},{"id":3,"d":"M45 255 H315","nuts":[2,0,0,2],"hidden":[],"locks":[]},{"id":4,"d":"M315 340 H45","nuts":[3,1,0],"hidden":[],"locks":[]}],"queue":[2,1,0,0,3],"totalNuts":15,"colorCount":4,"hiddenCount":0,"lockCount":0,"solution":[2,3,1,1,1,4,4,1,2,3,3,3,2,2,4],"verifiedPeakBuffer":2},{"id":8,"name":"Mystery Nut","lesson":"NEW: A hidden nut reveals when removable.","pipes":[{"id":1,"d":"M45 110 H315","nuts":[1,2,0,2],"hidden":[1],"locks":[]},{"id":2,"d":"M315 220 H45","nuts":[1,1,1,1],"hidden":[],"locks":[]},{"id":3,"d":"M45 330 H315","nuts":[1,2,0,0],"hidden":[],"locks":[]}],"queue":[0,1,2,1],"totalNuts":12,"colorCount":3,"hiddenCount":1,"lockCount":0,"solution":[1,2,3,1,1,1,3,2,2,3,2,3],"verifiedPeakBuffer":0},{"id":9,"name":"Candy Hook","lesson":"Reveal hidden nuts on multiple pipes.","pipes":[{"id":1,"d":"M55 335 V125 Q55 65 115 65 Q175 65 175 125 V175","nuts":[0,2,3,1,0,3],"hidden":[2],"locks":[]},{"id":2,"d":"M305 335 V200 Q305 145 250 145 Q195 145 195 200 V265","nuts":[3,0,3,2,3],"hidden":[3],"locks":[]},{"id":3,"d":"M105 365 H270","nuts":[2,1,3,1],"hidden":[],"locks":[]}],"queue":[3,0,2,3,1],"totalNuts":15,"colorCount":4,"hiddenCount":2,"lockCount":0,"solution":[1,2,2,2,1,1,2,3,2,1,1,1,3,3,3],"verifiedPeakBuffer":1},{"id":10,"name":"Sailboat","lesson":"Use short pipes to reveal deeper colors.","pipes":[{"id":1,"d":"M150 65 L50 245 H150","nuts":[3,2,2,2,2],"hidden":[],"locks":[]},{"id":2,"d":"M210 75 L310 245 H210","nuts":[2,1,1,0,3],"hidden":[2,1],"locks":[]},{"id":3,"d":"M180 60 V215","nuts":[2,0,0],"hidden":[],"locks":[]},{"id":4,"d":"M45 278 Q80 365 180 365 Q280 365 315 278 H70","nuts":[3,0,0,1,0],"hidden":[1],"locks":[]}],"queue":[3,2,1,2,0,0],"totalNuts":18,"colorCount":4,"hiddenCount":3,"lockCount":0,"solution":[1,1,1,2,2,2,4,2,2,1,1,3,3,3,4,4,4,4],"verifiedPeakBuffer":1},{"id":11,"name":"Hourglass","lesson":"Manage opposite directions.","pipes":[{"id":1,"d":"M55 70 H305","nuts":[1,0,1,0],"hidden":[3],"locks":[]},{"id":2,"d":"M75 100 Q75 155 155 208 Q75 263 75 330","nuts":[1,1,2,3],"hidden":[3],"locks":[]},{"id":3,"d":"M285 330 Q285 263 205 208 Q285 155 285 100","nuts":[2,0,2,1],"hidden":[3],"locks":[]},{"id":4,"d":"M305 360 H55","nuts":[3,1,3,1],"hidden":[],"locks":[]},{"id":5,"d":"M145 280 H215","nuts":[1,1],"hidden":[],"locks":[]}],"queue":[1,0,1,1,3,2],"totalNuts":18,"colorCount":4,"hiddenCount":3,"lockCount":0,"solution":[1,1,1,2,1,2,5,5,2,3,3,2,4,4,4,4,3,3],"verifiedPeakBuffer":2},{"id":12,"name":"Flower","lesson":"Alternate independent branches.","pipes":[{"id":1,"d":"M158 160 Q55 145 62 85 Q80 40 142 80 L174 125","nuts":[0,1,1,0],"hidden":[],"locks":[]},{"id":2,"d":"M194 125 Q225 30 280 75 Q320 125 235 160","nuts":[0,1,2,3],"hidden":[3],"locks":[]},{"id":3,"d":"M225 180 Q300 195 268 245 Q225 275 193 215","nuts":[0,3,0,2],"hidden":[2],"locks":[]},{"id":4,"d":"M170 215 Q120 280 80 235 Q55 190 140 180","nuts":[2,3,1,0],"hidden":[2],"locks":[]},{"id":5,"d":"M180 255 V385","nuts":[1,1],"hidden":[1],"locks":[]}],"queue":[0,1,1,2,0,3],"totalNuts":18,"colorCount":4,"hiddenCount":4,"lockCount":0,"solution":[1,1,1,5,1,2,2,2,4,5,3,4,4,4,3,3,2,3],"verifiedPeakBuffer":2},{"id":13,"name":"Little Fish","lesson":"Plan around hidden information.","pipes":[{"id":1,"d":"M45 205 Q105 90 240 135 Q265 145 280 195","nuts":[3,1,0,2,1],"hidden":[],"locks":[]},{"id":2,"d":"M280 245 Q245 315 130 280 Q70 265 45 235","nuts":[2,3,1,0,3],"hidden":[4,2,1],"locks":[]},{"id":3,"d":"M295 195 L330 145 V285 L295 235","nuts":[0,1,1,2],"hidden":[2],"locks":[]},{"id":4,"d":"M115 180 H210","nuts":[2,1],"hidden":[],"locks":[]},{"id":5,"d":"M210 245 H115","nuts":[2,2],"hidden":[],"locks":[]}],"queue":[3,1,2,1,2,0],"totalNuts":18,"colorCount":4,"hiddenCount":4,"lockCount":0,"solution":[1,1,1,3,3,3,1,2,4,1,2,2,4,3,5,5,2,2],"verifiedPeakBuffer":2},{"id":14,"name":"Butterfly","lesson":"Balance five colors and multiple branches.","pipes":[{"id":1,"d":"M150 195 Q35 180 35 90 Q55 25 150 110 L155 165","nuts":[4,1,4,0,0],"hidden":[],"locks":[]},{"id":2,"d":"M210 195 Q325 180 325 90 Q305 25 210 110 L205 165","nuts":[1,1,3,1,2],"hidden":[4],"locks":[]},{"id":3,"d":"M150 230 Q30 230 55 325 Q90 380 150 285","nuts":[1,4,3,1],"hidden":[3,2,1],"locks":[]},{"id":4,"d":"M210 230 Q330 230 305 325 Q270 380 210 285","nuts":[2,0,3,1],"hidden":[],"locks":[]},{"id":5,"d":"M180 120 V335","nuts":[2,1,1],"hidden":[1],"locks":[]}],"queue":[0,1,2,3,1,1,4],"totalNuts":21,"colorCount":5,"hiddenCount":5,"lockCount":0,"solution":[2,2,3,4,4,5,2,2,2,4,3,3,3,4,5,5,1,1,1,1,1],"verifiedPeakBuffer":2},{"id":15,"name":"Spiral Lab","lesson":"Combine deep queues and hidden nuts.","pipes":[{"id":1,"d":"M45 190 C45 35 310 35 310 190 C310 295 95 300 95 190 C95 115 255 110 255 190","nuts":[0,4,1,0,3,3,4,3],"hidden":[5],"locks":[]},{"id":2,"d":"M205 190 C205 155 145 155 145 200 C145 245 235 245 235 205","nuts":[2,1,1,2],"hidden":[1],"locks":[]},{"id":3,"d":"M45 340 H315","nuts":[0,2,2,0,2],"hidden":[3],"locks":[]},{"id":4,"d":"M315 395 H45","nuts":[0,4,2,0],"hidden":[2,1],"locks":[]}],"queue":[2,1,0,2,3,0,4],"totalNuts":21,"colorCount":5,"hiddenCount":5,"lockCount":0,"solution":[2,2,2,2,1,1,1,1,3,3,1,1,3,1,1,3,3,4,4,4,4],"verifiedPeakBuffer":3},{"id":16,"name":"Unlock!","lesson":"NEW: Rescue three nuts anywhere to unlock the gate.","pipes":[{"id":1,"d":"M45 115 H315","nuts":[0,0,2,0],"hidden":[],"locks":[{"at":0,"count":3}]},{"id":2,"d":"M315 220 H45","nuts":[1,1,1,2],"hidden":[],"locks":[]},{"id":3,"d":"M45 325 H315","nuts":[2,2,2,2],"hidden":[],"locks":[]}],"queue":[0,1,2,2],"totalNuts":12,"colorCount":3,"hiddenCount":0,"lockCount":1,"solution":[2,2,2,1,1,1,2,3,3,3,1,3],"verifiedPeakBuffer":0},{"id":17,"name":"Bridge","lesson":"Unlock a blocked arch.","pipes":[{"id":1,"d":"M35 245 Q180 -30 325 245","nuts":[0,1,2,2,3,1],"hidden":[1],"locks":[{"at":1,"count":4}]},{"id":2,"d":"M70 275 V375 H135","nuts":[0,2,3],"hidden":[],"locks":[]},{"id":3,"d":"M180 245 V375","nuts":[2,2,3],"hidden":[],"locks":[]},{"id":4,"d":"M290 275 V375 H225","nuts":[0,0,1],"hidden":[2],"locks":[]},{"id":5,"d":"M125 210 H235","nuts":[0,0,2],"hidden":[],"locks":[]}],"queue":[3,0,0,2,1,2],"totalNuts":18,"colorCount":4,"hiddenCount":2,"lockCount":1,"solution":[1,2,4,4,5,5,2,2,3,1,1,4,1,1,1,3,3,5],"verifiedPeakBuffer":1},{"id":18,"name":"Rocket","lesson":"Combine hidden nuts and a lock.","pipes":[{"id":1,"d":"M125 115 L180 42 L235 115","nuts":[3,3,0,3],"hidden":[3,1],"locks":[]},{"id":2,"d":"M105 130 V305 L50 350 V265 L85 230","nuts":[3,3,3,1,2],"hidden":[1],"locks":[{"at":1,"count":4}]},{"id":3,"d":"M255 130 V305 L310 350 V265 L275 230","nuts":[2,3,1,1,3],"hidden":[],"locks":[]},{"id":4,"d":"M145 135 V300","nuts":[1,0,3],"hidden":[],"locks":[]},{"id":5,"d":"M215 300 V135","nuts":[2,0,1],"hidden":[],"locks":[]},{"id":6,"d":"M130 340 H230","nuts":[1],"hidden":[],"locks":[]}],"queue":[1,0,3,3,3,1,2],"totalNuts":21,"colorCount":4,"hiddenCount":3,"lockCount":1,"solution":[4,4,6,1,5,5,5,1,1,1,2,2,2,2,4,3,3,3,3,2,3],"verifiedPeakBuffer":2},{"id":19,"name":"Golden Key","lesson":"Manage two global countdowns.","pipes":[{"id":1,"d":"M145 70 A80 80 0 1 1 70 145 A80 80 0 0 1 120 75","nuts":[1,3,1,3,1,3],"hidden":[1,2],"locks":[{"at":2,"count":5}]},{"id":2,"d":"M175 145 H310 V230 H265 V195 H225","nuts":[2,1,1,0,3],"hidden":[],"locks":[{"at":0,"count":3}]},{"id":3,"d":"M65 280 H300","nuts":[0,3,3,0],"hidden":[1],"locks":[]},{"id":4,"d":"M300 355 H65","nuts":[2,2,1],"hidden":[],"locks":[]}],"queue":[3,2,3,0,1,1],"totalNuts":18,"colorCount":4,"hiddenCount":3,"lockCount":2,"solution":[4,4,3,2,3,3,3,2,2,2,1,1,1,1,1,1,2,4],"verifiedPeakBuffer":2},{"id":20,"name":"Mushroom","lesson":"Plan longer blocked sequences.","pipes":[{"id":1,"d":"M35 190 Q40 65 180 55 Q320 65 325 190 H60","nuts":[0,2,1,4,2,4,2],"hidden":[],"locks":[{"at":2,"count":6}]},{"id":2,"d":"M75 160 Q180 100 285 160","nuts":[1,4,2,4],"hidden":[1],"locks":[]},{"id":3,"d":"M135 220 Q140 300 105 365 H255 Q220 300 225 220","nuts":[4,0,2,0,3,1],"hidden":[1,4,3],"locks":[{"at":1,"count":4}]},{"id":4,"d":"M180 230 V335","nuts":[3,2,3],"hidden":[],"locks":[]},{"id":5,"d":"M65 230 H100","nuts":[4],"hidden":[],"locks":[]}],"queue":[2,0,2,4,3,4,1],"totalNuts":21,"colorCount":5,"hiddenCount":4,"lockCount":2,"solution":[1,1,2,3,3,3,3,2,2,2,3,4,4,4,5,1,1,1,1,1,3],"verifiedPeakBuffer":2},{"id":21,"name":"Cactus","lesson":"Use short routes to unlock long ones.","pipes":[{"id":1,"d":"M180 65 V360","nuts":[4,2,1,1,3],"hidden":[1],"locks":[{"at":2,"count":7}]},{"id":2,"d":"M65 120 V220 Q65 265 110 265 H145","nuts":[4,0,1,1],"hidden":[1,3],"locks":[]},{"id":3,"d":"M295 95 V185 Q295 235 250 235 H215","nuts":[1,2,2,1],"hidden":[1,3],"locks":[{"at":0,"count":4}]},{"id":4,"d":"M110 100 V195","nuts":[1,3],"hidden":[],"locks":[]},{"id":5,"d":"M250 70 V155","nuts":[0,1],"hidden":[],"locks":[]},{"id":6,"d":"M80 390 H280","nuts":[1,0,3,4],"hidden":[],"locks":[]}],"queue":[1,0,3,1,2,4,1],"totalNuts":21,"colorCount":5,"hiddenCount":5,"lockCount":2,"solution":[4,5,5,6,4,6,6,1,2,2,2,2,3,1,3,3,6,1,1,1,3],"verifiedPeakBuffer":2},{"id":22,"name":"Heart","lesson":"Manage hidden colors and two locks.","pipes":[{"id":1,"d":"M165 120 Q115 35 55 90 Q5 155 70 240 L165 350","nuts":[3,2,2,0,0,2],"hidden":[1,5,2],"locks":[{"at":2,"count":6}]},{"id":2,"d":"M195 120 Q245 35 305 90 Q355 155 290 240 L195 350","nuts":[3,4,2,3,2,1],"hidden":[3],"locks":[{"at":1,"count":5}]},{"id":3,"d":"M85 155 Q125 115 165 175","nuts":[0,1,1],"hidden":[],"locks":[]},{"id":4,"d":"M275 155 Q235 115 195 175","nuts":[3,4,0],"hidden":[],"locks":[]},{"id":5,"d":"M125 245 H235","nuts":[4,3,0],"hidden":[],"locks":[]},{"id":6,"d":"M145 380 H215","nuts":[0,2,3],"hidden":[2],"locks":[]}],"queue":[1,2,3,0,2,4,3,0],"totalNuts":24,"colorCount":5,"hiddenCount":5,"lockCount":2,"solution":[1,1,3,3,3,6,1,6,2,4,1,1,1,2,2,2,2,2,4,5,4,5,5,6],"verifiedPeakBuffer":3},{"id":23,"name":"Royal Crown","lesson":"Manage six colors and three gates.","pipes":[{"id":1,"d":"M40 110 L90 260 H270 L320 110","nuts":[3,5,5,5,2,5],"hidden":[4],"locks":[{"at":1,"count":5}]},{"id":2,"d":"M65 115 L130 185 L180 55 L230 185 L295 115","nuts":[1,1,0,5,1,1],"hidden":[5,2,4,1],"locks":[{"at":3,"count":9}]},{"id":3,"d":"M75 300 H285","nuts":[4,4,0,3],"hidden":[1],"locks":[]},{"id":4,"d":"M90 345 H270","nuts":[5,1,4],"hidden":[],"locks":[{"at":0,"count":3}]},{"id":5,"d":"M135 220 H225","nuts":[3,2,2],"hidden":[],"locks":[]},{"id":6,"d":"M135 390 H225","nuts":[0,1],"hidden":[],"locks":[]}],"queue":[5,2,3,1,1,4,5,0],"totalNuts":24,"colorCount":6,"hiddenCount":6,"lockCount":3,"solution":[1,2,5,5,5,1,1,1,1,2,3,3,3,3,1,4,4,4,2,2,2,2,6,6],"verifiedPeakBuffer":3},{"id":24,"name":"Night Owl","lesson":"Combine staggered countdowns and deep queues.","pipes":[{"id":1,"d":"M50 130 Q25 60 95 70 L135 105","nuts":[3,2,5],"hidden":[1],"locks":[]},{"id":2,"d":"M310 130 Q335 60 265 70 L225 105","nuts":[0,2,0],"hidden":[1],"locks":[]},{"id":3,"d":"M65 175 A53 53 0 1 1 118 228","nuts":[4,5,3,3],"hidden":[2,1],"locks":[{"at":1,"count":5}]},{"id":4,"d":"M295 175 A53 53 0 1 0 242 228","nuts":[5,2,4,3],"hidden":[3],"locks":[]},{"id":5,"d":"M45 235 Q55 355 160 385","nuts":[2,3,1,4],"hidden":[],"locks":[{"at":2,"count":9}]},{"id":6,"d":"M315 235 Q305 355 200 385","nuts":[3,1,0,0],"hidden":[1],"locks":[{"at":0,"count":7}]},{"id":7,"d":"M145 255 Q180 215 215 255 L180 310 L150 270","nuts":[2,2,0],"hidden":[2],"locks":[]},{"id":8,"d":"M120 335 H240","nuts":[0,1],"hidden":[],"locks":[]}],"queue":[0,2,5,0,1,2,3,3,4],"totalNuts":27,"colorCount":6,"hiddenCount":7,"lockCount":3,"solution":[2,2,2,8,4,5,7,6,6,6,6,7,7,8,5,5,4,1,1,1,3,3,3,3,4,4,5],"verifiedPeakBuffer":3},{"id":25,"name":"Grand Labyrinth","lesson":"Final challenge: both blockers and tight buffer management.","pipes":[{"id":1,"d":"M35 65 H325 V375 H35 V115","nuts":[3,4,5,5,0,3,1,2],"hidden":[2,3,6,5],"locks":[{"at":3,"count":10}]},{"id":2,"d":"M75 115 H285 V330 H75 V175","nuts":[1,4,4,4,3,3,2],"hidden":[6,3],"locks":[{"at":1,"count":6}]},{"id":3,"d":"M115 165 H245 V285 H115 V215","nuts":[5,4,3,4,3],"hidden":[2],"locks":[{"at":0,"count":4}]},{"id":4,"d":"M155 215 H205 V245 H155","nuts":[4,1,0],"hidden":[],"locks":[]},{"id":5,"d":"M45 410 H170","nuts":[3,3,0],"hidden":[1],"locks":[]},{"id":6,"d":"M315 410 H190","nuts":[2,3,4,4],"hidden":[],"locks":[]}],"queue":[3,4,3,1,4,4,2,3,0,5],"totalNuts":30,"colorCount":6,"hiddenCount":8,"lockCount":3,"solution":[1,1,4,5,5,1,2,2,4,2,1,1,1,1,2,2,2,1,2,6,6,6,6,3,3,3,3,3,4,5],"verifiedPeakBuffer":4}]}</script>
+<script>
+{
+const COLORS=['#0bbad1','#79bd25','#e94a83','#ffac25','#9562d9','#ed5750'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='nuts-away-editor-v1';
+const seed=JSON.parse($('seed').textContent);
+let pack,li=0,sel=-1,selNut=-1,tool='select',brush=0,mode='edit',draft=null,drag=null,hover=null;
+let undoStack=[],redoStack=[],solveResult=null,S=null,status='playing',hintPipe=-1,pathErr='';
+try{const s=localStorage.getItem(KEY);pack=s?JSON.parse(s):null}catch(e){pack=null}
+if(!pack||!Array.isArray(pack.levels)||!pack.levels.length)pack=JSON.parse(JSON.stringify(seed));
+const L=()=>pack.levels[li];
+const names=()=>pack.colors||['Cyan','Green','Pink','Orange','Purple','Red'];
+
+/* ---------- history + autosave ---------- */
+function snap(){undoStack.push(JSON.stringify(pack));if(undoStack.length>120)undoStack.shift();redoStack=[];solveResult=null}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(pack));$('saved').textContent='Saved in this browser'}catch(e){$('saved').textContent='Not saved (storage off) — export to keep'}}
+function restore(from,to){if(!from.length)return;to.push(JSON.stringify(pack));pack=JSON.parse(from.pop());li=Math.min(li,pack.levels.length-1);if(sel>=L().pipes.length)sel=-1;selNut=-1;solveResult=null;all()}
+
+/* ---------- SVG path model ---------- */
+function parseD(d){
+  const t=String(d).match(/[a-zA-Z]|[-+]?(?:\d*\.\d+|\d+\.?)(?:e[-+]?\d+)?/g)||[];let i=0,cmd='',cur=[0,0];const segs=[];
+  const n=()=>{if(i>=t.length||/[a-zA-Z]/.test(t[i]))throw Error('Missing number');return +t[i++]};
+  while(i<t.length){
+    if(/[a-zA-Z]/.test(t[i]))cmd=t[i++];
+    const rel=cmd!==cmd.toUpperCase(),C=cmd.toUpperCase(),o=rel?[...cur]:[0,0],P=()=>{const x=n(),y=n();return[o[0]+x,o[1]+y]};
+    if(C==='M'){const p=P();if(segs.length)throw Error('Only one M per pipe');segs.push({c:'M',p});cur=p;cmd=rel?'l':'L'}
+    else if(C==='L'){const p=P();segs.push({c:'L',p});cur=p}
+    else if(C==='H'){const p=[o[0]+n(),cur[1]];segs.push({c:'L',p});cur=p}
+    else if(C==='V'){const p=[cur[0],(rel?cur[1]:0)+n()];segs.push({c:'L',p});cur=p}
+    else if(C==='Q'){const q=P(),p=P();segs.push({c:'Q',q,p});cur=p}
+    else if(C==='C'){const a=P(),b=P(),p=P();segs.push({c:'C',a,b,p});cur=p}
+    else if(C==='A'){const rx=n(),ry=n(),r=n(),la=n(),sw=n(),p=P();segs.push({c:'A',rx,ry,r,la,sw,p});cur=p}
+    else if(C==='Z'){if(!segs.length)throw Error('Z without M');const p=[...segs[0].p];segs.push({c:'L',p});cur=p;cmd=''}
+    else throw Error('Unsupported command '+cmd);
+  }
+  if(!segs.length||segs[0].c!=='M')throw Error('Path must start with M');
+  if(segs.length<2)throw Error('Path needs at least 2 points');
+  return segs;
+}
+const f=v=>String(+(+v).toFixed(1));
+const xy=p=>f(p[0])+' '+f(p[1]);
+function toD(segs){return segs.map(s=>s.c==='M'||s.c==='L'?s.c+xy(s.p):s.c==='Q'?'Q'+xy(s.q)+' '+xy(s.p):s.c==='C'?'C'+xy(s.a)+' '+xy(s.b)+' '+xy(s.p):`A${f(s.rx)} ${f(s.ry)} ${f(s.r)} ${s.la?1:0} ${s.sw?1:0} ${xy(s.p)}`).join(' ')}
+function segsOf(p){try{return parseD(p.d)}catch(e){return null}}
+const M=$('measure');
+function geom(d){M.setAttribute('d',d);let len=0;try{len=M.getTotalLength()}catch(e){}
+  const pt=a=>{const q=M.getPointAtLength(Math.max(0,Math.min(len,a)));return[q.x,q.y]};
+  const ang=a=>{const u=pt(a-1.5),v=pt(a+1.5);return Math.atan2(v[1]-u[1],v[0]-u[0])*180/Math.PI};
+  return{len,pt,ang}}
+function nutPos(len,count,j){const m=Math.min(24,len*.2),sp=(len-2*m)/Math.max(1,count-1);return count===1?len/2:m+j*sp}
+const hasPos=p=>Array.isArray(p.pos)&&p.pos.length===p.nuts.length;
+/* distance (px) of nut j along the pipe: custom 'pos' (0..1 of the length) or the even spread */
+function nutAt(p,len,j){return hasPos(p)?Math.max(0,Math.min(1,p.pos[j]))*len:nutPos(len,p.nuts.length,j)}
+function lockAt(p,len,at){return at===0?Math.min(4,nutAt(p,len,0)*.5):(nutAt(p,len,at-1)+nutAt(p,len,at))/2}
+function ensurePos(p,len){if(!hasPos(p))p.pos=p.nuts.map((_,j)=>+(nutPos(len,p.nuts.length,j)/len).toFixed(4))}
+const GAP=18;
+
+/* ---------- game rules (same as the prototype / Unity) ---------- */
+const rescued=s=>s.heads.reduce((a,b)=>a+b,0);
+const eligible=(lv,s,i)=>s.heads[i]<lv.pipes[i].nuts.length&&(lv.pipes[i].locks||[]).every(l=>s.heads[i]<l.at||rescued(s)>=l.count);
+const initial=lv=>({heads:lv.pipes.map(()=>0),boxes:lv.queue.slice(0,2).map(c=>({c,n:0})).concat([{c:-1,n:0},{c:-1,n:0}]).slice(0,2),queue:lv.queue.slice(2),buffer:[]});
+function move(lv,s,i){const t={heads:[...s.heads],boxes:s.boxes.map(b=>({...b})),queue:[...s.queue],buffer:[...s.buffer]};
+  const c=lv.pipes[i].nuts[t.heads[i]++],b=t.boxes.find(b=>b.c===c);if(b)b.n++;else t.buffer.push(c);
+  let ch=true;while(ch){ch=false;for(let j=0;j<2;j++)if(t.boxes[j].c>=0&&t.boxes[j].n===3){t.boxes[j]={c:-1,n:0};ch=true}
+    for(let j=0;j<2;j++)if(t.boxes[j].c<0){const k=t.queue.findIndex(c=>c!==t.boxes[1-j].c);if(k>=0){const c=t.queue.splice(k,1)[0];let n=0;while(n<3&&t.buffer.includes(c)){t.buffer.splice(t.buffer.indexOf(c),1);n++}t.boxes[j]={c,n};ch=true}}}
+  return t}
+function solve(lv,from,limit=80000){const total=lv.pipes.reduce((a,p)=>a+p.nuts.length,0),seen=new Set();let nodes=0,peak=0;
+  function dfs(s,pk){if(s.buffer.length>=5)return null;if(rescued(s)===total){peak=pk;return[]}if(++nodes>limit)return null;
+    const key=s.heads.join(',')+'|'+s.boxes.map(b=>b.c+':'+b.n).join(',')+'|'+s.queue.join(',')+'|'+[...s.buffer].sort().join(',');if(seen.has(key))return null;seen.add(key);
+    const ch=lv.pipes.map((p,i)=>i).filter(i=>eligible(lv,s,i)).map(i=>[i,move(lv,s,i)]).sort((a,b)=>a[1].buffer.length-b[1].buffer.length);
+    for(const[i,t]of ch){const r=dfs(t,Math.max(pk,t.buffer.length));if(r)return[i,...r]}return null}
+  const r=dfs(from||initial(lv),0);return{path:r,nodes,peak,capped:nodes>limit}}
+
+/* ---------- validation ---------- */
+function counts(lv){const c={};lv.pipes.forEach(p=>p.nuts.forEach(n=>c[n]=(c[n]||0)+1));return c}
+function validate(lv){const out=[],c=counts(lv),q={};lv.queue.forEach(x=>q[x]=(q[x]||0)+1);
+  if(!lv.pipes.length)out.push(['e','No pipes yet']);
+  lv.pipes.forEach((p,i)=>{const sg=segsOf(p);if(!sg)out.push(['e',`Pipe ${i+1}: path does not parse`]);if(!p.nuts.length)out.push(['e',`Pipe ${i+1}: no nuts`]);
+    (p.locks||[]).forEach(l=>{if(l.at<0||l.at>=p.nuts.length)out.push(['e',`Pipe ${i+1}: lock at nut ${l.at} is outside 0–${p.nuts.length-1}`]);if(!(l.count>0))out.push(['e',`Pipe ${i+1}: lock count must be ≥ 1`])});
+    (p.hidden||[]).forEach(h=>{if(h>=p.nuts.length)out.push(['w',`Pipe ${i+1}: hidden index ${h} has no nut`])});
+    if(p.pos&&!hasPos(p))out.push(['w',`Pipe ${i+1}: custom positions don't match the nut count — using auto spacing`]);
+    if(sg){const g=geom(p.d),n=p.nuts.length;let sp=99;for(let j=1;j<n;j++)sp=Math.min(sp,nutAt(p,g.len,j)-nutAt(p,g.len,j-1));if(sp<16)out.push(['w',`Pipe ${i+1}: nuts only ${sp.toFixed(0)}px apart — space them out`]);
+      if(sg.some(s=>s.p[0]<8||s.p[0]>352||s.p[1]<8||s.p[1]>427))out.push(['w',`Pipe ${i+1}: point near/outside board edge`])}});
+  Object.keys(c).forEach(k=>{if(c[k]%3)out.push(['e',`${names()[k]}: ${c[k]} nuts, needs a multiple of 3`]);const need=Math.floor(c[k]/3);if((q[k]||0)!==need)out.push(['e',`Queue has ${q[k]||0} ${names()[k]} box(es), nuts need ${need}`])});
+  Object.keys(q).forEach(k=>{if(!c[k])out.push(['e',`Queue has ${names()[k]} but no ${names()[k]} nuts`])});
+  if(lv.queue.length>=2&&lv.queue[0]===lv.queue[1])out.push(['w','First two boxes have the same colour']);
+  return out}
+
+/* ---------- board ---------- */
+const board=$('board');
+let vb={x:0,y:0,w:360,h:435},Z=1,space=false,clip=null,shapeName='U',stroke=null;
+function applyVB(){Z=vb.w/360;board.setAttribute('viewBox',`${f(vb.x)} ${f(vb.y)} ${f(vb.w)} ${f(vb.h)}`)}
+function zoomAt(k,cx,cy){const w=Math.max(60,Math.min(720,vb.w*k)),r=w/vb.w;vb={x:cx-(cx-vb.x)*r,y:cy-(cy-vb.y)*r,w,h:w*435/360};applyVB();renderBoard()}
+function svgPt(e){const p=board.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const r=p.matrixTransform(board.getScreenCTM().inverse());return[r.x,r.y]}
+const snapV=v=>$('snap').checked?Math.round(v/5)*5:Math.round(v*10)/10;
+function nutSvg(x,y,a,color,cls,attrs,q){return `<g class="${cls}" transform="translate(${f(x)} ${f(y)})" ${attrs}><g transform="rotate(${f(a)})"><rect x="-14.5" y="-17" width="29" height="34" rx="8" fill="transparent"/><rect x="-11.5" y="-14" width="23" height="28" rx="6" fill="${color}" stroke="#48445a" stroke-opacity=".3" stroke-width="1.5"/><rect x="-8.5" y="-11" width="16" height="5" rx="2.5" fill="#fff" opacity=".36"/></g>${q?'<text y="5" text-anchor="middle" font-size="15" font-weight="900" fill="#fff" pointer-events="none">?</text>':''}</g>`}
+function renderBoard(){
+  const lv=L(),play=mode==='play';let h='<defs><linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#faf9ff"/><stop offset=".4" stop-color="#d4d3de"/><stop offset="1" stop-color="#868697"/></linearGradient></defs>';
+  const ref=refOf();if(ref&&ref.show&&(!play||ref.inPlay))h+=`<image href="${ref.src}" x="${f(ref.x)}" y="${f(ref.y)}" width="${f(ref.w*ref.s)}" height="${f(ref.h*ref.s)}" opacity="${ref.op}" preserveAspectRatio="none" pointer-events="none"/>`;
+  if($('grid').checked&&!play){h+='<g stroke="#7d6aa6" stroke-opacity=".12" stroke-width=".6">';for(let x=0;x<=360;x+=20)h+=`<line x1="${x}" y1="0" x2="${x}" y2="435"/>`;for(let y=0;y<=435;y+=20)h+=`<line x1="0" y1="${y}" x2="360" y2="${y}"/>`;h+='</g>'}
+  let pipes='',nuts='',gates='',handles='';
+  lv.pipes.forEach((p,i)=>{const sg=segsOf(p);if(!sg)return;const g=geom(p.d),a=g.pt(0),z=g.pt(g.len),on=i===sel&&!play;
+    pipes+=`<g data-pipe="${i}" style="cursor:${play?'default':'pointer'}"><path d="${esc(p.d)}" fill="none" stroke="transparent" stroke-width="22" stroke-linecap="round"/>`+
+      (on?`<path d="${esc(p.d)}" fill="none" stroke="var(--acc)" stroke-opacity=".35" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>`:'')+
+      `<path d="${esc(p.d)}" fill="none" stroke="#918d9c" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="${esc(p.d)}" fill="none" stroke="#d9d8e1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="${esc(p.d)}" fill="none" stroke="#8f8c9d" stroke-width="7" stroke-dasharray="1.1 5.2" stroke-opacity=".65"/>`+
+      `<circle cx="${f(a[0])}" cy="${f(a[1])}" r="6.5" fill="#e8ddf4" stroke="#7f72a3" stroke-width="1.7"/><g transform="translate(${f(z[0])} ${f(z[1])}) rotate(${f(g.ang(g.len))})"><rect x="-9" y="-11" width="18" height="22" rx="5" fill="url(#steel)" stroke="#868593" stroke-width="1.4"/></g>`+
+      `<text x="${f(a[0])}" y="${f(a[1]-10)}" text-anchor="middle" font-size="9" font-weight="900" fill="#827198">${i+1}</text></g>`;
+    const n=p.nuts.length,head=play?S.heads[i]:0;
+    for(let j=head;j<n;j++){const at=nutAt(p,g.len,j),pt=g.pt(at),hid=(p.hidden||[]).includes(j);
+      if(play){const ready=j===S.heads[i]&&eligible(lv,S,i),locked=(p.locks||[]).some(l=>j>=l.at&&rescued(S)<l.count),showHid=hid&&!ready;
+        nuts+=nutSvg(pt[0],pt[1],g.ang(at),showHid?'#77768d':COLORS[p.nuts[j]],'',`data-take="${i}" style="cursor:${ready?'pointer':'not-allowed'};opacity:${locked?.62:1}"`,showHid)+(ready&&hintPipe===i?`<circle cx="${f(pt[0])}" cy="${f(pt[1])}" r="19" fill="none" stroke="#ffd24d" stroke-width="3"/>`:'')}
+      else nuts+=nutSvg(pt[0],pt[1],g.ang(at),COLORS[p.nuts[j]]||'#999','',`data-nut="${i}:${j}" style="cursor:pointer"`,hid)+(i===sel&&j===selNut?`<circle cx="${f(pt[0])}" cy="${f(pt[1])}" r="20" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-dasharray="4 3"/>`:'')}
+    (p.locks||[]).forEach(l=>{const left=play?l.count-rescued(S):l.count;if(left<=0||l.at>=n)return;const at=lockAt(p,g.len,l.at),pt=g.pt(at);
+      gates+=`<g transform="translate(${f(pt[0])} ${f(pt[1])})" pointer-events="none"><g transform="rotate(${f(g.ang(at))})"><rect x="-8" y="-14" width="16" height="28" rx="4" fill="#b87a25" stroke="#80551a" stroke-width="1.2"/><rect x="-5" y="-12" width="4" height="24" rx="2" fill="#f9d977"/></g><rect x="-13" y="-22" width="26" height="23" rx="7" fill="#f6c158" stroke="#b17c24" stroke-width="1.5"/><text y="-6" text-anchor="middle" font-size="15" font-weight="900" fill="#633f12">${left}</text></g>`});
+    if(on){let prev=null;sg.forEach((s,k)=>{const ctl=s.c==='Q'?[['q',s.q]]:s.c==='C'?[['a',s.a],['b',s.b]]:[];
+      ctl.forEach(([kk,c],m)=>{const from=s.c==='C'&&m===1?s.p:prev;handles+=`<line x1="${f(from[0])}" y1="${f(from[1])}" x2="${f(c[0])}" y2="${f(c[1])}" stroke="var(--acc)" stroke-dasharray="3 3" pointer-events="none"/><rect data-h="${k}:${kk}" x="${f(c[0]-5*Z)}" y="${f(c[1]-5*Z)}" width="${f(10*Z)}" height="${f(10*Z)}" transform="rotate(45 ${f(c[0])} ${f(c[1])})" fill="#fff" stroke="var(--acc)" stroke-width="2" style="cursor:move"/>`});
+      if(k&&s.c==='L'){const m=[(prev[0]+s.p[0])/2,(prev[1]+s.p[1])/2];handles+=`<circle data-mid="${k}" cx="${f(m[0])}" cy="${f(m[1])}" r="${f(5*Z)}" fill="var(--acc)" fill-opacity=".55" stroke="#fff" stroke-width="${f(1.5*Z)}" style="cursor:grab"><title>Drag to curve · double-click to add a point</title></circle>`}
+      handles+=`<circle data-h="${k}:p" cx="${f(s.p[0])}" cy="${f(s.p[1])}" r="${f((k===0?7:6)*Z)}" fill="${k===0?'var(--acc)':'#fff'}" stroke="var(--acc)" stroke-width="${f(2.2*Z)}" style="cursor:move"/>`;prev=s.p})}});
+  if(!play)h+=`<rect x="0" y="0" width="360" height="435" fill="none" stroke="#7d6aa6" stroke-opacity=".45" stroke-width="${f(1.2*Z)}" stroke-dasharray="${f(6*Z)} ${f(4*Z)}" pointer-events="none"/>`;
+  if(stroke&&stroke.preview)handles+=`<path d="${esc(stroke.preview)}" fill="none" stroke="var(--acc)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".55" pointer-events="none"/>`;
+  if(draft&&draft.length){const pts=draft.concat(hover?[hover]:[]),d=$('smooth').checked&&pts.length>2?toD(smoothSegs(pts)):pts.map((p,k)=>(k?'L':'M')+xy(p)).join(' ');handles+=`<path d="${d}" fill="none" stroke="var(--acc)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".55"/>`+draft.map(p=>`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="${f(5*Z)}" fill="#fff" stroke="var(--acc)" stroke-width="${f(2*Z)}"/>`).join('')}
+  board.innerHTML=h+pipes+nuts+gates+handles;
+  board.style.cursor=play?'default':space?'grab':(tool==='draw'||tool==='pen'||tool==='shape')?'crosshair':refMove?'move':'default';
+}
+
+/* ---------- board input ---------- */
+board.addEventListener('pointerdown',e=>{
+  if(mode==='play'){const t=e.target.closest('[data-take]');if(t)take(+t.dataset.take);return}
+  const pos=svgPt(e);
+  if(space||e.button===1){e.preventDefault();drag={kind:'pan',cx:e.clientX,cy:e.clientY,vb:{...vb}};board.setPointerCapture(e.pointerId);return}
+  if(e.button===2)return;
+  const sp=placePt(pos,e,draft&&draft.length?draft[draft.length-1]:null);
+  if(tool==='draw'){draft=draft||[];const last=draft[draft.length-1];if(!last||last[0]!==sp[0]||last[1]!==sp[1])draft.push(sp);renderBoard();hintTool();return}
+  if(tool==='pen'){stroke={kind:'pen',pts:[pos]};board.setPointerCapture(e.pointerId);return}
+  if(tool==='shape'){stroke={kind:'shape',a:sp,b:sp};board.setPointerCapture(e.pointerId);updateShapePreview(e);return}
+  if(refMove&&refOf()){const r=refOf();drag={kind:'ref',start:pos,ox:r.x,oy:r.y,moved:false};board.setPointerCapture(e.pointerId);return}
+  if(nHeld&&tool==='select'){spawnNutAt(pos);return}
+  const mid=e.target.closest('[data-mid]');
+  if(mid){drag={kind:'mid',k:+mid.dataset.mid,before:JSON.stringify(pack),moved:false};board.setPointerCapture(e.pointerId);return}
+  const h=e.target.closest('[data-h]');
+  if(h){const[k,kk]=h.dataset.h.split(':');drag={kind:'h',k:+k,kk,before:JSON.stringify(pack),moved:false};board.setPointerCapture(e.pointerId);return}
+  const nEl=e.target.closest('[data-nut]');
+  if(nEl){const[i,j]=nEl.dataset.nut.split(':').map(Number);if(e.shiftKey){snap();L().pipes[i].nuts[j]=brush;persist();sel=i;selNut=j;all();return}
+    const changed=sel!==i||selNut!==j;sel=i;selNut=j;drag={kind:'nut',i,j,before:JSON.stringify(pack),moved:false};board.setPointerCapture(e.pointerId);if(changed)all();return}
+  const pEl=e.target.closest('[data-pipe]');
+  if(pEl&&e.altKey&&+pEl.dataset.pipe===sel){const hit=nearestOnPipe(L().pipes[sel],pos);if(hit&&hit.k>0)edit(()=>setSegType(L().pipes[sel],hit.k,hit.seg.c==='L'?'Q':'L'));return}
+  if(pEl){const i=+pEl.dataset.pipe;if(i!==sel){sel=i;selNut=-1;all()}drag={kind:'pipe',start:pos,orig:L().pipes[i].d,before:JSON.stringify(pack),moved:false};board.setPointerCapture(e.pointerId);return}
+  if(sel!==-1){sel=-1;selNut=-1;all()}
+});
+board.addEventListener('pointermove',e=>{
+  const pos=svgPt(e);
+  if(drag&&drag.kind==='pan'){const r=board.getBoundingClientRect(),k=drag.vb.w/r.width;vb={...drag.vb,x:drag.vb.x-(e.clientX-drag.cx)*k,y:drag.vb.y-(e.clientY-drag.cy)*k};applyVB();renderBoard();return}
+  if(stroke&&stroke.kind==='pen'){const l=stroke.pts[stroke.pts.length-1];if(Math.hypot(pos[0]-l[0],pos[1]-l[1])>1.5*Z){stroke.pts.push(pos);stroke.preview=stroke.pts.map((p,k)=>(k?'L':'M')+xy(p)).join(' ');renderBoard()}return}
+  if(stroke&&stroke.kind==='shape'){stroke.b=placePt(pos,e,null);updateShapePreview(e);renderBoard();return}
+  if(tool==='draw'&&draft){hover=placePt(pos,e,draft[draft.length-1]);renderBoard();return}
+  if(drag&&drag.kind==='ref'){const r=refOf();r.x=drag.ox+pos[0]-drag.start[0];r.y=drag.oy+pos[1]-drag.start[1];drag.moved=true;renderBoard();return}
+  if(!drag)return;const p=L().pipes[sel],sg=segsOf(p);if(!sg)return;
+  if(drag.kind==='nut'){const g=geom(p.d);let best=0,bd=1e9;for(let a=0;a<=g.len;a+=1.5){const q=g.pt(a),d=(q[0]-pos[0])**2+(q[1]-pos[1])**2;if(d<bd){bd=d;best=a}}
+    ensurePos(p,g.len);const j=drag.j,lo=j>0?p.pos[j-1]*g.len+GAP:GAP*.5,hi=j<p.nuts.length-1?p.pos[j+1]*g.len-GAP:g.len-GAP*.5;
+    p.pos[j]=+(Math.max(lo,Math.min(hi,best))/g.len).toFixed(4);drag.moved=true;renderBoard();return}
+  if(drag.kind==='mid'){const s=sg[drag.k],a=sg[drag.k-1].p,z=s.p,m=[snapV(pos[0]),snapV(pos[1])];
+    // quadratic through the cursor at t=0.5: q = 2m - (a+z)/2
+    sg[drag.k]={c:'Q',q:[2*m[0]-(a[0]+z[0])/2,2*m[1]-(a[1]+z[1])/2],p:z};p.d=toD(sg)}
+  else if(drag.kind==='h'){const s=sg[drag.k],from=drag.kk==='p'&&drag.k>0?sg[drag.k-1].p:null;s[drag.kk]=drag.kk==='p'?placePt(pos,e,from,[sel,drag.k]):[snapV(pos[0]),snapV(pos[1])];p.d=toD(sg)}
+  else{const o=parseD(drag.orig),dx=snapV(pos[0]-drag.start[0]),dy=snapV(pos[1]-drag.start[1]);o.forEach(s=>['p','q','a','b'].forEach(k=>{if(s[k])s[k]=[s[k][0]+dx,s[k][1]+dy]}));p.d=toD(o)}
+  drag.moved=true;renderBoard();
+});
+const endDrag=e=>{if(stroke){finishStroke(e);return}if(!drag)return;if(drag.kind==='pan'){drag=null;return}if(drag.kind==='ref'){drag=null;saveRefs();return}if(drag.moved){undoStack.push(drag.before);redoStack=[];solveResult=null;persist();renderInspector();renderLevels()}drag=null};
+board.addEventListener('pointerup',endDrag);board.addEventListener('pointercancel',endDrag);
+board.addEventListener('dblclick',e=>{if(tool==='draw'){finishDraft();return}
+  if(mode!=='edit'||sel<0)return;const p=L().pipes[sel];  // pointer capture makes the board the target: hit-test by distance instead
+  const hit=nearestOnPipe(p,svgPt(e));if(hit)edit(()=>{insertAt(p,hit);selNut=-1})});
+/* point on a segment at parameter t (segment from a) */
+function segAt(s,a,t){const u=1-t;
+  if(s.c==='Q')return[u*u*a[0]+2*u*t*s.q[0]+t*t*s.p[0],u*u*a[1]+2*u*t*s.q[1]+t*t*s.p[1]];
+  if(s.c==='C')return[u*u*u*a[0]+3*u*u*t*s.a[0]+3*u*t*t*s.b[0]+t*t*t*s.p[0],u*u*u*a[1]+3*u*u*t*s.a[1]+3*u*t*t*s.b[1]+t*t*t*s.p[1]];
+  if(s.c==='A'){M.setAttribute('d',toD([{c:'M',p:a},s]));const l=M.getTotalLength(),q=M.getPointAtLength(l*t);return[q.x,q.y]}
+  return[a[0]+(s.p[0]-a[0])*t,a[1]+(s.p[1]-a[1])*t]}
+function nearestOnPipe(p,pos){const sg=segsOf(p);if(!sg)return null;let best=null;
+  for(let k=1;k<sg.length;k++)for(let i=0;i<=60;i++){const t=i/60,q=segAt(sg[k],sg[k-1].p,t),d=Math.hypot(q[0]-pos[0],q[1]-pos[1]);if(!best||d<best.d)best={k,t,d,q,seg:sg[k]}}
+  return best&&best.d<16?best:null}
+function insertAt(p,hit){const sg=parseD(p.d),k=hit.k,s=sg[k],a=sg[k-1].p,t=Math.min(.95,Math.max(.05,hit.t)),lerp=(x,y)=>[x[0]+(y[0]-x[0])*t,x[1]+(y[1]-x[1])*t];
+  let parts;
+  if(s.c==='Q'){const ab=lerp(a,s.q),bc=lerp(s.q,s.p),m=lerp(ab,bc);parts=[{c:'Q',q:ab,p:m},{c:'Q',q:bc,p:s.p}]}
+  else if(s.c==='C'){const p01=lerp(a,s.a),p12=lerp(s.a,s.b),p23=lerp(s.b,s.p),p012=lerp(p01,p12),p123=lerp(p12,p23),m=lerp(p012,p123);parts=[{c:'C',a:p01,b:p012,p:m},{c:'C',a:p123,b:p23,p:s.p}]}
+  else{const m=s.c==='A'?hit.q:lerp(a,s.p);parts=s.c==='A'?[{...s,p:m},{...s,p:s.p}]:[{c:'L',p:m},{c:'L',p:s.p}]}
+  parts[0].p=[snapV(parts[0].p[0]),snapV(parts[0].p[1])];sg.splice(k,1,...parts);p.d=toD(sg)}
+/* ---------- reference image (per level, kept in this browser, never exported) ---------- */
+const REFKEY='nuts-away-editor-refs-v1';let refs={},refMove=false;
+try{refs=JSON.parse(localStorage.getItem(REFKEY)||'{}')||{}}catch(e){refs={}}
+const uid=lv=>lv._uid||(lv._uid=Math.random().toString(36).slice(2,10));
+const refOf=()=>refs[uid(L())];
+function saveRefs(){try{localStorage.setItem(REFKEY,JSON.stringify(refs))}catch(e){$('saved').textContent='Reference image too big to keep after reload'}}
+function loadRefFile(file){if(!file||!file.type.startsWith('image/'))return;const rd=new FileReader();rd.onload=()=>{const img=new Image();img.onload=()=>{
+  // shrink big screenshots so they fit in browser storage
+  const maxSide=1100,k=Math.min(1,maxSide/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  const src=c.toDataURL('image/jpeg',.85),fit=Math.min(360/c.width,435/c.height),w=c.width*fit,h=c.height*fit;
+  refs[uid(L())]={src,w,h,s:1,x:(360-w)/2,y:(435-h)/2,op:.5,show:true,inPlay:false};persist();saveRefs();renderRefbar();renderBoard()};img.src=rd.result};rd.readAsDataURL(file)}
+function renderRefbar(){const r=refOf(),bar=$('refbar');bar.classList.toggle('show',!!r&&mode==='edit');if(!r){bar.innerHTML='';refMove=false;return}
+  bar.innerHTML=`<span>Reference</span><label><input type="checkbox" id="rShow" ${r.show?'checked':''}> Show</label>
+  <label>Opacity <input type="range" id="rOp" min="0.05" max="1" step="0.05" value="${r.op}"></label>
+  <label>Size <input type="range" id="rSc" min="0.2" max="3" step="0.01" value="${r.s}"></label>
+  <button class="mini ${refMove?'on':''}" id="rMove" title="Drag the image on the board">✥ Move image</button><button class="mini" id="rFit">Fit board</button>
+  <label><input type="checkbox" id="rPlay" ${r.inPlay?'checked':''}> In playtest</label><button class="mini primary" id="rDetect" title="Find pipes, nuts and stoppers in the image">✦ Build level from image</button><button class="mini" id="rRep">Replace</button><button class="mini" id="rDel">Remove</button>`;
+  $('rShow').onchange=e=>{r.show=e.target.checked;saveRefs();renderBoard()};$('rPlay').onchange=e=>{r.inPlay=e.target.checked;saveRefs()};
+  $('rOp').oninput=e=>{r.op=+e.target.value;renderBoard()};$('rOp').onchange=saveRefs;
+  $('rSc').oninput=e=>{const cx=r.x+r.w*r.s/2,cy=r.y+r.h*r.s/2;r.s=+e.target.value;r.x=cx-r.w*r.s/2;r.y=cy-r.h*r.s/2;renderBoard()};$('rSc').onchange=saveRefs;
+  $('rMove').onclick=()=>{refMove=!refMove;renderRefbar();renderBoard();hintTool()};
+  $('rFit').onclick=()=>{r.s=1;r.x=(360-r.w)/2;r.y=(435-r.h)/2;saveRefs();renderRefbar();renderBoard()};
+  $('rRep').onclick=()=>$('refFile').click();$('rDetect').onclick=openDetect;
+  $('rDel').onclick=()=>{delete refs[uid(L())];refMove=false;saveRefs();renderRefbar();renderBoard()}}
+$('refBtn').onclick=()=>$('refFile').click();
+$('refFile').onchange=e=>{loadRefFile(e.target.files[0]);e.target.value=''};
+const bbx=$('boardbox');
+bbx.addEventListener('dragover',e=>{if([...e.dataTransfer.types].includes('Files')){e.preventDefault();bbx.classList.add('drop')}});
+bbx.addEventListener('dragleave',()=>bbx.classList.remove('drop'));
+bbx.addEventListener('drop',e=>{e.preventDefault();bbx.classList.remove('drop');loadRefFile(e.dataTransfer.files[0])});
+document.addEventListener('paste',e=>{if(e.target.closest('input,textarea')||mode!=='edit')return;const it=[...(e.clipboardData?.items||[])].find(i=>i.type.startsWith('image/'));if(it){e.preventDefault();loadRefFile(it.getAsFile())}});
+
+/* ---------- build a level from the reference image ---------- */
+function rgbHsv(r,g,b){const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;let h=0;if(d){if(mx===r)h=((g-b)/d)%6;else if(mx===g)h=(b-r)/d+2;else h=(r-g)/d+4;h*=60;if(h<0)h+=360}return[h,mx?d/mx:0,mx/255]}
+const PAL_HUE=COLORS.map(c=>{const n=parseInt(c.slice(1),16);return rgbHsv(n>>16,(n>>8)&255,n&255)[0]});
+function nearestColor(h){let best=0,bd=999;PAL_HUE.forEach((ph,i)=>{let d=Math.abs(h-ph);d=Math.min(d,360-d);if(d<bd){bd=d;best=i}});return best}
+function loadImg(src){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src})}
+async function detectLevel(ref,opt){
+  const img=await loadImg(ref.src),k=Math.min(1,560/Math.max(img.width,img.height)),W=Math.round(img.width*k),H=Math.round(img.height*k);
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const cx=cv.getContext('2d');cx.drawImage(img,0,0,W,H);const px=cx.getImageData(0,0,W,H).data;
+  const N=W*H,cls=new Uint8Array(N),hue=new Float32Array(N);
+  // background = most common colour
+  const hist=new Map();for(let i=0;i<N;i+=7){const key=(px[i*4]>>3)<<10|(px[i*4+1]>>3)<<5|(px[i*4+2]>>3);hist.set(key,(hist.get(key)||0)+1)}
+  let bgKey=0,bgN=0;hist.forEach((v,kk)=>{if(v>bgN){bgN=v;bgKey=kk}});const bg=[(bgKey>>10)*8+4,((bgKey>>5)&31)*8+4,(bgKey&31)*8+4];
+  const tol=opt.tol;   // lowest saturation that still counts as pipe
+  for(let i=0;i<N;i++){const r=px[i*4],g=px[i*4+1],b=px[i*4+2],[h,s,v]=rgbHsv(r,g,b);hue[i]=h;
+    if(h>=18&&h<=62&&s>tol&&s<0.55&&v>0.55)cls[i]=1;                       // 1 pipe: light wood / cream / metal tint
+    else if(h>=8&&h<=32&&s>=0.55&&v>0.45&&v<0.93)cls[i]=3;                    // 3 stopper: brown-orange block
+    else if(s>0.42&&v>0.3)cls[i]=2}                                         // 2 nut: any strong colour
+  // stoppers are blocks: keep as stopper only big compact blobs; small ones become nut pixels
+  const comp=(test)=>{const lab=new Int32Array(N).fill(-1),out=[];for(let i=0;i<N;i++){if(lab[i]>=0||!test(i))continue;const q=[i],c={px:[],id:out.length};lab[i]=c.id;
+    while(q.length){const j=q.pop();c.px.push(j);const x=j%W,y=(j/W)|0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const X=x+dx,Y=y+dy;if(X<0||Y<0||X>=W||Y>=H)continue;const n=Y*W+X;if(lab[n]<0&&test(n)){lab[n]=c.id;q.push(n)}}}out.push(c)}return{lab,out}};
+  const minBlob=Math.max(12,W*H/9000);
+  const stoppers=comp(i=>cls[i]===3).out.filter(c=>c.px.length>minBlob).map(c=>{let sx=0,sy=0;c.px.forEach(j=>{sx+=j%W;sy+=(j/W)|0});return[sx/c.px.length,sy/c.px.length,Math.sqrt(c.px.length)]});
+  const nutsC=comp(i=>cls[i]===2).out.filter(c=>c.px.length>minBlob).map(c=>{let sx=0,sy=0;const vote=new Array(COLORS.length).fill(0);c.px.forEach(j=>{sx+=j%W;sy+=(j/W)|0;vote[nearestColor(hue[j])]++});
+    return{x:sx/c.px.length,y:sy/c.px.length,c:vote.indexOf(Math.max(...vote)),r:Math.sqrt(c.px.length/Math.PI)}});
+  // pipe mask = pipe pixels + nut pixels (nuts cover the pipe), keep components that contain real pipe pixels
+  let mask=new Uint8Array(N);for(let i=0;i<N;i++)mask[i]=cls[i]===1||cls[i]===2?1:0;
+  const close=(m,r)=>{const dil=new Uint8Array(N),ero=new Uint8Array(N);for(let y=0;y<H;y++)for(let x=0;x<W;x++){let on=0;for(let dy=-r;dy<=r&&!on;dy++)for(let dx=-r;dx<=r;dx++){const X=x+dx,Y=y+dy;if(X>=0&&Y>=0&&X<W&&Y<H&&m[Y*W+X]){on=1;break}}dil[y*W+x]=on}
+    for(let y=0;y<H;y++)for(let x=0;x<W;x++){let on=1;for(let dy=-r;dy<=r&&on;dy++)for(let dx=-r;dx<=r;dx++){const X=x+dx,Y=y+dy;if(X<0||Y<0||X>=W||Y>=H||!dil[Y*W+X]){on=0;break}}ero[y*W+x]=on}return ero};
+  mask=close(mask,1);
+  const mc=comp(i=>mask[i]===1);mc.out.forEach(c=>{const pipePx=c.px.filter(j=>cls[j]===1).length;if(pipePx<W*0.15||c.px.length<W*0.25)c.px.forEach(j=>mask[j]=0)});
+  // Zhang-Suen thinning
+  const sk=mask.slice(),nb=(i,x,y)=>[y>0?sk[i-W]:0,y>0&&x<W-1?sk[i-W+1]:0,x<W-1?sk[i+1]:0,y<H-1&&x<W-1?sk[i+W+1]:0,y<H-1?sk[i+W]:0,y<H-1&&x>0?sk[i+W-1]:0,x>0?sk[i-1]:0,y>0&&x>0?sk[i-W-1]:0];
+  for(let it=0,ch=1;ch&&it<80;it++){ch=0;for(const step of[0,1]){const del=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if(!sk[i])continue;const p=nb(i,x,y),B=p.reduce((a,b)=>a+b,0);if(B<2||B>6)continue;
+      let A=0;for(let k2=0;k2<8;k2++)if(!p[k2]&&p[(k2+1)%8])A++;if(A!==1)continue;
+      if(step===0?(p[0]*p[2]*p[4]===0&&p[2]*p[4]*p[6]===0):(p[0]*p[2]*p[6]===0&&p[0]*p[4]*p[6]===0))del.push(i)}del.forEach(i=>sk[i]=0);if(del.length)ch=1}}
+  // skeleton graph
+  const on=i=>sk[i]===1,nbrs=i=>{const x=i%W,y=(i/W)|0,r=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const X=x+dx,Y=y+dy;if(X>=0&&Y>=0&&X<W&&Y<H&&on(Y*W+X))r.push(Y*W+X)}return r};
+  const deg=i=>nbrs(i).length,isNode=i=>deg(i)!==2;
+  // walk edges between node pixels
+  let edges=[];const used=new Set(),ek=(a,b)=>a<b?a+','+b:b+','+a;
+  for(let i=0;i<N;i++){if(!on(i)||!isNode(i))continue;for(const n of nbrs(i)){if(used.has(ek(i,n)))continue;const path=[i,n];used.add(ek(i,n));let prev=i,cur=n;
+      while(!isNode(cur)){const nx=nbrs(cur).find(m=>m!==prev&&!used.has(ek(cur,m)));if(nx===undefined)break;used.add(ek(cur,nx));path.push(nx);prev=cur;cur=nx}edges.push(path)}}
+  // closed loops without nodes
+  for(let i=0;i<N;i++){if(!on(i))continue;const nn=nbrs(i);if(nn.length!==2||nn.every(n=>used.has(ek(i,n))))continue;const path=[i];let prev=-1,cur=i;
+    do{const nx=nbrs(cur).find(m=>m!==prev&&!used.has(ek(cur,m)));if(nx===undefined)break;used.add(ek(cur,nx));path.push(nx);prev=cur;cur=nx}while(cur!==i);edges.push(path)}
+  // node clusters (junction pixels within 3px are one node)
+  const nodeId=new Map();let nid=0;const P=i=>[i%W,(i/W)|0];
+  const nodeOf=i=>{if(nodeId.has(i))return nodeId.get(i);const[x,y]=P(i);for(const[j,id]of nodeId){const[a,b]=P(j);if(Math.abs(a-x)<=3&&Math.abs(b-y)<=3&&deg(j)>2&&deg(i)>2){nodeId.set(i,id);return id}}nodeId.set(i,nid);return nid++};
+  edges=edges.filter(e=>e.length>1).map(e=>({px:e,a:nodeOf(e[0]),b:nodeOf(e[e.length-1])}));
+  // prune short spurs (nut blobs make little side branches), a few passes
+  const dir0=(e,side)=>{const p=side?e.px.slice().reverse():e.px,m=Math.min(p.length-1,8),A=P(p[0]),B=P(p[m]);const l=Math.hypot(B[0]-A[0],B[1]-A[1])||1;return[(B[0]-A[0])/l,(B[1]-A[1])/l]};
+  const spur=opt.spur;for(let pass=0;pass<4;pass++){const cnt=new Map();edges.forEach(e=>{cnt.set(e.a,(cnt.get(e.a)||0)+1);cnt.set(e.b,(cnt.get(e.b)||0)+1)});
+    const before=edges.length;edges=edges.filter(e=>{const dead=(cnt.get(e.a)===1&&cnt.get(e.b)>2)||(cnt.get(e.b)===1&&cnt.get(e.a)>2);if(!dead||e.px.length>=spur*2)return true;
+      // a pipe tip continues another edge straight through the junction; a nut blob's side branch sticks out sideways
+      const node=cnt.get(e.a)===1?e.b:e.a,side=node===e.a?0:1,u=dir0(e,side);
+      const straight=edges.some(o=>o!==e&&(o.a===node||o.b===node)&&[0,1].some(sd=>(sd?o.b:o.a)===node&&(()=>{const v=dir0(o,sd);return u[0]*v[0]+u[1]*v[1]<-0.8})()));
+      return straight&&e.px.length>=4});if(edges.length===before)break}
+  edges=edges.filter(e=>e.px.length>2||e.a!==e.b);
+  // two pipes crossing at an angle thin into two junctions joined by a short bridge: merge them into one crossing
+  {const deg2=new Map();edges.forEach(e=>{deg2.set(e.a,(deg2.get(e.a)||0)+1);deg2.set(e.b,(deg2.get(e.b)||0)+1)});
+   const par=new Map(),find=x=>{while(par.has(x))x=par.get(x);return x};
+   edges.forEach(e=>{if(e.a!==e.b&&e.px.length<opt.bridge&&deg2.get(e.a)>2&&deg2.get(e.b)>2){const A=find(e.a),B=find(e.b);if(A!==B){par.set(B,A);e.drop=true}}});
+   edges=edges.filter(e=>!e.drop).map(e=>({px:e.px,a:find(e.a),b:find(e.b)}))}
+  // pair edges at each node: straightest continuation (crossings pass through)
+  const at=new Map();edges.forEach((e,k)=>{[[e.a,0],[e.b,1]].forEach(([n,side])=>{if(!at.has(n))at.set(n,[]);at.get(n).push({k,side})})});
+  const dirOut=(e,side)=>{const p=side?e.px.slice().reverse():e.px,m=Math.min(p.length-1,8),a=P(p[0]),b=P(p[m]);const l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return[(b[0]-a[0])/l,(b[1]-a[1])/l]};
+  const link=new Map();
+  at.forEach(list=>{if(list.length<2)return;const cand=[];for(let i=0;i<list.length;i++)for(let j=i+1;j<list.length;j++){if(list[i].k===list[j].k)continue;const u=dirOut(edges[list[i].k],list[i].side),v=dirOut(edges[list[j].k],list[j].side);cand.push([u[0]*v[0]+u[1]*v[1],i,j])}
+    cand.sort((a,b)=>a[0]-b[0]);const taken=new Set();for(const[dot,i,j]of cand){if(dot>-0.35||taken.has(i)||taken.has(j))continue;taken.add(i);taken.add(j);const A=list[i],B=list[j];link.set(A.k+':'+A.side,B);link.set(B.k+':'+B.side,A)}});
+  // chain edges into polylines
+  const done=new Set(),lines=[];
+  const chainFrom=(k,side)=>{const pts=[];let cur={k,side};while(cur&&!done.has(cur.k)){done.add(cur.k);const e=edges[cur.k],seq=cur.side?e.px.slice().reverse():e.px;seq.forEach(j=>pts.push(P(j)));cur=link.get(cur.k+':'+(1-cur.side))}return pts};
+  edges.forEach((e,k)=>{if(done.has(k))return;for(const side of[0,1])if(!link.has(k+':'+side)){lines.push(chainFrom(k,side));return}});
+  edges.forEach((e,k)=>{if(!done.has(k))lines.push(chainFrom(k,0))});
+  // to board space
+  const toB=([x,y])=>[ref.x+x/W*ref.w*ref.s,ref.y+y/H*ref.h*ref.s],sc=ref.w*ref.s/W;
+  let paths=lines.filter(l=>l.length*sc>opt.minLen).map(l=>l.map(toB));
+  let nutsB=nutsC.map(n=>({...n,p:toB([n.x,n.y]),r:n.r*sc})),stopB=stoppers.map(s=>({p:toB([s[0],s[1]]),r:s[2]*sc}));
+  if(!paths.length)return{error:'No pipes found — try a lower/higher sensitivity, or crop the image closer to the puzzle.'};
+  if(opt.fit){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;paths.flat().forEach(([x,y])=>{x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)});
+    const s2=Math.min(300/Math.max(1,x1-x0),360/Math.max(1,y1-y0)),ox=180-(x0+x1)/2*s2,oy=217.5-(y0+y1)/2*s2,T=([x,y])=>[x*s2+ox,y*s2+oy];
+    paths=paths.map(l=>l.map(T));nutsB.forEach(n=>{n.p=T(n.p);n.r*=s2});stopB.forEach(s=>{s.p=T(s.p);s.r*=s2})}
+  // simplify + build pipes
+  const rdp=(pts,eps)=>{if(pts.length<3)return pts;let dm=0,id=0;const[a,b]=[pts[0],pts[pts.length-1]],L2=Math.hypot(b[0]-a[0],b[1]-a[1])||1;
+    for(let i=1;i<pts.length-1;i++){const d=Math.abs((b[1]-a[1])*pts[i][0]-(b[0]-a[0])*pts[i][1]+b[0]*a[1]-b[1]*a[0])/L2;if(d>dm){dm=d;id=i}}
+    return dm>eps?rdp(pts.slice(0,id+1),eps).slice(0,-1).concat(rdp(pts.slice(id),eps)):[a,b]};
+  const pipes=[];let flipped=0,noStop=0;
+  paths.forEach(pl=>{let pts=rdp(pl,1.6).map(([x,y])=>[Math.round(x*2)/2,Math.round(y*2)/2]);if(pts.length<2)return;
+    const near=(p)=>stopB.some(s=>Math.hypot(s.p[0]-p[0],s.p[1]-p[1])<s.r+10);
+    const sA=near(pts[0]),sB=near(pts[pts.length-1]);if(sA&&!sB){pts.reverse();flipped++}else if(!sA&&!sB)noStop++;
+    // smooth gentle bends with quadratic curves through midpoints, keep sharp corners
+    const segs=[{c:'M',p:pts[0]}];for(let i=1;i<pts.length;i++){const p=pts[i];if(i<pts.length-1){const a=pts[i-1],n=pts[i+1],u=[p[0]-a[0],p[1]-a[1]],v=[n[0]-p[0],n[1]-p[1]],ang=Math.acos(Math.max(-1,Math.min(1,(u[0]*v[0]+u[1]*v[1])/((Math.hypot(...u)*Math.hypot(...v))||1))))*180/Math.PI;
+        if(ang<60&&segs.length>0){const m=[(p[0]+n[0])/2,(p[1]+n[1])/2];segs.push({c:'Q',q:p,p:m});continue}}segs.push({c:'L',p})}
+    const d=toD(segs),g=geom(d);
+    const pipeNuts=[];nutsB.forEach(n=>{let best=1e9,at=0;for(let a=0;a<=g.len;a+=1.5){const q=g.pt(a),dd=Math.hypot(q[0]-n.p[0],q[1]-n.p[1]);if(dd<best){best=dd;at=a}}if(best<Math.max(8,n.r*0.9))pipeNuts.push({at,c:n.c,dist:best,n})});
+    pipes.push({d,len:g.len,cand:pipeNuts})});
+  // each nut goes to its closest pipe only
+  nutsB.forEach(n=>{let bestP=null,bd=1e9;pipes.forEach(p=>p.cand.forEach(c=>{if(c.n===n&&c.dist<bd){bd=c.dist;bestP=p}}));pipes.forEach(p=>{p.cand=p.cand.filter(c=>c.n!==n||p===bestP)})});
+  const out=pipes.map((p,i)=>{p.cand.sort((a,b)=>a.at-b.at);const o={id:i+1,d:p.d,nuts:p.cand.map(c=>c.c),hidden:[],locks:[]};if(p.cand.length)o.pos=p.cand.map(c=>+(c.at/p.len).toFixed(4));return o}).filter(p=>p.nuts.length||opt.keepEmpty);
+  return{pipes:out,info:{pipes:out.length,nuts:out.reduce((a,p)=>a+p.nuts.length,0),loose:nutsB.length-out.reduce((a,p)=>a+p.nuts.length,0),noStop,bg}}}
+function openDetect(){const r=refOf();if(!r)return;
+  openModal(`<h2>Build level from image</h2><div class="hint">Finds the pipes (light tubes), the nuts on them (coloured blobs) and stoppers (brown blocks at the ends), then puts the open end first. Works best when the image shows only the puzzle. Everything can be fixed afterwards, and Undo brings the old level back.</div>
+  <label class="field">Pipe sensitivity (left = catch paler pipes) <input type="range" id="dTol" min="0.03" max="0.25" step="0.01" value="0.1"></label>
+  <label class="field">Ignore pipes shorter than (board px) <input type="number" id="dMin" value="30" min="5"></label>
+  <label class="hint"><input type="checkbox" id="dFit" checked> Scale the result to fill the board</label><label class="hint"><input type="checkbox" id="dEmpty" checked> Keep pipes with no nuts</label>
+  <div class="row"><button class="primary" id="dRun">Replace this level's pipes</button><button id="dNew">Create as a new level</button><button id="dClose">Cancel</button></div><div class="err" id="dMsg"></div>`);
+  $('dClose').onclick=closeModal;
+  const run=async asNew=>{$('dMsg').textContent='Analysing…';try{const res=await detectLevel(r,{tol:+$('dTol').value,minLen:+$('dMin').value,fit:$('dFit').checked,keepEmpty:$('dEmpty').checked,spur:14,bridge:14});
+      if(res.error){$('dMsg').textContent=res.error;return}if(!res.pipes.length){$('dMsg').textContent='Pipes were found but no nuts on them — tick “Keep pipes with no nuts” or raise the sensitivity.';return}
+      closeModal();snap();let lv=L();if(asNew){const nl={name:(lv.name||'Level')+' (from image)',lesson:'',pipes:[],queue:[]};pack.levels.splice(li+1,0,nl);refs[uid(nl)]=JSON.parse(JSON.stringify(r));li++;lv=nl;saveRefs()}
+      lv.pipes=res.pipes;lv.queue=autoQueue(lv);delete lv.solution;sel=-1;selNut=-1;persist();all();
+      $('toolHint').textContent=`Built ${res.info.pipes} pipe(s) with ${res.info.nuts} nut(s)`+(res.info.loose?`, ${res.info.loose} coloured blob(s) not on a pipe were skipped`:'')+(res.info.noStop?` · ${res.info.noStop} pipe(s) had no stopper: check their open end (R to reverse)`:'')+'. Fix colours/positions, then Solve & verify.'}
+    catch(e){$('dMsg').textContent='Could not analyse the image: '+e.message}};
+  $('dRun').onclick=()=>run(false);$('dNew').onclick=()=>run(true)}
+
+/* ---------- designer tools: snapping, smoothing, shapes, freehand, transforms ---------- */
+function placePt(pos,e,from,ex){let p=[pos[0],pos[1]];
+  if(e&&e.shiftKey&&from){const dx=p[0]-from[0],dy=p[1]-from[1],r=Math.hypot(dx,dy),st=Math.PI/12,a=Math.round(Math.atan2(dy,dx)/st)*st;return[+(from[0]+Math.cos(a)*r).toFixed(1),+(from[1]+Math.sin(a)*r).toFixed(1)]}
+  if($('magnet').checked){let best=null,bd=8*Z;L().pipes.forEach((q,i)=>{const sg=segsOf(q);if(sg)sg.forEach((s,k)=>{if(ex&&ex[0]===i&&ex[1]===k)return;const d=Math.hypot(s.p[0]-p[0],s.p[1]-p[1]);if(d<bd){bd=d;best=s.p}})});if(best)return[...best]}
+  return[snapV(p[0]),snapV(p[1])]}
+/* Catmull-Rom through the points -> cubic segments */
+function smoothSegs(pts){const segs=[{c:'M',p:pts[0]}];for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;
+  segs.push({c:'C',a:[p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6],b:[p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6],p:p2})}return segs}
+function simplify(pts,eps){if(pts.length<3)return pts;let dm=0,id=0;const a=pts[0],b=pts[pts.length-1],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;
+  for(let i=1;i<pts.length-1;i++){const d=Math.abs((b[1]-a[1])*pts[i][0]-(b[0]-a[0])*pts[i][1]+b[0]*a[1]-b[1]*a[0])/l;if(d>dm){dm=d;id=i}}
+  return dm>eps?simplify(pts.slice(0,id+1),eps).slice(0,-1).concat(simplify(pts.slice(id),eps)):[a,b]}
+const SHAPES={
+  line:{n:'Straight',d:'M0 50 L100 50'},L:{n:'L bend',d:'M0 0 V100 H100'},U:{n:'U turn',d:'M0 0 V65 A35 35 0 0 0 35 100 H65 A35 35 0 0 0 100 65 V0'},
+  arch:{n:'Arch',d:'M0 100 V50 A50 50 0 0 1 100 50 V100'},semi:{n:'Half circle',d:'M0 100 A50 100 0 0 1 100 100'},
+  ring:{n:'Open ring',d:'M50 100 A50 50 0 0 1 0 50 A50 50 0 0 1 50 0 A50 50 0 0 1 100 50 A50 50 0 0 1 85.4 85.4'},
+  hook:{n:'Hook',d:'M80 0 V65 A30 35 0 0 1 20 65 V50'},S:{n:'S curve',d:'M100 0 H40 A25 25 0 0 0 40 50 H60 A25 25 0 0 1 60 100 H0'},
+  wave:{n:'Wave',d:'M0 50 Q12.5 0 25 50 Q37.5 100 50 50 Q62.5 0 75 50 Q87.5 100 100 50'},zig:{n:'Zigzag',d:'M0 100 L25 0 L50 100 L75 0 L100 100'},
+  stairs:{n:'Stairs',d:'M0 0 H33 V33 H66 V66 H100 V100'},spiral:{n:'Spiral',d:'M50 50 A8 8 0 0 1 66 50 A16 16 0 0 1 34 50 A24 24 0 0 1 82 50 A32 32 0 0 1 18 50 A40 40 0 0 1 98 50'},
+  box:{n:'Box loop',d:'M30 0 H100 V100 H0 V30'},tri:{n:'Triangle',d:'M50 0 L100 100 H0 L35 30'},heart:{n:'Heart',d:'M50 100 L10 58 A22 22 0 0 1 50 25 A22 22 0 0 1 90 58 L56 94'}};
+function renderShapes(){$('shapes').innerHTML=Object.entries(SHAPES).map(([k,v])=>`<button class="shp ${k===shapeName?'on':''}" data-shp="${k}" title="${esc(v.n)}"><svg viewBox="-10 -10 120 120"><path d="${v.d}" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${parseD(v.d)[0].p[0]}" cy="${parseD(v.d)[0].p[1]}" r="11" fill="currentColor"/></svg>${esc(v.n)}</button>`).join('');
+  $('shapes').querySelectorAll('[data-shp]').forEach(b=>b.onclick=()=>{shapeName=b.dataset.shp;renderShapes();hintTool()})}
+function shapeSegs(name,a,b,e){let dx=b[0]-a[0],dy=b[1]-a[1];
+  if(Math.abs(dx)<6&&Math.abs(dy)<6){dx=dy=140;a=[a[0]-70,a[1]-70]}
+  if(e&&e.shiftKey){const m=Math.max(Math.abs(dx),Math.abs(dy));dx=Math.sign(dx||1)*m;dy=Math.sign(dy||1)*m}
+  const mp=q=>[+(a[0]+q[0]/100*dx).toFixed(1),+(a[1]+q[1]/100*dy).toFixed(1)],mir=dx*dy<0;
+  return parseD(SHAPES[name].d).map(s=>{const o={...s};['p','q','a','b'].forEach(k=>{if(s[k])o[k]=mp(s[k])});if(s.c==='A'){o.rx=+(s.rx*Math.abs(dx)/100).toFixed(1);o.ry=+(s.ry*Math.abs(dy)/100).toFixed(1);if(mir)o.sw=s.sw?0:1}return o})}
+function updateShapePreview(e){stroke.segs=shapeSegs(shapeName,stroke.a,stroke.b,e);stroke.preview=toD(stroke.segs)}
+function finishStroke(){const st=stroke;stroke=null;
+  if(st.kind==='pen'){if(st.pts.length<3){renderBoard();return}let pts=simplify(st.pts,2.2*Z).map(p=>[+p[0].toFixed(1),+p[1].toFixed(1)]);
+    if($('magnet').checked){pts[0]=placePt(pts[0],null,null);pts[pts.length-1]=placePt(pts[pts.length-1],null,null)}
+    if(pts.length<2||Math.hypot(pts[0][0]-pts[pts.length-1][0],pts[0][1]-pts[pts.length-1][1])<10&&pts.length<3){renderBoard();return}addPipe(pts.length>2?smoothSegs(pts):pts.map((p,k)=>({c:k?'L':'M',p})),null);return}
+  if(st.kind==='shape'){if(!st.segs)updateShapePreview(null);addPipe(st.segs,null)}}
+function pointsOf(sg){const out=[];sg.forEach(s=>['p','q','a','b'].forEach(k=>{if(s[k])out.push(s[k])}));return out}
+function centerOf(p){const pts=pointsOf(parseD(p.d)),xs=pts.map(q=>q[0]),ys=pts.map(q=>q[1]);return[(Math.min(...xs)+Math.max(...xs))/2,(Math.min(...ys)+Math.max(...ys))/2]}
+function xform(p,fn,arc){const sg=parseD(p.d);sg.forEach(s=>{['p','q','a','b'].forEach(k=>{if(s[k]){const q=fn(s[k]);s[k]=[+q[0].toFixed(1),+q[1].toFixed(1)]}});if(s.c==='A'&&arc)arc(s)});p.d=toD(sg)}
+function rotatePipe(p,deg){const c=centerOf(p),r=deg*Math.PI/180,co=Math.cos(r),si=Math.sin(r);xform(p,q=>[c[0]+(q[0]-c[0])*co-(q[1]-c[1])*si,c[1]+(q[0]-c[0])*si+(q[1]-c[1])*co],s=>{s.r=((+s.r+deg)%360+360)%360})}
+function flipPipe(p,horiz,c){c=c||centerOf(p);xform(p,q=>horiz?[2*c[0]-q[0],q[1]]:[q[0],2*c[1]-q[1]],s=>{s.sw=s.sw?0:1;s.r=-s.r})}
+function scalePipe(p,k){const c=centerOf(p);xform(p,q=>[c[0]+(q[0]-c[0])*k,c[1]+(q[1]-c[1])*k],s=>{s.rx*=k;s.ry*=k})}
+function mirrorCopy(p,horiz){const c=JSON.parse(JSON.stringify(p));flipPipe(c,horiz,[180,217.5]);L().pipes.push(c);sel=L().pipes.length-1;selNut=-1}
+function pastePipe(){edit(()=>{const c=JSON.parse(clip);xform(c,q=>[q[0]+15,q[1]+15]);L().pipes.push(c);sel=L().pipes.length-1;selNut=-1;clip=JSON.stringify(c)})}
+function openHelp(){const K=[['V','Select / move'],['D','Points tool (tick Smooth for curves)'],['P','Freehand: drag to draw'],['S','Shape library'],['Shift while placing','Lock angle to 15° steps'],['Double-click pipe','Add a point there'],['Drag middle dot','Bend a straight part'],['Alt-click part','Straight ⇄ curved'],['N + click pipe','Add a nut there'],['Drag nut','Slide it along the pipe'],['1 – 6 / H','Nut colour / hidden'],['Shift-click nut','Paint with brush colour'],['Q / E','Rotate 15° (Shift: 90°)'],['F / Shift+F','Flip horizontal / vertical'],['M / Shift+M','Mirror copy across the board centre'],['[ / ]','Smaller / bigger'],['Arrows','Nudge (Shift: 10px)'],['Ctrl+C / Ctrl+V / Ctrl+D','Copy / paste / duplicate pipe'],['R','Reverse (swap open end and stopper)'],['Del','Delete pipe'],['Wheel / + − 0','Zoom / reset'],['Space + drag, middle drag','Pan'],['Ctrl+Z / Ctrl+Y','Undo / redo']];
+  openModal(`<h2>Shortcuts</h2><div class="keys">${K.map(([a,b])=>`<span><kbd>${esc(a)}</kbd></span><span>${esc(b)}</span>`).join('')}</div><div class="row"><button id="hClose">Close</button></div>`);$('hClose').onclick=closeModal}
+board.addEventListener('wheel',e=>{if(mode!=='edit')return;e.preventDefault();const p=svgPt(e);zoomAt(e.deltaY>0?1.15:1/1.15,p[0],p[1])},{passive:false});
+board.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('keydown',e=>{if(e.key===' '&&!e.target.closest('input,textarea,select,button')){e.preventDefault();if(!space){space=true;renderBoard()}}});
+document.addEventListener('keyup',e=>{if(e.key===' '){space=false;renderBoard()}});
+$('tPen').onclick=()=>{if(mode==='play')stopPlay();setTool('pen')};$('tShape').onclick=()=>{if(mode==='play')stopPlay();setTool(tool==='shape'?'select':'shape')};
+$('zIn').onclick=()=>zoomAt(1/1.25,vb.x+vb.w/2,vb.y+vb.h/2);$('zOut').onclick=()=>zoomAt(1.25,vb.x+vb.w/2,vb.y+vb.h/2);$('zFit').onclick=()=>{vb={x:0,y:0,w:360,h:435};applyVB();renderBoard()};
+$('helpBtn').onclick=openHelp;$('smooth').onchange=renderBoard;
+
+/* hold N + click: add a nut (brush colour) on the nearest pipe at that spot */
+let nHeld=false;
+function closestAlong(p,pos){if(!segsOf(p))return null;const g=geom(p.d);let best=0,bd=1e9;for(let a=0;a<=g.len;a+=1.5){const q=g.pt(a),d=(q[0]-pos[0])**2+(q[1]-pos[1])**2;if(d<bd){bd=d;best=a}}return{g,at:best,d:Math.sqrt(bd)}}
+function spawnNutAt(pos){const lv=L();let hit=null,pi=-1;
+  lv.pipes.forEach((p,i)=>{const c=closestAlong(p,pos);if(c&&c.d<18&&(!hit||c.d<hit.d)){hit=c;pi=i}});
+  if(!hit){$('toolHint').textContent='Hold N and click on a pipe to add a nut there.';return}
+  edit(()=>{const p=lv.pipes[pi],len=hit.g.len;ensurePos(p,len);p.hidden=p.hidden||[];p.locks=p.locks||[];
+    const t=Math.max(0,Math.min(1,hit.at/len));let idx=p.pos.findIndex(x=>x>t);if(idx<0)idx=p.pos.length;
+    const lockD=p.locks.map(l=>lockAt(p,len,l.at));
+    p.pos.splice(idx,0,+t.toFixed(4));p.nuts.splice(idx,0,brush);
+    p.hidden=p.hidden.map(h=>h>=idx?h+1:h);
+    p.locks.forEach((l,k)=>{if(hit.at<lockD[k])l.at++});
+    sel=pi;selNut=idx})}
+document.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='n'&&!e.target.closest('input,textarea,select')){nHeld=true;board.style.cursor='copy'}});
+document.addEventListener('keyup',e=>{if(e.key.toLowerCase()==='n'){nHeld=false;board.style.cursor=tool==='draw'?'crosshair':'default'}});
+window.addEventListener('blur',()=>{nHeld=false});
+function finishDraft(){if(!draft||draft.length<2){draft=null;hover=null;renderBoard();return}
+  const segs=$('smooth').checked&&draft.length>2?smoothSegs(draft):draft.map((p,k)=>({c:k?'L':'M',p}));draft=null;hover=null;addPipe(segs,'select')}
+function addPipe(segs,next){snap();L().pipes.push({id:L().pipes.length+1,d:toD(segs),nuts:[brush,brush,brush],hidden:[],locks:[]});
+  sel=L().pipes.length-1;selNut=-1;if(next)setTool(next);persist();all()}
+
+/* ---------- playtest ---------- */
+function startPlay(){mode='play';S=initial(L());status='playing';hintPipe=-1;document.body.classList.add('playing');$('playBtn').textContent='✕ Stop playtest';draft=null;all();banner('')}
+function stopPlay(){mode='edit';document.body.classList.remove('playing');$('playBtn').textContent='▶ Playtest';banner('');all()}
+function banner(t){$('banner').style.display=t?'block':'none';$('banner').innerHTML=t}
+function take(i){if(status!=='playing'||!eligible(L(),S,i))return;S=move(L(),S,i);hintPipe=-1;const total=L().pipes.reduce((a,p)=>a+p.nuts.length,0);
+  if(S.buffer.length>=5){status='lost';banner('✕ No space left — all five slots are full. <button id="bRetry">Retry</button>')}
+  else if(rescued(S)===total){status='won';banner('★ Level complete! <button id="bRetry">Play again</button>')}
+  else if(!L().pipes.some((p,k)=>eligible(L(),S,k)))banner('No accessible nuts. <button id="bRetry">Retry</button>');
+  const b=$('bRetry');if(b)b.onclick=startPlay;renderPlaybar();renderBoard()}
+function renderPlaybar(){if(mode!=='play')return;const n=names();
+  $('playbar').innerHTML=S.boxes.map(b=>`<div class="box ${b.c<0?'empty':''}" style="--c:${COLORS[b.c]||'#b5a9ca'}"><div class="holes">${[0,1,2].map(k=>`<i class="${k<b.n?'f':''}"></i>`).join('')}</div>${b.c<0?'—':esc(n[b.c])+' '+b.n+'/3'}</div>`).join('')+
+  `<div class="hint">Up next: ${S.queue.slice(0,4).map(c=>`<b style="color:${COLORS[c]}">●</b>`).join(' ')||'—'}</div><div class="buf">${Array.from({length:5},(_,k)=>`<i class="${k<S.buffer.length?'f':''}" style="--c:${COLORS[S.buffer[k]]||'transparent'}"></i>`).join('')}</div>`+
+  `<button id="pHint">◇ Hint</button><button id="pRetry">↻ Retry</button>`;
+  $('pRetry').onclick=startPlay;$('pHint').onclick=()=>{const r=solve(L(),S);if(r.path&&r.path.length){hintPipe=r.path[0];renderBoard()}else banner('No safe solution from here. <button id="bRetry">Retry</button>'),$('bRetry').onclick=startPlay}}
+
+/* ---------- panels ---------- */
+function renderLevels(){$('lvList').innerHTML=pack.levels.map((lv,i)=>{const h=lv.pipes.reduce((a,p)=>a+(p.hidden||[]).length,0),k=lv.pipes.reduce((a,p)=>a+(p.locks||[]).length,0),bad=validate(lv).some(m=>m[0]==='e');
+  return `<button class="lv ${i===li?'on':''} ${bad?'bad':''}" data-lv="${i}"><b>${String(i+1).padStart(2,'0')}</b><span>${esc(lv.name||'Untitled')}</span><i>${h?'?'+h+' ':''}${k?'🔒'.replace('🔒','L')+k:''}</i></button>`}).join('');
+  $('lvList').querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{if(mode==='play')stopPlay();li=+b.dataset.lv;sel=-1;selNut=-1;solveResult=null;draft=null;all()});
+  $('lvList').querySelector('.on')?.scrollIntoView({block:'nearest'})}
+function sw(c,on,attr){return `<button class="sw ${on?'on':''}" style="background:${COLORS[c]}" ${attr} title="${esc(names()[c])}" aria-label="${esc(names()[c])}"></button>`}
+function renderInspector(){const lv=L(),c=counts(lv),v=validate(lv),n=names();
+  let h=`<section class="card"><h2>Level ${li+1}</h2><label class="field">Name<input id="lvName" value="${esc(lv.name)}"></label><label class="field">Lesson / tutorial line<input id="lvLesson" value="${esc(lv.lesson)}"></label>
+  <div class="stats"><div class="stat"><b>${Object.values(c).reduce((a,b)=>a+b,0)}</b>Nuts</div><div class="stat"><b>${Object.keys(c).length}</b>Colours</div><div class="stat"><b>${lv.pipes.reduce((a,p)=>a+(p.hidden||[]).length,0)}</b>Hidden</div><div class="stat"><b>${lv.pipes.reduce((a,p)=>a+(p.locks||[]).length,0)}</b>Locks</div></div>
+  <ul class="msgs">${v.length?v.map(m=>`<li class="${m[0]}">${m[0]==='e'?'✕':'!'} ${esc(m[1])}</li>`).join(''):'<li class="o">✓ Counts, queue and locks are consistent</li>'}
+  ${solveResult?(solveResult.path?`<li class="o">✓ Solvable · peak slots ${solveResult.peak}/5 · ${solveResult.path.map(x=>x+1).join(' → ')}</li>`:`<li class="e">✕ ${solveResult.capped?'Search limit reached — no solution found yet':'Unsolvable: every order fills the 5 slots or gets stuck'}</li>`):''}</ul>
+  <div class="row" style="margin-top:8px"><button id="solveBtn">Solve & verify</button></div></section>
+  <section class="card"><h2>Box queue</h2><div class="hint">Order the colour boxes arrive in. The first two start active.</div>
+  <div class="chips">${lv.queue.map((q,k)=>`<span class="chip" style="background:${COLORS[q]}">${k+1}. ${esc(n[q])}<button data-qm="${k}" title="Move left">‹</button><button data-qx="${k}" title="Remove">×</button></span>`).join('')||'<span class="hint">Empty</span>'}</div>
+  <div class="row">${COLORS.map((_,k)=>sw(k,false,`data-qa="${k}"`)).join('')}<button id="autoQ" class="mini">Auto from nuts</button></div></section>`;
+  if(sel>=0&&lv.pipes[sel]){const p=lv.pipes[sel],sg=segsOf(p);p.hidden=p.hidden||[];p.locks=p.locks||[];
+    h+=`<section class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Pipe ${sel+1}</h2><div class="row"><button class="mini" id="pRev" title="Swap open end and stopper (R)">⇄ Reverse</button><button class="mini" id="pDup">Duplicate</button><button class="mini" id="pDel">Delete</button></div></div>
+    <div class="tf"><button data-tf="rl" title="Q">↺ 15°</button><button data-tf="rr" title="E">↻ 15°</button><button data-tf="fh" title="F">⇋ Flip</button><button data-tf="fv" title="Shift+F">⇵ Flip</button>
+    <button data-tf="sd" title="[">− Smaller</button><button data-tf="su" title="]">+ Bigger</button><button data-tf="mh" title="M">Mirror ⇋</button><button data-tf="mv" title="Shift+M">Mirror ⇵</button></div>
+    <h3>Path (SVG) — starts at the open end</h3><label class="field"><input id="pD" value="${esc(p.d)}" spellcheck="false" aria-label="SVG path"></label><div class="err">${esc(pathErr)}</div>
+    ${sg?sg.map((s,k)=>`<div class="seg"><b>${k}</b>${k?`<select data-st="${k}"><option value="L"${s.c==='L'?' selected':''}>Line</option><option value="Q"${s.c==='Q'?' selected':''}>Curve</option><option value="C"${s.c==='C'?' selected':''}>S-curve</option><option value="A"${s.c==='A'?' selected':''}>Arc</option></select>`:'<span class="hint">Open end</span>'}<code>${esc(xy(s.p))}${s.c==='A'?` · r ${f(s.rx)}`:''}</code><span class="row">${s.c==='A'?`<button class="mini" data-sf="${k}" title="Flip arc side">↻</button>`:''}${k?`<button class="mini" data-si="${k}" title="Insert point before">+</button>`:''}${sg.length>2?`<button class="mini" data-sd="${k}" title="Delete point">×</button>`:''}</span></div>`).join(''):''}
+    <h3>Nuts — #0 is next to the open end</h3><div class="row" style="margin-bottom:6px"><label class="hint">Count <input type="number" id="nCount" min="1" max="14" value="${p.nuts.length}" style="width:64px"></label><button class="mini" id="nFill" title="Paint every nut with the brush colour">Paint all</button></div>${p.nuts.map((c,j)=>`<div class="nut ${j===selNut?'on':''}"><b>${j}</b><span class="row">${COLORS.map((_,k)=>`<button class="sw ${k===c?'on':''}" style="background:${COLORS[k]}" data-nc="${j}:${k}" title="${esc(n[k])}" aria-label="${esc(n[k])}"></button>`).join('')}</span><span class="row"><button class="mini" data-nh="${j}" title="Hidden until removable" style="${p.hidden.includes(j)?'background:var(--acc);color:#fff':''}">?</button><button class="mini" data-nu="${j}" title="Toward open end">↑</button><button class="mini" data-nx="${j}" title="Remove">×</button></span></div>`).join('')}
+    <div class="row" style="margin-top:6px"><button class="mini" id="nAdd">+ Add nut (brush colour)</button><button class="mini" id="nSpread" ${hasPos(p)?'':'disabled'} title="Forget custom positions">Spread evenly</button><span class="hint">${hasPos(p)?'Custom positions':'Auto spacing'} · drag nuts on the board to place them</span></div>
+    <h3>Locks — block nut #at and everything behind it</h3>${p.locks.map((l,k)=>`<div class="lock">at nut <input type="number" min="0" max="${p.nuts.length-1}" value="${l.at}" data-la="${k}" aria-label="Lock position"> opens after <input type="number" min="1" value="${l.count}" data-lc="${k}" aria-label="Rescues needed"> rescues <button class="mini" data-lx="${k}">×</button></div>`).join('')||'<div class="hint">No locks</div>'}
+    <div class="row" style="margin-top:6px"><button class="mini" id="lAdd">+ Add lock</button></div></section>`}
+  else h+=`<section class="card"><h2>Pipe</h2><div class="hint">Click a pipe on the board to edit its path, nuts and locks — or press <b>D</b> and click points to draw a new one.</div></section>`;
+  $('inspect').innerHTML=h;bindInspector()}
+function edit(fn){snap();fn();persist();all()}
+function bindInspector(){const lv=L(),p=lv.pipes[sel],q=s=>$('inspect').querySelectorAll(s);
+  $('lvName').onchange=e=>edit(()=>lv.name=e.target.value.trim());$('lvLesson').onchange=e=>edit(()=>lv.lesson=e.target.value.trim());
+  $('solveBtn').onclick=()=>{solveResult=solve(lv);if(solveResult.path){lv.solution=solveResult.path.map(x=>x+1);lv.verifiedPeakBuffer=solveResult.peak;persist()}renderInspector()};
+  q('[data-qa]').forEach(b=>b.onclick=()=>edit(()=>lv.queue.push(+b.dataset.qa)));
+  q('[data-qx]').forEach(b=>b.onclick=()=>edit(()=>lv.queue.splice(+b.dataset.qx,1)));
+  q('[data-qm]').forEach(b=>b.onclick=()=>{const k=+b.dataset.qm;if(k>0)edit(()=>{[lv.queue[k-1],lv.queue[k]]=[lv.queue[k],lv.queue[k-1]]})});
+  $('autoQ').onclick=()=>edit(()=>lv.queue=autoQueue(lv));
+  if(!p)return;
+  $('pD').onchange=e=>{try{parseD(e.target.value);pathErr='';edit(()=>p.d=toD(parseD(e.target.value)))}catch(err){pathErr=err.message;renderInspector()}};
+  $('pRev').onclick=()=>edit(()=>reversePipe(p));
+  $('pDel').onclick=()=>edit(()=>{lv.pipes.splice(sel,1);sel=-1;selNut=-1});
+  $('pDup').onclick=()=>edit(()=>{const c=JSON.parse(JSON.stringify(p)),sg=parseD(c.d);sg.forEach(s=>['p','q','a','b'].forEach(k=>{if(s[k])s[k]=[s[k][0]+20,s[k][1]+20]}));c.d=toD(sg);lv.pipes.push(c);sel=lv.pipes.length-1});
+  q('[data-st]').forEach(s=>s.onchange=()=>edit(()=>setSegType(p,+s.dataset.st,s.value)));
+  q('[data-sf]').forEach(b=>b.onclick=()=>edit(()=>{const sg=parseD(p.d),s=sg[+b.dataset.sf];s.sw=s.sw?0:1;p.d=toD(sg)}));
+  q('[data-si]').forEach(b=>b.onclick=()=>edit(()=>{const sg=parseD(p.d),k=+b.dataset.si,a=sg[k-1].p,z=sg[k].p;sg.splice(k,0,{c:'L',p:[snapV((a[0]+z[0])/2),snapV((a[1]+z[1])/2)]});p.d=toD(sg)}));
+  q('[data-sd]').forEach(b=>b.onclick=()=>edit(()=>{const sg=parseD(p.d),k=+b.dataset.sd;sg.splice(k,1);sg[0].c='M';if(sg[0].q||sg[0].a){delete sg[0].q;delete sg[0].a;delete sg[0].b}p.d=toD(sg)}));
+  q('[data-nc]').forEach(b=>b.onclick=()=>{const[j,c]=b.dataset.nc.split(':').map(Number);selNut=j;edit(()=>p.nuts[j]=c)});
+  q('[data-nh]').forEach(b=>b.onclick=()=>{const j=+b.dataset.nh;edit(()=>{const k=p.hidden.indexOf(j);k<0?p.hidden.push(j):p.hidden.splice(k,1);p.hidden.sort((a,b)=>a-b)})});
+  q('[data-nu]').forEach(b=>b.onclick=()=>{const j=+b.dataset.nu;if(j>0)edit(()=>{swapNut(p,j,j-1);selNut=j-1})});
+  q('[data-nx]').forEach(b=>b.onclick=()=>{const j=+b.dataset.nx;edit(()=>{if(hasPos(p))p.pos.splice(j,1);p.nuts.splice(j,1);p.hidden=p.hidden.filter(h=>h!==j).map(h=>h>j?h-1:h);p.locks.forEach(l=>{if(l.at>j)l.at--});selNut=-1})});
+  q('[data-tf]').forEach(b=>b.onclick=()=>edit(()=>{const t=b.dataset.tf;if(t==='rl')rotatePipe(p,-15);if(t==='rr')rotatePipe(p,15);if(t==='fh')flipPipe(p,true);if(t==='fv')flipPipe(p,false);if(t==='sd')scalePipe(p,1/1.1);if(t==='su')scalePipe(p,1.1);if(t==='mh')mirrorCopy(p,true);if(t==='mv')mirrorCopy(p,false)}));
+  $('nCount').onchange=e=>{const n=Math.max(1,Math.min(14,Math.round(+e.target.value||1)));edit(()=>{while(p.nuts.length<n)p.nuts.push(brush);p.nuts.length=n;delete p.pos;p.hidden=p.hidden.filter(h=>h<n);p.locks=p.locks.filter(l=>l.at<n);selNut=-1})};
+  $('nFill').onclick=()=>edit(()=>{p.nuts=p.nuts.map(()=>brush)});
+  $('nAdd').onclick=()=>edit(()=>{if(hasPos(p)){const last=p.pos.length?p.pos[p.pos.length-1]:0;p.pos.push(+((last+1)/2).toFixed(4))}p.nuts.push(brush);selNut=p.nuts.length-1});
+  $('nSpread').onclick=()=>edit(()=>{delete p.pos});
+  $('lAdd').onclick=()=>edit(()=>p.locks.push({at:Math.min(1,p.nuts.length-1),count:3}));
+  q('[data-la]').forEach(i=>i.onchange=()=>edit(()=>p.locks[+i.dataset.la].at=Math.max(0,Math.min(p.nuts.length-1,Math.round(+i.value||0)))));
+  q('[data-lc]').forEach(i=>i.onchange=()=>edit(()=>p.locks[+i.dataset.lc].count=Math.max(1,Math.round(+i.value||1))));
+  q('[data-lx]').forEach(b=>b.onclick=()=>edit(()=>p.locks.splice(+b.dataset.lx,1)));
+}
+function swapNut(p,a,b){[p.nuts[a],p.nuts[b]]=[p.nuts[b],p.nuts[a]];const ha=p.hidden.includes(a),hb=p.hidden.includes(b);p.hidden=p.hidden.filter(h=>h!==a&&h!==b);if(ha)p.hidden.push(b);if(hb)p.hidden.push(a);p.hidden.sort((x,y)=>x-y)}
+function setSegType(p,k,t){const sg=parseD(p.d),s=sg[k],a=sg[k-1].p,z=s.p,mid=[(a[0]+z[0])/2,(a[1]+z[1])/2],dx=z[0]-a[0],dy=z[1]-a[1],len=Math.hypot(dx,dy)||1,nx=-dy/len,ny=dx/len;
+  const ns={c:t,p:z};if(t==='Q')ns.q=s.q||[snapV(mid[0]+nx*len*.3),snapV(mid[1]+ny*len*.3)];
+  if(t==='C'){ns.a=s.a||[snapV(a[0]+dx/3+nx*len*.3),snapV(a[1]+dy/3+ny*len*.3)];ns.b=s.b||[snapV(a[0]+dx*2/3-nx*len*.3),snapV(a[1]+dy*2/3-ny*len*.3)]}
+  if(t==='A'){ns.rx=ns.ry=s.rx||+(len/2).toFixed(1);ns.r=0;ns.la=0;ns.sw=1}sg[k]=ns;p.d=toD(sg)}
+function reversePipe(p){const sg=parseD(p.d),pts=sg.map(s=>s.p),out=[{c:'M',p:pts[pts.length-1]}];
+  for(let k=sg.length-1;k>0;k--){const s=sg[k],to=pts[k-1];if(s.c==='Q')out.push({c:'Q',q:s.q,p:to});else if(s.c==='C')out.push({c:'C',a:s.b,b:s.a,p:to});else if(s.c==='A')out.push({...s,sw:s.sw?0:1,p:to});else out.push({c:'L',p:to})}
+  p.d=toD(out);const n=p.nuts.length;p.nuts.reverse();if(hasPos(p))p.pos=p.pos.map(t=>+(1-t).toFixed(4)).reverse();p.hidden=(p.hidden||[]).map(h=>n-1-h).sort((a,b)=>a-b);
+  if((p.locks||[]).length)p.locks=p.locks.map(l=>({at:Math.max(0,n-l.at),count:l.count})).filter(l=>l.at<n)}
+function autoQueue(lv){const c=counts(lv),depth={};lv.pipes.forEach(p=>p.nuts.forEach((x,j)=>{depth[x]=(depth[x]||[]);depth[x].push(j)}));
+  const boxes=[];Object.keys(c).forEach(k=>{const d=depth[k].sort((a,b)=>a-b);for(let b=0;b<Math.floor(c[k]/3);b++)boxes.push({c:+k,d:d[b*3]})});
+  boxes.sort((a,b)=>a.d-b.d||a.c-b.c);const q=boxes.map(b=>b.c);if(q.length>2&&q[0]===q[1]){const k=q.findIndex(x=>x!==q[0]);if(k>0)[q[1],q[k]]=[q[k],q[1]]}return q}
+
+/* ---------- tools, levels, import/export ---------- */
+function setTool(t){tool=t;if(t!=='draw'){draft=null;hover=null}stroke=null;[['tSel','select'],['tDraw','draw'],['tPen','pen'],['tShape','shape']].forEach(([id,v])=>$(id).classList.toggle('on',t===v));
+  $('shapes').hidden=t!=='shape';if(t==='shape')renderShapes();hintTool();renderBoard()}
+function hintTool(){$('toolHint').textContent=refMove&&mode!=='play'?'Moving the reference image — drag it on the board. Click “Move image” again to go back to editing.':mode==='play'?'Playtest: tap the nut nearest an open end. Same rules as the game: 2 boxes × 3, 5 temporary slots, locks count every rescue.':
+  tool==='pen'?'Freehand: press and drag to draw the pipe from its open end. It is smoothed when you let go. Hold Space (or middle mouse) to pan, mouse wheel to zoom.':
+  tool==='shape'?`Shapes: pick a shape above, then drag on the board to size it (Shift keeps proportions). Click without dragging for a default size. Current: ${SHAPES[shapeName].n}.`:
+  tool==='draw'?(draft&&draft.length?`Drawing · ${draft.length} point(s). Double-click or Enter to finish, Backspace removes the last point, Esc cancels. First point = open end.`:'Click on the board to place the open end, then each corner. Double-click or Enter to finish.'):
+  'Hold N + click a pipe to add a nut there · '+(sel>=0?'Drag a nut along its pipe to place it · Curve: drag the small purple dot in the middle of a straight part · Add a point: double-click the pipe · Alt-click a part to switch straight ⇄ curved · drag white circles to move points, diamonds to shape curves. ':'Click a pipe to edit it. ')+'Shift-click a nut to paint · Q/E rotate · F flip · M mirror copy · [ ] size · arrows nudge · keys: 1–6 colour, H hidden, R reverse, Del delete pipe.'}
+function renderBrush(){$('brush').innerHTML=COLORS.map((_,k)=>sw(k,k===brush,`data-br="${k}"`)).join('');$('brush').querySelectorAll('[data-br]').forEach(b=>b.onclick=()=>{brush=+b.dataset.br;renderBrush()})}
+function all(){renderRefbar();renderLevels();renderBoard();renderInspector();renderPlaybar();hintTool();$('undo').disabled=!undoStack.length;$('redo').disabled=!redoStack.length}
+function blankLevel(){return{id:pack.levels.length+1,name:'New Level',lesson:'',pipes:[{id:1,d:'M120 110 V320',nuts:[0,0,0],hidden:[],locks:[]},{id:2,d:'M240 110 V320',nuts:[1,1,1],hidden:[],locks:[]}],queue:[0,1]}}
+function finalPack(levels){return{game:pack.game||'Nuts Away',version:pack.version||'Prototype 0.1',colors:names(),rules:pack.rules||seed.rules,levels:levels.map((lv,i)=>{const c=counts(lv);
+  return{id:i+1,name:lv.name,lesson:lv.lesson,pipes:lv.pipes.map((p,k)=>{const o={id:k+1,d:p.d,nuts:p.nuts,hidden:p.hidden||[],locks:p.locks||[]};if(hasPos(p))o.pos=p.pos;return o}),queue:lv.queue,totalNuts:Object.values(c).reduce((a,b)=>a+b,0),colorCount:Object.keys(c).length,
+    hiddenCount:lv.pipes.reduce((a,p)=>a+(p.hidden||[]).length,0),lockCount:lv.pipes.reduce((a,p)=>a+(p.locks||[]).length,0),solution:lv.solution||[],verifiedPeakBuffer:lv.verifiedPeakBuffer??0}})}}
+function openModal(html){$('dlg').innerHTML=html;$('modal').classList.add('show')}
+function closeModal(){$('modal').classList.remove('show')}
+$('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+$('exportBtn').onclick=()=>{const errs=pack.levels.map((lv,i)=>validate(lv).filter(m=>m[0]==='e').length?i+1:0).filter(Boolean);
+  openModal(`<h2>Export JSON</h2><div class="hint">Same format as <code>Assets/Levels/NutsAwayLevels.json</code> — paste it over that file. Ids, counts and totals are recomputed.${errs.length?` <span style="color:var(--bad)">Levels with errors: ${errs.join(', ')}</span>`:''}</div>
+  <div class="row"><label class="hint"><input type="radio" name="scope" value="all" checked> All ${pack.levels.length} levels</label><label class="hint"><input type="radio" name="scope" value="one"> Only level ${li+1}</label></div>
+  <textarea id="exTxt" readonly spellcheck="false"></textarea><div class="row"><button class="primary" id="exCopy">Copy to clipboard</button><button id="exDown" title="Works when the editor runs as its own site (e.g. GitHub Pages)">Download .json</button><button id="exClose">Close</button><span class="hint" id="exMsg"></span></div>`);
+  const fill=()=>{const one=document.querySelector('[name=scope]:checked').value==='one';$('exTxt').value=JSON.stringify(finalPack(one?[L()]:pack.levels),null,2)};fill();
+  document.querySelectorAll('[name=scope]').forEach(r=>r.onchange=fill);$('exClose').onclick=closeModal;
+  $('exDown').onclick=()=>{try{const url=URL.createObjectURL(new Blob([$('exTxt').value],{type:'application/json'})),el=document.createElement('a');el.href=url;el.download='NutsAwayLevels.json';document.body.appendChild(el);el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);$('exMsg').textContent='Download started (if nothing happens, use Copy)'}catch(e){$('exMsg').textContent='Download blocked here — use Copy'}};
+  $('exCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('exTxt').value);$('exMsg').textContent='Copied ✓'}catch(e){$('exTxt').select();$('exMsg').textContent='Press Ctrl+C to copy the selected text'}}};
+$('importBtn').onclick=()=>{openModal(`<h2>Import levels</h2><div class="hint">Choose a level JSON (or the prototype HTML), or paste JSON below.</div><input type="file" id="imFile" accept=".json,.html,.htm,.txt"><textarea id="imTxt" spellcheck="false" placeholder='{"levels":[ ... ]}'></textarea>
+  <div class="row"><button class="primary" id="imReplace">Replace all levels</button><button id="imAppend">Append levels</button><button id="imClose">Cancel</button></div><div class="err" id="imErr"></div>`);
+  $('imClose').onclick=closeModal;$('imFile').onchange=async e=>{const file=e.target.files[0];if(file)$('imTxt').value=await file.text()};
+  const read=()=>{let t=$('imTxt').value.trim();const m=t.match(/<script[^>]*id=["']data["'][^>]*>([\s\S]*?)<\/script>/i);if(m)t=m[1];const j=JSON.parse(t),lv=Array.isArray(j)?j:j.levels;
+    if(!Array.isArray(lv)||!lv.length)throw Error('No "levels" array found');lv.forEach((l,i)=>{if(!Array.isArray(l.pipes)||!Array.isArray(l.queue))throw Error('Level '+(i+1)+' is missing pipes or queue');l.pipes.forEach(p=>{parseD(p.d);p.hidden=p.hidden||[];p.locks=p.locks||[]})});return{j,lv}};
+  $('imReplace').onclick=()=>{try{const{j,lv}=read();snap();pack={...pack,...(Array.isArray(j)?{}:j),levels:lv};li=0;sel=-1;persist();closeModal();all()}catch(e){$('imErr').textContent=e.message}};
+  $('imAppend').onclick=()=>{try{const{lv}=read();snap();pack.levels.push(...lv);li=pack.levels.length-lv.length;sel=-1;persist();closeModal();all()}catch(e){$('imErr').textContent=e.message}}};
+$('lvAdd').onclick=()=>edit(()=>{pack.levels.splice(li+1,0,blankLevel());li++;sel=-1});
+$('lvDup').onclick=()=>edit(()=>{const c=JSON.parse(JSON.stringify(L()));delete c._uid;c.name+=' copy';pack.levels.splice(li+1,0,c);li++;sel=-1});
+$('lvUp').onclick=()=>{if(li>0)edit(()=>{[pack.levels[li-1],pack.levels[li]]=[pack.levels[li],pack.levels[li-1]];li--})};
+$('lvDown').onclick=()=>{if(li<pack.levels.length-1)edit(()=>{[pack.levels[li+1],pack.levels[li]]=[pack.levels[li],pack.levels[li+1]];li++})};
+$('lvDel').onclick=()=>{if(pack.levels.length<2)return;openModal(`<h2>Delete level ${li+1}?</h2><div class="hint">“${esc(L().name)}” will be removed. You can undo this.</div><div class="row"><button class="primary" id="dYes">Delete</button><button id="dNo">Cancel</button></div>`);
+  $('dNo').onclick=closeModal;$('dYes').onclick=()=>{closeModal();edit(()=>{pack.levels.splice(li,1);li=Math.max(0,li-1);sel=-1})}};
+$('resetAll').onclick=()=>{openModal(`<h2>Reset to the 25 original levels?</h2><div class="hint">Your edits are replaced by the prototype levels. You can undo this.</div><div class="row"><button class="primary" id="rYes">Reset</button><button id="rNo">Cancel</button></div>`);
+  $('rNo').onclick=closeModal;$('rYes').onclick=()=>{closeModal();edit(()=>{pack=JSON.parse(JSON.stringify(seed));li=0;sel=-1})}};
+$('undo').onclick=()=>restore(undoStack,redoStack);$('redo').onclick=()=>restore(redoStack,undoStack);
+$('tSel').onclick=()=>setTool('select');$('tDraw').onclick=()=>{if(mode==='play')stopPlay();setTool('draw')};
+$('playBtn').onclick=()=>mode==='play'?stopPlay():startPlay();
+$('snap').onchange=renderBoard;$('grid').onchange=renderBoard;
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select'))return;const k=e.key.toLowerCase();
+  if((e.ctrlKey||e.metaKey)&&k==='z'){e.preventDefault();e.shiftKey?restore(redoStack,undoStack):restore(undoStack,redoStack);return}
+  if((e.ctrlKey||e.metaKey)&&k==='y'){e.preventDefault();restore(redoStack,undoStack);return}
+  if($('modal').classList.contains('show')){if(k==='escape')closeModal();return}
+  if(mode==='play'){if(k==='escape')stopPlay();return}
+  if(tool==='draw'){if(k==='enter')finishDraft();else if(k==='escape'){draft=null;setTool('select')}else if(k==='backspace'&&draft){draft.pop();renderBoard();hintTool()}return}
+  if((tool==='pen'||tool==='shape')&&k==='escape'){setTool('select');return}
+  if(e.key==='?'){openHelp();return}
+  if(k==='d')setTool('draw');else if(k==='v')setTool('select');else if(k==='p')setTool('pen');else if(k==='s'&&!e.ctrlKey&&!e.metaKey)setTool('shape');
+  else if(e.key==='+'||e.key==='=')zoomAt(1/1.25,vb.x+vb.w/2,vb.y+vb.h/2);else if(e.key==='-'||e.key==='_')zoomAt(1.25,vb.x+vb.w/2,vb.y+vb.h/2);else if(e.key==='0'){vb={x:0,y:0,w:360,h:435};applyVB();renderBoard()}
+  if((e.ctrlKey||e.metaKey)&&k==='v'&&clip){e.preventDefault();pastePipe();return}
+  const p=L().pipes[sel];if(!p)return;
+  if((e.ctrlKey||e.metaKey)&&k==='c'){clip=JSON.stringify(p);$('toolHint').textContent='Pipe copied — Ctrl+V pastes it (also into another level).';return}
+  if((e.ctrlKey||e.metaKey)&&k==='d'){e.preventDefault();clip=JSON.stringify(p);pastePipe();return}
+  if(e.key.startsWith('Arrow')){e.preventDefault();const st=e.shiftKey?10:$('snap').checked?5:1,dx=k==='arrowleft'?-st:k==='arrowright'?st:0,dy=k==='arrowup'?-st:k==='arrowdown'?st:0;edit(()=>xform(p,q=>[q[0]+dx,q[1]+dy]));return}
+  if(k==='q'||k==='e'){edit(()=>rotatePipe(p,(k==='q'?-1:1)*(e.shiftKey?90:15)));return}
+  if(k==='f'){edit(()=>flipPipe(p,!e.shiftKey));return}
+  if(k==='m'){edit(()=>mirrorCopy(p,!e.shiftKey));return}
+  if(e.key==='['||e.key===']'){edit(()=>scalePipe(p,e.key===']'?1.1:1/1.1));return}
+  if((k==='delete'||k==='backspace')){e.preventDefault();edit(()=>{L().pipes.splice(sel,1);sel=-1;selNut=-1})}
+  else if(k==='r')edit(()=>reversePipe(p));
+  else if(selNut>=0&&k>='1'&&k<='6')edit(()=>p.nuts[selNut]=+k-1);
+  else if(selNut>=0&&k==='h')edit(()=>{p.hidden=p.hidden||[];const i=p.hidden.indexOf(selNut);i<0?p.hidden.push(selNut):p.hidden.splice(i,1)});
+  else if(k==='escape'){sel=-1;selNut=-1;all()}});
+pack.levels.forEach(uid);renderBrush();setTool('select');persist();all();
+}
+</script>
+</body></html>
