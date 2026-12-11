@@ -31,10 +31,10 @@
       "difficulty": "Very Easy",
       "crossings": 0,
       "clearanceOpenings": 0,
-      "initialAvailable": 1,
+      "initialAvailable": 2,
       "pipes": [
         {
-          "d": "M65 200 A145 145 0 0 1 355 200",
+          "d": "M35 165 A145 145 0 0 1 325 165",
           "opening": "start",
           "pos": [
             0.1975,
@@ -63,7 +63,7 @@
           "cross": []
         },
         {
-          "d": "M255 90 L255 290 A36 36 0 0 0 327 290",
+          "d": "M180 85 V285 A36 36 0 0 0 252 285",
           "opening": "start",
           "pos": [
             0.1725,
@@ -77,9 +77,7 @@
           ],
           "hidden": [],
           "locks": [],
-          "exit": [
-            0
-          ],
+          "exit": [],
           "exitEnd": [],
           "path": [
             [],
