@@ -35,7 +35,7 @@ window.createLevelSync = function ({ getPack, loadPack, validationErrors, status
       const body = { message: 'Publish game levels from editor', branch: 'main', content: encode(JSON.stringify(getPack(), null, 2)), ...(sha ? { sha } : {}) };
       const result = await request('PUT', body);
       sha = result.content.sha;
-      status('Published ✓ — game syncs on next launch/level');
+      status('Published #' + sha.slice(0, 7) + ' ✓ — use Sync in the game');
       return sha;
     } finally { busy = false; }
   }
@@ -74,7 +74,7 @@ window.createLevelSync = function ({ getPack, loadPack, validationErrors, status
     } catch (error) { message.textContent = error.message; return; }
     publishButton.onclick = async () => {
       publishButton.disabled = true;
-      try { await publish(); message.textContent = 'Published. The game will download this version.'; }
+      try { const revision = await publish(); message.textContent = 'Published #' + revision.slice(0, 7) + '. The game Sync must show this same revision.'; }
       catch (error) { message.textContent = error.message; }
       finally { publishButton.disabled = false; }
     };
