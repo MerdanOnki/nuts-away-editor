@@ -2276,7 +2276,7 @@
       "difficulty": "Medium",
       "crossings": 3,
       "clearanceOpenings": 2,
-      "initialAvailable": 8,
+      "initialAvailable": 10,
       "pipes": [
         {
           "d": "M245 156 C181 139 109 140 78 221 C58 274 44 337 36 390 C22 470 68 495 119 459 C154 435 180 388 220 354",
@@ -2298,7 +2298,9 @@
             4
           ],
           "hidden": [
-            4
+            2,
+            4,
+            5
           ],
           "locks": [],
           "exit": [],
@@ -2344,6 +2346,7 @@
           ],
           "hidden": [
             2,
+            4,
             5
           ],
           "locks": [],
@@ -2438,7 +2441,7 @@
           ]
         },
         {
-          "d": "M415 215 A45 45 0 1 1 411.4 267",
+          "d": "M410 220 A45 45 0 1 1 406.4 272",
           "opening": "start",
           "pos": [
             0.2333,
@@ -2453,6 +2456,8 @@
             0
           ],
           "hidden": [
+            1,
+            2,
             3
           ],
           "locks": [],
@@ -2473,7 +2478,7 @@
           "cross": []
         },
         {
-          "d": "M265 208 L355 208",
+          "d": "M265 198 L355 198",
           "opening": "both",
           "pos": [
             0.2667,
@@ -2525,7 +2530,7 @@
           "cross": []
         },
         {
-          "d": "M236 123 Q310 79 384 123",
+          "d": "M236 113 Q310 69 384 113",
           "opening": "both",
           "pos": [
             0.2303,
@@ -2541,12 +2546,8 @@
             1
           ],
           "locks": [],
-          "exit": [
-            0
-          ],
-          "exitEnd": [
-            1
-          ],
+          "exit": [],
+          "exitEnd": [],
           "path": [
             [],
             [],
@@ -2621,7 +2622,7 @@
       ],
       "totalNuts": 30,
       "colorCount": 4,
-      "hiddenCount": 7,
+      "hiddenCount": 12,
       "lockCount": 0,
       "solution": [
         "5/1",
