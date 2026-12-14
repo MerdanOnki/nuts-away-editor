@@ -373,16 +373,142 @@
     },
     {
       "id": 4,
+      "name": "Heart",
+      "lesson": "Clear crossing pipes to unlock other nuts. Collect blue and green first; orange joins as boxes complete.",
+      "viewBox": "-25 5 490 410",
+      "difficulty": "Easy",
+      "crossings": 3,
+      "clearanceOpenings": 0,
+      "initialAvailable": 3,
+      "pipes": [
+        {
+          "d": "M240 100 C322 9 418 57 401 159 C385 250 297 331 239 379",
+          "opening": "start",
+          "pos": [
+            0.1098,
+            0.3524,
+            0.6759
+          ],
+          "nuts": [
+            7,
+            7,
+            1
+          ],
+          "hidden": [],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            []
+          ],
+          "cross": [
+            3
+          ]
+        },
+        {
+          "d": "M205 100 C125 9 29 57 46 159 C62 250 150 331 208 379",
+          "opening": "start",
+          "pos": [
+            0.1213,
+            0.3611,
+            0.6875
+          ],
+          "nuts": [
+            7,
+            1,
+            3
+          ],
+          "hidden": [],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            []
+          ],
+          "cross": [
+            3
+          ]
+        },
+        {
+          "d": "M195 265 A53.9 53.9 0 0 1 171.1 220 A53.9 53.9 0 0 1 225 166.1 A53.9 53.9 0 0 1 279 220 A53.9 53.9 0 0 1 263.2 258.2",
+          "opening": "start",
+          "pos": [
+            0.2038,
+            0.5209,
+            0.8492
+          ],
+          "nuts": [
+            3,
+            1,
+            3
+          ],
+          "hidden": [],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            []
+          ]
+        }
+      ],
+      "queue": [
+        7,
+        1,
+        3
+      ],
+      "totalNuts": 9,
+      "colorCount": 3,
+      "hiddenCount": 0,
+      "lockCount": 0,
+      "solution": [
+        "1/1",
+        "1/2",
+        "1/3",
+        "2/1",
+        "2/2",
+        "2/3",
+        "3/1",
+        "3/2",
+        "3/3",
+        "4/1",
+        "4/2",
+        "4/3"
+      ],
+      "verifiedPeakBuffer": 2
+    },
+    {
+      "id": 5,
       "name": "Apple",
       "lesson": "Follow the open ends and clear crossing pipes. Collect green and red first; yellow enters as a box completes.",
       "viewBox": "-25 -25 490 425",
       "difficulty": "Easy–Medium",
       "crossings": 1,
       "clearanceOpenings": 0,
-      "initialAvailable": 7,
+      "initialAvailable": 5,
       "pipes": [
         {
-          "d": "M180 105 C124 60 34 77 35 182 C36 264 112 365 195 350",
+          "d": "M170 105 C120 65 34 77 35 182 C36 264 112 365 190 350",
           "opening": "start",
           "pos": [
             0.12,
@@ -419,7 +545,7 @@
           "cross": []
         },
         {
-          "d": "M260 105 C316 60 406 77 405 182 C404 264 328 365 245 350",
+          "d": "M265 110 C320 70 406 77 405 182 C404 264 328 365 240 350",
           "opening": "start",
           "pos": [
             0.12,
@@ -477,15 +603,15 @@
           "cross": []
         },
         {
-          "d": "M310 150 C316 207 124 215 130 255",
-          "opening": "both",
+          "d": "M265 160 L265 290",
+          "opening": "start",
           "pos": [
-            0.2096,
-            0.8078
+            0.3231,
+            0.6577
           ],
           "nuts": [
-            1,
-            5
+            5,
+            1
           ],
           "hidden": [],
           "locks": [],
@@ -493,26 +619,19 @@
           "exitEnd": [],
           "path": [
             [],
-            [
-              4
-            ]
-          ],
-          "pathEnd": [
-            [
-              4
-            ],
             []
           ],
-          "cross": [
-            3
+          "pathEnd": [
+            [],
+            []
           ]
         },
         {
-          "d": "M130 150 C124 207 316 215 310 255",
-          "opening": "both",
+          "d": "M170 160 L170 290",
+          "opening": "start",
           "pos": [
-            0.2096,
-            0.8078
+            0.3231,
+            0.6577
           ],
           "nuts": [
             1,
@@ -524,18 +643,11 @@
           "exitEnd": [],
           "path": [
             [],
-            [
-              3
-            ]
-          ],
-          "pathEnd": [
-            [
-              3
-            ],
             []
           ],
-          "cross": [
-            3
+          "pathEnd": [
+            [],
+            []
           ]
         }
       ],
@@ -568,186 +680,6 @@
         "5/2"
       ],
       "verifiedPeakBuffer": 0
-    },
-    {
-      "id": 5,
-      "name": "Heart",
-      "lesson": "Clear crossing pipes to unlock other nuts. Collect blue and green first; orange joins as boxes complete.",
-      "viewBox": "-25 5 490 410",
-      "difficulty": "Easy",
-      "crossings": 3,
-      "clearanceOpenings": 0,
-      "initialAvailable": 2,
-      "pipes": [
-        {
-          "d": "M255 100 C322 9 418 57 401 159 C385 250 297 331 239 379",
-          "opening": "start",
-          "pos": [
-            0.1098,
-            0.3524
-          ],
-          "nuts": [
-            7,
-            7
-          ],
-          "hidden": [],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            []
-          ],
-          "cross": [
-            3
-          ]
-        },
-        {
-          "d": "M60 175 C100 170 187 202 295 315",
-          "opening": "both",
-          "pos": [
-            0.8499
-          ],
-          "nuts": [
-            3
-          ],
-          "hidden": [],
-          "locks": [],
-          "exit": [
-            2
-          ],
-          "exitEnd": [
-            0
-          ],
-          "path": [
-            [
-              2,
-              3
-            ]
-          ],
-          "pathEnd": [
-            [
-              0
-            ]
-          ],
-          "cross": [
-            0,
-            3
-          ]
-        },
-        {
-          "d": "M192 100 C125 9 29 57 46 159 C62 250 150 331 208 379",
-          "opening": "start",
-          "pos": [
-            0.1213,
-            0.3611,
-            0.6875
-          ],
-          "nuts": [
-            7,
-            1,
-            3
-          ],
-          "hidden": [],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            [],
-            [
-              1
-            ]
-          ],
-          "pathEnd": [
-            [],
-            [],
-            []
-          ],
-          "cross": [
-            3
-          ]
-        },
-        {
-          "d": "M385 180 C345 175 258 207 150 320",
-          "opening": "both",
-          "pos": [
-            0.1764,
-            0.3421,
-            0.8606
-          ],
-          "nuts": [
-            1,
-            1,
-            3
-          ],
-          "hidden": [],
-          "locks": [],
-          "exit": [
-            0
-          ],
-          "exitEnd": [
-            2
-          ],
-          "path": [
-            [
-              0
-            ],
-            [
-              0
-            ],
-            [
-              0,
-              1
-            ]
-          ],
-          "pathEnd": [
-            [
-              1,
-              2
-            ],
-            [
-              1,
-              2
-            ],
-            [
-              2
-            ]
-          ],
-          "cross": [
-            0,
-            3
-          ]
-        }
-      ],
-      "queue": [
-        7,
-        1,
-        3
-      ],
-      "totalNuts": 9,
-      "colorCount": 3,
-      "hiddenCount": 0,
-      "lockCount": 0,
-      "solution": [
-        "1/1",
-        "1/2",
-        "1/3",
-        "2/1",
-        "2/2",
-        "2/3",
-        "3/1",
-        "3/2",
-        "3/3",
-        "4/1",
-        "4/2",
-        "4/3"
-      ],
-      "verifiedPeakBuffer": 2
     },
     {
       "id": 6,
