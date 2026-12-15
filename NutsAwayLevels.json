@@ -3843,11 +3843,11 @@
       "difficulty": "Easy–Medium",
       "crossings": 2,
       "clearanceOpenings": 4,
-      "initialAvailable": 6,
+      "initialAvailable": 8,
       "pipes": [
         {
           "name": "Left stem",
-          "d": "M 282 35 C 235 35 220 78 220 125 L 220 470",
+          "d": "M282 35 C235 35 220 78 220 125 L220 450",
           "opening": "start",
           "pos": [
             0.15,
@@ -3876,7 +3876,7 @@
         },
         {
           "name": "Right stem",
-          "d": "M 338 35 C 385 35 400 78 400 125 L 400 470",
+          "d": "M338 35 C385 35 400 78 400 125 L400 450",
           "opening": "start",
           "pos": [
             0.15,
@@ -3979,7 +3979,7 @@
         },
         {
           "name": "Left inner rib",
-          "d": "M 275 120 L 275 435",
+          "d": "M275 120 L275 435",
           "opening": "start",
           "pos": [
             0.146,
@@ -3992,12 +3992,7 @@
             4
           ],
           "hidden": [],
-          "locks": [
-            {
-              "t": 0.35555555555555557,
-              "count": 5
-            }
-          ],
+          "locks": [],
           "exit": [],
           "exitEnd": [],
           "path": [
@@ -4042,7 +4037,7 @@
         },
         {
           "name": "Pot rim",
-          "d": "M 130 500 H 490",
+          "d": "M130 495 L490 495",
           "opening": "both",
           "pos": [
             0.35,
@@ -4071,11 +4066,11 @@
         },
         {
           "name": "Pot bowl",
-          "d": "M 145 545 C 158 605 162 650 220 650 H 400 C 458 650 462 605 475 545",
+          "d": "M145 545 C158 605 162 650 220 650 L400 650 C458 650 462 605 475 545",
           "opening": "both",
           "pos": [
             0.0983,
-            0.5003,
+            0.5035,
             0.8979
           ],
           "nuts": [
@@ -4084,13 +4079,18 @@
             4
           ],
           "hidden": [],
-          "locks": [],
-          "exit": [
-            6
+          "locks": [
+            {
+              "t": 0.3784,
+              "count": 3
+            },
+            {
+              "t": 0.6253,
+              "count": 6
+            }
           ],
-          "exitEnd": [
-            6
-          ],
+          "exit": [],
+          "exitEnd": [],
           "path": [
             [],
             [],
@@ -4116,7 +4116,7 @@
       "totalNuts": 24,
       "colorCount": 4,
       "hiddenCount": 0,
-      "lockCount": 1,
+      "lockCount": 2,
       "solution": [
         "1/1",
         "1/2",
