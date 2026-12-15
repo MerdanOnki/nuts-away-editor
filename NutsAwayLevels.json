@@ -8255,7 +8255,7 @@
       "initialAvailable": 2,
       "pipes": [
         {
-          "d": "M255 315 L370 315",
+          "d": "M290 315 L290 205",
           "opening": "start",
           "pos": [
             0.287,
