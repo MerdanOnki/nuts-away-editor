@@ -4153,7 +4153,7 @@
       "difficulty": "Medium",
       "crossings": 6,
       "clearanceOpenings": 2,
-      "initialAvailable": 12,
+      "initialAvailable": 10,
       "pipes": [
         {
           "name": "Left wing shell",
@@ -4285,9 +4285,9 @@
           "d": "M230 114 C160 0 460 0 390 114",
           "opening": "both",
           "pos": [
-            0.18,
+            0.3241,
             0.5,
-            0.82
+            0.6831
           ],
           "nuts": [
             0,
@@ -4295,7 +4295,16 @@
             0
           ],
           "hidden": [],
-          "locks": [],
+          "locks": [
+            {
+              "t": 0.1047,
+              "count": 6
+            },
+            {
+              "t": 0.8975,
+              "count": 9
+            }
+          ],
           "exit": [],
           "exitEnd": [],
           "path": [
@@ -4322,12 +4331,7 @@
             6
           ],
           "hidden": [],
-          "locks": [
-            {
-              "t": 0.4005,
-              "count": 3
-            }
-          ],
+          "locks": [],
           "exit": [],
           "exitEnd": [],
           "path": [
@@ -4352,12 +4356,7 @@
             0
           ],
           "hidden": [],
-          "locks": [
-            {
-              "t": 0.3802,
-              "count": 5
-            }
-          ],
+          "locks": [],
           "exit": [],
           "exitEnd": [],
           "path": [
