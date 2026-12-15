@@ -128,6 +128,10 @@ let undoStack=[],redoStack=[],solveResult=null,S=null,status='playing',hintPipe=
 try{const s=localStorage.getItem(KEY);pack=s?JSON.parse(s):null}catch(e){pack=null}
 if(!pack||!Array.isArray(pack.levels)||!pack.levels.length)pack=JSON.parse(JSON.stringify(seed));
 const L=()=>pack.levels[li];
+// In-game difficulty: the game shows the Hard / Super Hard banner and skin only for "Hard" / "Super Hard";
+// any other label (Easy, Medium, Medium–Hard, …) plays as a normal level.
+function diffKind(d){const v=String(d||'').replace(/[\s_\-–]/g,'').toLowerCase();return v==='superhard'||v==='veryhard'||v==='2'?'superhard':v==='hard'||v==='1'?'hard':'normal'}
+function setDiff(lv,k){if(k==='hard')lv.difficulty='Hard';else if(k==='superhard')lv.difficulty='Super Hard';else if(diffKind(lv.difficulty)!=='normal')lv.difficulty='Medium'}
 const names=()=>{const n=pack.colors||[];return['Cyan','Green','Pink','Orange','Purple','Red','Yellow','Blue'].map((d,i)=>n[i]||d)};
 
 /* ---------- history + autosave ---------- */
@@ -600,6 +604,7 @@ function renderLevels(){$('lvList').innerHTML=pack.levels.map((lv,i)=>{const h=l
 function sw(c,on,attr){return `<button class="sw ${on?'on':''}" style="background:${COLORS[c]}" ${attr} title="${esc(names()[c])}" aria-label="${esc(names()[c])}"></button>`}
 function renderInspector(){const lv=L(),c=counts(lv),v=validate(lv),n=names();
   let h=`<section class="card"><h2>Level ${li+1}</h2><label class="field">Name<input id="lvName" value="${esc(lv.name)}"></label><label class="field">Lesson / tutorial line<input id="lvLesson" value="${esc(lv.lesson)}"></label>
+  <label class="field">Difficulty (in game)<select id="lvDiff"><option value="normal"${diffKind(lv.difficulty)==='normal'?' selected':''}>Normal</option><option value="hard"${diffKind(lv.difficulty)==='hard'?' selected':''}>Hard Level</option><option value="superhard"${diffKind(lv.difficulty)==='superhard'?' selected':''}>Super Hard Level</option></select></label>
   <div class="stats"><div class="stat"><b>${Object.values(c).reduce((a,b)=>a+b,0)}</b>Nuts</div><div class="stat"><b>${Object.keys(c).length}</b>Colours</div><div class="stat"><b>${lv.pipes.reduce((a,p)=>a+(p.hidden||[]).length,0)}</b>Hidden</div><div class="stat"><b>${lv.pipes.reduce((a,p)=>a+(p.locks||[]).length,0)}</b>Locks</div></div>
   <ul class="msgs">${v.length?v.map(m=>`<li class="${m[0]}">${m[0]==='e'?'✕':'!'} ${esc(m[1])}</li>`).join(''):'<li class="o">✓ Counts, queue and locks are consistent</li>'}
   ${solveResult?(solveResult.path?`<li class="o">✓ Solvable · peak slots ${solveResult.peak}/5 · ${solveResult.path.map(([i,j])=>(i+1)+'/'+(j+1)).join(' → ')}</li>`:`<li class="e">✕ ${solveResult.capped?'Search limit reached — no solution found yet':'Unsolvable: every order fills the 5 slots or gets stuck'}</li>`):''}</ul>
@@ -624,7 +629,7 @@ function renderInspector(){const lv=L(),c=counts(lv),v=validate(lv),n=names();
   $('inspect').innerHTML=h;bindInspector()}
 function edit(fn){snap();fn();persist();all()}
 function bindInspector(){const lv=L(),p=lv.pipes[sel],q=s=>$('inspect').querySelectorAll(s);
-  $('lvName').onchange=e=>edit(()=>lv.name=e.target.value.trim());$('lvLesson').onchange=e=>edit(()=>lv.lesson=e.target.value.trim());
+  $('lvName').onchange=e=>edit(()=>lv.name=e.target.value.trim());$('lvDiff').onchange=e=>edit(()=>setDiff(lv,e.target.value));$('lvLesson').onchange=e=>edit(()=>lv.lesson=e.target.value.trim());
   $('solveBtn').onclick=()=>{refreshBlocks(lv,true);solveResult=solve(lv);if(solveResult.path){lv.solution=solveResult.path.map(([i,j])=>(i+1)+'/'+(j+1));lv.verifiedPeakBuffer=solveResult.peak;persist()}renderInspector()};
   q('[data-qa]').forEach(b=>b.onclick=()=>edit(()=>lv.queue.push(+b.dataset.qa)));
   q('[data-qx]').forEach(b=>b.onclick=()=>edit(()=>lv.queue.splice(+b.dataset.qx,1)));
