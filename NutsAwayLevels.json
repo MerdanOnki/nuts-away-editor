@@ -8249,6 +8249,70 @@
     },
     {
       "id": 26,
+      "name": "New Level",
+      "lesson": "",
+      "viewBox": "0 0 620 630",
+      "initialAvailable": 2,
+      "pipes": [
+        {
+          "d": "M255 315 L370 315",
+          "opening": "start",
+          "pos": [
+            0.287,
+            0.6522
+          ],
+          "nuts": [
+            6,
+            6
+          ],
+          "hidden": [
+            1
+          ],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            []
+          ]
+        },
+        {
+          "d": "M255 410 L370 410",
+          "opening": "start",
+          "pos": [
+            0.287
+          ],
+          "nuts": [
+            6
+          ],
+          "hidden": [],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            []
+          ],
+          "pathEnd": [
+            []
+          ]
+        }
+      ],
+      "queue": [
+        6
+      ],
+      "totalNuts": 3,
+      "colorCount": 1,
+      "hiddenCount": 1,
+      "lockCount": 0,
+      "solution": [],
+      "verifiedPeakBuffer": 0
+    },
+    {
+      "id": 27,
       "name": "Trophy Cup",
       "lesson": "Clear the layered trophy cup. Plan ahead for hidden colors and three simultaneous countdown locks.",
       "viewBox": "0 0 820 910",
