@@ -4937,7 +4937,7 @@
       "difficulty": "Medium–Hard",
       "crossings": 2,
       "clearanceOpenings": 6,
-      "initialAvailable": 10,
+      "initialAvailable": 9,
       "pipes": [
         {
           "name": "Left outer frame",
@@ -5200,9 +5200,9 @@
           "d": "M150 583 Q315 585 470 583",
           "opening": "end",
           "pos": [
-            0.2,
+            0.2906,
             0.4969,
-            0.8
+            0.7125
           ],
           "nuts": [
             4,
@@ -5210,7 +5210,12 @@
             0
           ],
           "hidden": [],
-          "locks": [],
+          "locks": [
+            {
+              "t": 0.9094,
+              "count": 15
+            }
+          ],
           "exit": [],
           "exitEnd": [],
           "path": [
@@ -5377,7 +5382,7 @@
       "totalNuts": 33,
       "colorCount": 5,
       "hiddenCount": 13,
-      "lockCount": 1,
+      "lockCount": 2,
       "solution": [
         "7/3",
         "9/1",
