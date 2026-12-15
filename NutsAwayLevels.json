@@ -8252,14 +8252,14 @@
       "name": "New Level",
       "lesson": "",
       "viewBox": "0 0 620 630",
-      "initialAvailable": 2,
+      "initialAvailable": 1,
       "pipes": [
         {
-          "d": "M290 315 L290 205",
+          "d": "M290 335 L290 205",
           "opening": "start",
           "pos": [
-            0.287,
-            0.6522
+            0.3346,
+            0.6808
           ],
           "nuts": [
             6,
@@ -8281,16 +8281,21 @@
           ]
         },
         {
-          "d": "M255 410 L370 410",
+          "d": "M380 300 L495 300",
           "opening": "start",
           "pos": [
-            0.287
+            0.6783
           ],
           "nuts": [
             6
           ],
           "hidden": [],
-          "locks": [],
+          "locks": [
+            {
+              "t": 0.313,
+              "count": 3
+            }
+          ],
           "exit": [],
           "exitEnd": [],
           "path": [
@@ -8307,7 +8312,7 @@
       "totalNuts": 3,
       "colorCount": 1,
       "hiddenCount": 1,
-      "lockCount": 0,
+      "lockCount": 1,
       "solution": [],
       "verifiedPeakBuffer": 0
     },
