@@ -4147,6 +4147,2165 @@
     },
     {
       "id": 17,
+      "name": "Scarab Beetle",
+      "lesson": "Every successful rescue counts down both locks. The first unlocks after 3 rescues, the second after 5 total rescues. Clear the legs to free the curved shells.",
+      "viewBox": "0 0 620 680",
+      "difficulty": "Medium",
+      "crossings": 6,
+      "clearanceOpenings": 2,
+      "initialAvailable": 8,
+      "pipes": [
+        {
+          "name": "Left wing shell",
+          "d": "M 280 155 C 105 110 85 465 280 595",
+          "opening": "both",
+          "pos": [
+            0.15,
+            0.36,
+            0.59,
+            0.82
+          ],
+          "nuts": [
+            0,
+            2,
+            6,
+            4
+          ],
+          "hidden": [
+            1
+          ],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            [
+              3
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              5,
+              7
+            ]
+          ],
+          "pathEnd": [
+            [
+              3,
+              5,
+              7
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              7
+            ],
+            [
+              7
+            ]
+          ]
+        },
+        {
+          "name": "Right wing shell",
+          "d": "M 340 155 C 515 110 535 465 340 595",
+          "opening": "both",
+          "pos": [
+            0.15,
+            0.36,
+            0.59,
+            0.82
+          ],
+          "nuts": [
+            2,
+            0,
+            4,
+            6
+          ],
+          "hidden": [
+            2
+          ],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            [
+              4
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              4,
+              6,
+              8
+            ]
+          ],
+          "pathEnd": [
+            [
+              4,
+              6,
+              8
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              8
+            ],
+            [
+              8
+            ]
+          ]
+        },
+        {
+          "name": "Head",
+          "d": "M 230 119 C 160 5 460 5 390 119",
+          "opening": "both",
+          "pos": [
+            0.18,
+            0.5,
+            0.82
+          ],
+          "nuts": [
+            0,
+            2,
+            0
+          ],
+          "hidden": [],
+          "locks": [],
+          "exit": [
+            0
+          ],
+          "exitEnd": [
+            1
+          ],
+          "path": [
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Left front leg",
+          "d": "M 65 82 C 65 155 107 197 214 213",
+          "opening": "start",
+          "pos": [
+            0.12,
+            0.43,
+            0.57
+          ],
+          "nuts": [
+            0,
+            4,
+            6
+          ],
+          "hidden": [
+            1
+          ],
+          "locks": [
+            {
+              "t": 0.275,
+              "count": 3
+            }
+          ],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Right front leg",
+          "d": "M 555 82 C 555 155 513 197 406 213",
+          "opening": "start",
+          "pos": [
+            0.12,
+            0.43,
+            0.57
+          ],
+          "nuts": [
+            2,
+            0,
+            4
+          ],
+          "hidden": [],
+          "locks": [
+            {
+              "t": 0.275,
+              "count": 5
+            }
+          ],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Left middle leg",
+          "d": "M 43 394 C 35 305 95 305 182 337",
+          "opening": "start",
+          "pos": [
+            0.12,
+            0.35,
+            0.55
+          ],
+          "nuts": [
+            6,
+            0,
+            2
+          ],
+          "hidden": [],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Right middle leg",
+          "d": "M 577 394 C 585 305 525 305 438 337",
+          "opening": "start",
+          "pos": [
+            0.12,
+            0.35,
+            0.55
+          ],
+          "nuts": [
+            4,
+            6,
+            0
+          ],
+          "hidden": [
+            1
+          ],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Left rear leg",
+          "d": "M 108 638 C 54 554 100 511 243 518",
+          "opening": "start",
+          "pos": [
+            0.2,
+            0.52
+          ],
+          "nuts": [
+            2,
+            4
+          ],
+          "hidden": [],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Right rear leg",
+          "d": "M 512 638 C 566 554 520 511 377 518",
+          "opening": "start",
+          "pos": [
+            0.2,
+            0.52
+          ],
+          "nuts": [
+            6,
+            0
+          ],
+          "hidden": [],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            []
+          ]
+        }
+      ],
+      "queue": [
+        0,
+        2,
+        6,
+        4,
+        0,
+        2,
+        6,
+        4,
+        0
+      ],
+      "totalNuts": 27,
+      "colorCount": 4,
+      "hiddenCount": 4,
+      "lockCount": 2,
+      "solution": [
+        "1/1",
+        "2/1",
+        "4/1",
+        "5/1",
+        "8/1",
+        "5/2",
+        "5/3",
+        "8/2",
+        "1/4",
+        "1/3",
+        "2/2",
+        "6/1",
+        "6/2",
+        "9/1",
+        "6/3",
+        "1/2",
+        "9/2",
+        "2/4",
+        "2/3",
+        "3/1",
+        "3/2",
+        "4/2",
+        "7/1",
+        "3/3",
+        "4/3",
+        "7/2",
+        "7/3"
+      ],
+      "verifiedPeakBuffer": 2
+    },
+    {
+      "id": 18,
+      "name": "Vintage Radio",
+      "lesson": "Rescue five nuts to remove the first lock and eight total to remove the second. Clear the tuning bars and speaker paths while managing your five temporary slots.",
+      "viewBox": "0 0 620 570",
+      "difficulty": "Medium",
+      "crossings": 2,
+      "clearanceOpenings": 2,
+      "initialAvailable": 10,
+      "pipes": [
+        {
+          "name": "Left cabinet",
+          "d": "M 270 150 H 115 Q 55 150 55 210 V 465 Q 55 525 115 525 H 270",
+          "opening": "both",
+          "pos": [
+            0.13,
+            0.31,
+            0.5,
+            0.69,
+            0.87
+          ],
+          "nuts": [
+            5,
+            7,
+            4,
+            1,
+            7
+          ],
+          "hidden": [
+            2
+          ],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            [
+              2
+            ],
+            [
+              2
+            ],
+            [
+              2
+            ]
+          ],
+          "pathEnd": [
+            [
+              2
+            ],
+            [
+              2
+            ],
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Right cabinet",
+          "d": "M 350 150 H 505 Q 565 150 565 210 V 465 Q 565 525 505 525 H 350",
+          "opening": "both",
+          "pos": [
+            0.13,
+            0.31,
+            0.5,
+            0.69,
+            0.87
+          ],
+          "nuts": [
+            5,
+            1,
+            3,
+            1,
+            5
+          ],
+          "hidden": [
+            2
+          ],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            [
+              2
+            ],
+            [
+              2
+            ],
+            [
+              2
+            ]
+          ],
+          "pathEnd": [
+            [
+              2
+            ],
+            [
+              2
+            ],
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Upper tuning bar",
+          "d": "M 25 218 H 595",
+          "opening": "both",
+          "pos": [
+            0.19,
+            0.49,
+            0.81
+          ],
+          "nuts": [
+            4,
+            3,
+            3
+          ],
+          "hidden": [],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "pathEnd": [
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ]
+        },
+        {
+          "name": "Lower tuning bar",
+          "d": "M 94 275 H 526",
+          "opening": "both",
+          "pos": [
+            0.18,
+            0.49,
+            0.82
+          ],
+          "nuts": [
+            4,
+            5,
+            5
+          ],
+          "hidden": [],
+          "locks": [],
+          "exit": [
+            0
+          ],
+          "exitEnd": [
+            1
+          ],
+          "path": [
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Left speaker arc",
+          "d": "M 160 299 C 53 299 53 485 160 485",
+          "opening": "start",
+          "pos": [
+            0.2,
+            0.5,
+            0.8
+          ],
+          "nuts": [
+            3,
+            4,
+            1
+          ],
+          "hidden": [
+            1
+          ],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Right speaker arc",
+          "d": "M 220 299 C 327 299 327 485 220 485",
+          "opening": "start",
+          "pos": [
+            0.2,
+            0.5,
+            0.8
+          ],
+          "nuts": [
+            4,
+            1,
+            7
+          ],
+          "hidden": [
+            1
+          ],
+          "locks": [
+            {
+              "t": 0.35,
+              "count": 5
+            }
+          ],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Upper grille",
+          "d": "M 350 330 H 515",
+          "opening": "start",
+          "pos": [
+            0.22,
+            0.78
+          ],
+          "nuts": [
+            7,
+            3
+          ],
+          "hidden": [],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Middle grille",
+          "d": "M 350 390 H 515",
+          "opening": "start",
+          "pos": [
+            0.18,
+            0.82
+          ],
+          "nuts": [
+            1,
+            7
+          ],
+          "hidden": [
+            1
+          ],
+          "locks": [
+            {
+              "t": 0.5,
+              "count": 8
+            }
+          ],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Lower grille",
+          "d": "M 350 450 H 515",
+          "opening": "start",
+          "pos": [
+            0.22,
+            0.78
+          ],
+          "nuts": [
+            4,
+            3
+          ],
+          "hidden": [],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Antenna",
+          "d": "M 115 113 L 443 35",
+          "opening": "end",
+          "pos": [
+            0.28,
+            0.72
+          ],
+          "nuts": [
+            5,
+            7
+          ],
+          "hidden": [],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            []
+          ]
+        }
+      ],
+      "queue": [
+        7,
+        3,
+        1,
+        5,
+        4,
+        7,
+        3,
+        1,
+        5,
+        4
+      ],
+      "totalNuts": 30,
+      "colorCount": 5,
+      "hiddenCount": 5,
+      "lockCount": 2,
+      "solution": [
+        "1/5",
+        "5/1",
+        "7/1",
+        "7/2",
+        "10/2",
+        "1/4",
+        "8/1",
+        "10/1",
+        "8/2",
+        "1/1",
+        "2/1",
+        "2/2",
+        "1/3",
+        "5/2",
+        "6/1",
+        "1/2",
+        "5/3",
+        "2/5",
+        "2/4",
+        "2/3",
+        "3/3",
+        "3/2",
+        "6/2",
+        "6/3",
+        "4/3",
+        "4/2",
+        "3/1",
+        "4/1",
+        "9/1",
+        "9/2"
+      ],
+      "verifiedPeakBuffer": 4
+    },
+    {
+      "id": 19,
+      "name": "Electric Fan",
+      "lesson": "Rescue four, eight and twelve nuts to remove the three locks. Clear the curved fan frame and blades while managing five temporary slots.",
+      "viewBox": "0 0 620 660",
+      "difficulty": "Medium–Hard",
+      "crossings": 2,
+      "clearanceOpenings": 6,
+      "initialAvailable": 8,
+      "pipes": [
+        {
+          "name": "Left outer frame",
+          "d": "M 278 38 A 210 210 0 0 0 278 452",
+          "opening": "both",
+          "pos": [
+            0.13,
+            0.37,
+            0.63,
+            0.87
+          ],
+          "nuts": [
+            1,
+            1,
+            2,
+            6
+          ],
+          "hidden": [
+            1
+          ],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [
+            7
+          ],
+          "path": [
+            [],
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [
+              7
+            ],
+            [
+              7
+            ],
+            [
+              7
+            ],
+            [
+              7
+            ]
+          ]
+        },
+        {
+          "name": "Right outer frame",
+          "d": "M 342 38 A 210 210 0 0 1 342 452",
+          "opening": "both",
+          "pos": [
+            0.13,
+            0.37,
+            0.63,
+            0.87
+          ],
+          "nuts": [
+            6,
+            4,
+            4,
+            0
+          ],
+          "hidden": [
+            2
+          ],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [
+            8
+          ],
+          "path": [
+            [],
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [
+              8
+            ],
+            [
+              8
+            ],
+            [
+              8
+            ],
+            [
+              8
+            ]
+          ]
+        },
+        {
+          "name": "Upper left blade",
+          "d": "M 276.400 108.920 C 184.000 82.880 169.720 187.880 259.600 214.760",
+          "opening": "start",
+          "pos": [
+            0.15,
+            0.5,
+            0.85
+          ],
+          "nuts": [
+            4,
+            2,
+            2
+          ],
+          "hidden": [
+            1
+          ],
+          "locks": [
+            {
+              "t": 0.325,
+              "count": 4
+            }
+          ],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Upper right blade",
+          "d": "M 446.080 211.400 C 472.120 119.000 367.120 104.720 340.240 194.600",
+          "opening": "start",
+          "pos": [
+            0.15,
+            0.5,
+            0.85
+          ],
+          "nuts": [
+            0,
+            4,
+            0
+          ],
+          "hidden": [
+            1
+          ],
+          "locks": [
+            {
+              "t": 0.325,
+              "count": 8
+            }
+          ],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Lower right blade",
+          "d": "M 343.600 381.080 C 436.000 407.120 450.280 302.120 360.400 275.240",
+          "opening": "start",
+          "pos": [
+            0.15,
+            0.5,
+            0.85
+          ],
+          "nuts": [
+            1,
+            1,
+            6
+          ],
+          "hidden": [
+            1
+          ],
+          "locks": [],
+          "exit": [
+            8
+          ],
+          "exitEnd": [],
+          "path": [
+            [
+              8
+            ],
+            [
+              8
+            ],
+            [
+              8
+            ]
+          ],
+          "pathEnd": [
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Lower left blade",
+          "d": "M 173.920 278.600 C 147.880 371.000 252.880 385.280 279.760 295.400",
+          "opening": "start",
+          "pos": [
+            0.15,
+            0.5,
+            0.85
+          ],
+          "nuts": [
+            6,
+            2,
+            2
+          ],
+          "hidden": [],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Central hub",
+          "d": "M 297 207 A 40 40 0 1 0 323 207",
+          "opening": "start",
+          "pos": [
+            0.2,
+            0.5,
+            0.8
+          ],
+          "nuts": [
+            0,
+            0,
+            4
+          ],
+          "hidden": [],
+          "locks": [],
+          "exit": [
+            3
+          ],
+          "exitEnd": [],
+          "path": [
+            [
+              2
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              2,
+              4,
+              5
+            ]
+          ],
+          "pathEnd": [
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Left stand",
+          "d": "M 265 398 V 518",
+          "opening": "end",
+          "pos": [
+            0.24,
+            0.76
+          ],
+          "nuts": [
+            0,
+            6
+          ],
+          "hidden": [],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [
+            9
+          ],
+          "path": [
+            [],
+            []
+          ],
+          "pathEnd": [
+            [
+              0
+            ],
+            []
+          ]
+        },
+        {
+          "name": "Right stand",
+          "d": "M 355 398 V 518",
+          "opening": "end",
+          "pos": [
+            0.24,
+            0.76
+          ],
+          "nuts": [
+            2,
+            6
+          ],
+          "hidden": [],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [
+            9
+          ],
+          "path": [
+            [],
+            []
+          ],
+          "pathEnd": [
+            [
+              1
+            ],
+            []
+          ]
+        },
+        {
+          "name": "Curved base",
+          "d": "M 150 568 Q 310 527 470 568",
+          "opening": "both",
+          "pos": [
+            0.2,
+            0.5,
+            0.8
+          ],
+          "nuts": [
+            4,
+            1,
+            0
+          ],
+          "hidden": [],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Lower base",
+          "d": "M 150 620 H 470",
+          "opening": "start",
+          "pos": [
+            0.2,
+            0.5,
+            0.8
+          ],
+          "nuts": [
+            1,
+            0,
+            0
+          ],
+          "hidden": [
+            1
+          ],
+          "locks": [
+            {
+              "t": 0.35,
+              "count": 12
+            }
+          ],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            []
+          ]
+        }
+      ],
+      "queue": [
+        0,
+        2,
+        6,
+        4,
+        1,
+        0,
+        2,
+        6,
+        4,
+        1,
+        0
+      ],
+      "totalNuts": 33,
+      "colorCount": 5,
+      "hiddenCount": 6,
+      "lockCount": 3,
+      "solution": [
+        "4/1",
+        "10/3",
+        "1/1",
+        "1/2",
+        "1/3",
+        "1/4",
+        "3/1",
+        "3/2",
+        "3/3",
+        "2/1",
+        "6/1",
+        "2/2",
+        "2/3",
+        "2/4",
+        "10/2",
+        "6/2",
+        "6/3",
+        "10/1",
+        "4/2",
+        "4/3",
+        "7/1",
+        "7/2",
+        "8/2",
+        "9/2",
+        "9/1",
+        "8/1",
+        "5/1",
+        "5/2",
+        "5/3",
+        "7/3",
+        "11/1",
+        "11/2",
+        "11/3"
+      ],
+      "verifiedPeakBuffer": 4
+    },
+    {
+      "id": 20,
+      "name": "Hourglass V2",
+      "lesson": "Rescue five, ten and fifteen nuts to release the three locks. Clear each chamber and manage five temporary slots.",
+      "viewBox": "0 0 620 740",
+      "difficulty": "Medium–Hard",
+      "crossings": 0,
+      "clearanceOpenings": 6,
+      "initialAvailable": 10,
+      "pipes": [
+        {
+          "name": "Top crown",
+          "d": "M 105 34 H 515",
+          "opening": "start",
+          "pos": [
+            0.16,
+            0.5,
+            0.84
+          ],
+          "nuts": [
+            7,
+            1,
+            4
+          ],
+          "hidden": [
+            1
+          ],
+          "locks": [
+            {
+              "t": 0.33,
+              "count": 5
+            }
+          ],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Top rail",
+          "d": "M 105 88 H 515",
+          "opening": "both",
+          "pos": [
+            0.16,
+            0.5,
+            0.84
+          ],
+          "nuts": [
+            3,
+            4,
+            7
+          ],
+          "hidden": [],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Upper left glass",
+          "d": "M 115 135 C 115 222 196 270 278 329",
+          "opening": "start",
+          "pos": [
+            0.12,
+            0.34,
+            0.56
+          ],
+          "nuts": [
+            1,
+            1,
+            4
+          ],
+          "hidden": [
+            1
+          ],
+          "locks": [],
+          "exit": [
+            1
+          ],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Upper right glass",
+          "d": "M 505 135 C 505 222 424 270 342 329",
+          "opening": "start",
+          "pos": [
+            0.12,
+            0.34,
+            0.56
+          ],
+          "nuts": [
+            5,
+            3,
+            3
+          ],
+          "hidden": [
+            1
+          ],
+          "locks": [],
+          "exit": [
+            1
+          ],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Lower left glass",
+          "d": "M 115 605 C 115 518 196 470 278 411",
+          "opening": "start",
+          "pos": [
+            0.12,
+            0.34,
+            0.56
+          ],
+          "nuts": [
+            5,
+            3,
+            5
+          ],
+          "hidden": [
+            1
+          ],
+          "locks": [
+            {
+              "t": 0.23,
+              "count": 10
+            }
+          ],
+          "exit": [
+            6
+          ],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Lower right glass",
+          "d": "M 505 605 C 505 518 424 470 342 411",
+          "opening": "start",
+          "pos": [
+            0.12,
+            0.34,
+            0.56
+          ],
+          "nuts": [
+            4,
+            7,
+            1
+          ],
+          "hidden": [],
+          "locks": [],
+          "exit": [
+            6
+          ],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Bottom rail",
+          "d": "M 105 652 H 515",
+          "opening": "both",
+          "pos": [
+            0.16,
+            0.5,
+            0.84
+          ],
+          "nuts": [
+            5,
+            4,
+            1
+          ],
+          "hidden": [],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Bottom crown",
+          "d": "M 105 706 H 515",
+          "opening": "start",
+          "pos": [
+            0.16,
+            0.5,
+            0.84
+          ],
+          "nuts": [
+            7,
+            5,
+            7
+          ],
+          "hidden": [
+            1
+          ],
+          "locks": [
+            {
+              "t": 0.33,
+              "count": 15
+            }
+          ],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Upper sand surface",
+          "d": "M 230 263 Q 310 295 390 263",
+          "opening": "start",
+          "pos": [
+            0.18,
+            0.5,
+            0.82
+          ],
+          "nuts": [
+            4,
+            3,
+            3
+          ],
+          "hidden": [],
+          "locks": [],
+          "exit": [
+            2
+          ],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Upper sand ripple",
+          "d": "M 190 205 Q 310 245 430 205",
+          "opening": "both",
+          "pos": [
+            0.18,
+            0.5,
+            0.82
+          ],
+          "nuts": [
+            3,
+            1,
+            7
+          ],
+          "hidden": [
+            1
+          ],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Lower sand mound",
+          "d": "M 230 477 Q 310 445 390 477",
+          "opening": "end",
+          "pos": [
+            0.18,
+            0.5,
+            0.82
+          ],
+          "nuts": [
+            3,
+            7,
+            5
+          ],
+          "hidden": [],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [
+            5
+          ],
+          "path": [
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Lower sand ripple",
+          "d": "M 190 535 Q 310 495 430 535",
+          "opening": "both",
+          "pos": [
+            0.18,
+            0.5,
+            0.82
+          ],
+          "nuts": [
+            3,
+            7,
+            7
+          ],
+          "hidden": [
+            1
+          ],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            []
+          ]
+        }
+      ],
+      "queue": [
+        3,
+        7,
+        5,
+        1,
+        4,
+        3,
+        7,
+        5,
+        1,
+        4,
+        3,
+        7
+      ],
+      "totalNuts": 36,
+      "colorCount": 5,
+      "hiddenCount": 7,
+      "lockCount": 3,
+      "solution": [
+        "1/1",
+        "2/1",
+        "2/3",
+        "8/1",
+        "7/1",
+        "10/1",
+        "12/1",
+        "1/2",
+        "7/3",
+        "10/2",
+        "1/3",
+        "2/2",
+        "7/2",
+        "4/1",
+        "4/2",
+        "4/3",
+        "5/1",
+        "10/3",
+        "5/2",
+        "5/3",
+        "8/2",
+        "8/3",
+        "12/2",
+        "3/1",
+        "3/2",
+        "3/3",
+        "12/3",
+        "6/1",
+        "6/2",
+        "6/3",
+        "9/1",
+        "11/3",
+        "9/2",
+        "9/3",
+        "11/2",
+        "11/1"
+      ],
+      "verifiedPeakBuffer": 4
+    },
+    {
+      "id": 21,
+      "name": "Snowman V2",
+      "lesson": "Rescue 6 and 12 nuts to unlock the body sections. Sort six colors and keep a temporary slot free.",
+      "viewBox": "0 205 620 775",
+      "difficulty": "Medium–Hard",
+      "crossings": 2,
+      "clearanceOpenings": 2,
+      "initialAvailable": 12,
+      "pipes": [
+        {
+          "name": "Left head",
+          "d": "M270 232 C170 232 170 408 270 408",
+          "opening": "start",
+          "pos": [
+            0.12,
+            0.31,
+            0.5,
+            0.69,
+            0.88
+          ],
+          "nuts": [
+            7,
+            1,
+            5,
+            5,
+            7
+          ],
+          "hidden": [
+            2
+          ],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Right head",
+          "d": "M350 232 C450 232 450 408 350 408",
+          "opening": "start",
+          "pos": [
+            0.12,
+            0.31,
+            0.5,
+            0.69,
+            0.88
+          ],
+          "nuts": [
+            4,
+            1,
+            5,
+            4,
+            7
+          ],
+          "hidden": [
+            2
+          ],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Left torso",
+          "d": "M 270 446 C 128 446 128 646 270 646",
+          "opening": "start",
+          "pos": [
+            0.09,
+            0.4824,
+            0.629,
+            0.7694,
+            0.89
+          ],
+          "nuts": [
+            4,
+            5,
+            3,
+            1,
+            7
+          ],
+          "hidden": [
+            1,
+            2
+          ],
+          "locks": [
+            {
+              "t": 0.235,
+              "count": 6
+            }
+          ],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            [
+              6
+            ],
+            [
+              6
+            ],
+            [
+              6
+            ],
+            [
+              6
+            ]
+          ],
+          "pathEnd": [
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Right torso",
+          "d": "M 350 446 C 492 446 492 646 350 646",
+          "opening": "start",
+          "pos": [
+            0.12,
+            0.2748,
+            0.5,
+            0.69,
+            0.88
+          ],
+          "nuts": [
+            6,
+            5,
+            4,
+            6,
+            6
+          ],
+          "hidden": [
+            2
+          ],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            [
+              7
+            ],
+            [
+              7
+            ],
+            [
+              7
+            ]
+          ],
+          "pathEnd": [
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Left base",
+          "d": "M 270 682 C 65 682 65 948 270 948",
+          "opening": "end",
+          "pos": [
+            0.12,
+            0.31,
+            0.5,
+            0.69,
+            0.88
+          ],
+          "nuts": [
+            7,
+            4,
+            3,
+            3,
+            6
+          ],
+          "hidden": [
+            2
+          ],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Right base",
+          "d": "M 350 682 C 555 682 555 948 350 948",
+          "opening": "end",
+          "pos": [
+            0.09,
+            0.38,
+            0.55,
+            0.72,
+            0.89
+          ],
+          "nuts": [
+            3,
+            7,
+            7,
+            1,
+            3
+          ],
+          "hidden": [
+            2
+          ],
+          "locks": [
+            {
+              "t": 0.235,
+              "count": 12
+            }
+          ],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Left arm",
+          "d": "M 28 430 Q 84 471 235 533",
+          "opening": "start",
+          "pos": [
+            0.12,
+            0.3,
+            0.5007
+          ],
+          "nuts": [
+            7,
+            1,
+            5
+          ],
+          "hidden": [],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Right arm",
+          "d": "M 592 430 Q 536 471 385 533",
+          "opening": "start",
+          "pos": [
+            0.12,
+            0.3,
+            0.48
+          ],
+          "nuts": [
+            5,
+            5,
+            7
+          ],
+          "hidden": [],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Scarf",
+          "d": "M245 868 Q310 894 375 868",
+          "opening": "both",
+          "pos": [
+            0.2,
+            0.5,
+            0.8
+          ],
+          "nuts": [
+            3,
+            1,
+            5
+          ],
+          "hidden": [
+            1
+          ],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Smile",
+          "d": "M 246 337 Q 310 384 374 337",
+          "opening": "both",
+          "pos": [
+            0.2,
+            0.5,
+            0.8
+          ],
+          "nuts": [
+            6,
+            6,
+            4
+          ],
+          "hidden": [
+            1
+          ],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            []
+          ]
+        }
+      ],
+      "queue": [
+        7,
+        5,
+        3,
+        1,
+        4,
+        6,
+        7,
+        5,
+        3,
+        1,
+        4,
+        6,
+        7,
+        5
+      ],
+      "totalNuts": 42,
+      "colorCount": 6,
+      "hiddenCount": 9,
+      "lockCount": 2,
+      "solution": [
+        "1/1",
+        "7/1",
+        "8/1",
+        "8/2",
+        "8/3",
+        "6/5",
+        "1/2",
+        "1/3",
+        "6/4",
+        "7/2",
+        "2/1",
+        "3/1",
+        "10/3",
+        "4/1",
+        "5/5",
+        "5/4",
+        "5/3",
+        "6/3",
+        "6/2",
+        "10/1",
+        "7/3",
+        "1/4",
+        "1/5",
+        "6/1",
+        "3/2",
+        "2/2",
+        "3/3",
+        "3/4",
+        "3/5",
+        "9/1",
+        "5/2",
+        "9/2",
+        "10/2",
+        "5/1",
+        "9/3",
+        "4/2",
+        "4/3",
+        "4/4",
+        "4/5",
+        "2/3",
+        "2/4",
+        "2/5"
+      ],
+      "verifiedPeakBuffer": 4
+    },
+    {
+      "id": 22,
       "name": "Ship Wheel V2",
       "lesson": "Clear the spokes to free the circular rims. Sort six colors with only five temporary slots.",
       "viewBox": "0 0 820 820",
@@ -4761,2920 +6920,7 @@
       "verifiedPeakBuffer": 4
     },
     {
-      "id": 18,
-      "name": "Snowman V2",
-      "lesson": "Rescue 6 and 12 nuts to unlock the body sections. Sort six colors and keep a temporary slot free.",
-      "viewBox": "0 205 620 775",
-      "difficulty": "Medium–Hard",
-      "crossings": 2,
-      "clearanceOpenings": 2,
-      "initialAvailable": 12,
-      "pipes": [
-        {
-          "name": "Left head",
-          "d": "M270 232 C170 232 170 408 270 408",
-          "opening": "start",
-          "pos": [
-            0.12,
-            0.31,
-            0.5,
-            0.69,
-            0.88
-          ],
-          "nuts": [
-            7,
-            1,
-            5,
-            5,
-            7
-          ],
-          "hidden": [
-            2
-          ],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            [],
-            [],
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            [],
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Right head",
-          "d": "M350 232 C450 232 450 408 350 408",
-          "opening": "start",
-          "pos": [
-            0.12,
-            0.31,
-            0.5,
-            0.69,
-            0.88
-          ],
-          "nuts": [
-            4,
-            1,
-            5,
-            4,
-            7
-          ],
-          "hidden": [
-            2
-          ],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            [],
-            [],
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            [],
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Left torso",
-          "d": "M 270 446 C 128 446 128 646 270 646",
-          "opening": "start",
-          "pos": [
-            0.09,
-            0.4824,
-            0.629,
-            0.7694,
-            0.89
-          ],
-          "nuts": [
-            4,
-            5,
-            3,
-            1,
-            7
-          ],
-          "hidden": [
-            1,
-            2
-          ],
-          "locks": [
-            {
-              "t": 0.235,
-              "count": 6
-            }
-          ],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            [
-              6
-            ],
-            [
-              6
-            ],
-            [
-              6
-            ],
-            [
-              6
-            ]
-          ],
-          "pathEnd": [
-            [],
-            [],
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Right torso",
-          "d": "M 350 446 C 492 446 492 646 350 646",
-          "opening": "start",
-          "pos": [
-            0.12,
-            0.2748,
-            0.5,
-            0.69,
-            0.88
-          ],
-          "nuts": [
-            6,
-            5,
-            4,
-            6,
-            6
-          ],
-          "hidden": [
-            2
-          ],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            [],
-            [
-              7
-            ],
-            [
-              7
-            ],
-            [
-              7
-            ]
-          ],
-          "pathEnd": [
-            [],
-            [],
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Left base",
-          "d": "M 270 682 C 65 682 65 948 270 948",
-          "opening": "end",
-          "pos": [
-            0.12,
-            0.31,
-            0.5,
-            0.69,
-            0.88
-          ],
-          "nuts": [
-            7,
-            4,
-            3,
-            3,
-            6
-          ],
-          "hidden": [
-            2
-          ],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            [],
-            [],
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            [],
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Right base",
-          "d": "M 350 682 C 555 682 555 948 350 948",
-          "opening": "end",
-          "pos": [
-            0.09,
-            0.38,
-            0.55,
-            0.72,
-            0.89
-          ],
-          "nuts": [
-            3,
-            7,
-            7,
-            1,
-            3
-          ],
-          "hidden": [
-            2
-          ],
-          "locks": [
-            {
-              "t": 0.235,
-              "count": 12
-            }
-          ],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            [],
-            [],
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            [],
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Left arm",
-          "d": "M 28 430 Q 84 471 235 533",
-          "opening": "start",
-          "pos": [
-            0.12,
-            0.3,
-            0.5007
-          ],
-          "nuts": [
-            7,
-            1,
-            5
-          ],
-          "hidden": [],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Right arm",
-          "d": "M 592 430 Q 536 471 385 533",
-          "opening": "start",
-          "pos": [
-            0.12,
-            0.3,
-            0.48
-          ],
-          "nuts": [
-            5,
-            5,
-            7
-          ],
-          "hidden": [],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Scarf",
-          "d": "M245 868 Q310 894 375 868",
-          "opening": "both",
-          "pos": [
-            0.2,
-            0.5,
-            0.8
-          ],
-          "nuts": [
-            3,
-            1,
-            5
-          ],
-          "hidden": [
-            1
-          ],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Smile",
-          "d": "M 246 337 Q 310 384 374 337",
-          "opening": "both",
-          "pos": [
-            0.2,
-            0.5,
-            0.8
-          ],
-          "nuts": [
-            6,
-            6,
-            4
-          ],
-          "hidden": [
-            1
-          ],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            [],
-            []
-          ]
-        }
-      ],
-      "queue": [
-        7,
-        5,
-        3,
-        1,
-        4,
-        6,
-        7,
-        5,
-        3,
-        1,
-        4,
-        6,
-        7,
-        5
-      ],
-      "totalNuts": 42,
-      "colorCount": 6,
-      "hiddenCount": 9,
-      "lockCount": 2,
-      "solution": [
-        "1/1",
-        "7/1",
-        "8/1",
-        "8/2",
-        "8/3",
-        "6/5",
-        "1/2",
-        "1/3",
-        "6/4",
-        "7/2",
-        "2/1",
-        "3/1",
-        "10/3",
-        "4/1",
-        "5/5",
-        "5/4",
-        "5/3",
-        "6/3",
-        "6/2",
-        "10/1",
-        "7/3",
-        "1/4",
-        "1/5",
-        "6/1",
-        "3/2",
-        "2/2",
-        "3/3",
-        "3/4",
-        "3/5",
-        "9/1",
-        "5/2",
-        "9/2",
-        "10/2",
-        "5/1",
-        "9/3",
-        "4/2",
-        "4/3",
-        "4/4",
-        "4/5",
-        "2/3",
-        "2/4",
-        "2/5"
-      ],
-      "verifiedPeakBuffer": 4
-    },
-    {
-      "id": 19,
-      "name": "Rubber Duck V2",
-      "lesson": "Tap accessible nuts, fill matching boxes and enjoy a relaxing final puzzle. No Hidden Nuts or countdown locks.",
-      "viewBox": "0 0 820 760",
-      "difficulty": "Easy",
-      "crossings": 0,
-      "clearanceOpenings": 0,
-      "initialAvailable": 12,
-      "pipes": [
-        {
-          "name": "Rounded head",
-          "d": "M 425 285 C 255 260 260 65 420 55 C 540 45 595 138 550 223",
-          "opening": "both",
-          "pos": [
-            0.14,
-            0.38,
-            0.62,
-            0.86
-          ],
-          "nuts": [
-            6,
-            7,
-            2,
-            6
-          ],
-          "hidden": [],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            [],
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Beak",
-          "d": "M 635 165 C 785 150 800 255 620 235",
-          "opening": "both",
-          "pos": [
-            0.14,
-            0.86
-          ],
-          "nuts": [
-            6,
-            2
-          ],
-          "hidden": [],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Back and tail",
-          "d": "M 330 302 C 247 397 145 370 83 290",
-          "opening": "both",
-          "pos": [
-            0.14,
-            0.5,
-            0.86
-          ],
-          "nuts": [
-            7,
-            2,
-            7
-          ],
-          "hidden": [],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Left body",
-          "d": "M 60 350 C 32 535 182 715 400 705",
-          "opening": "both",
-          "pos": [
-            0.14,
-            0.38,
-            0.62,
-            0.86
-          ],
-          "nuts": [
-            6,
-            7,
-            6,
-            1
-          ],
-          "hidden": [],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            [],
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Right body",
-          "d": "M 463 705 C 670 680 772 508 675 363 C 635 316 580 302 550 284",
-          "opening": "start",
-          "pos": [
-            0.14,
-            0.38,
-            0.62,
-            0.86
-          ],
-          "nuts": [
-            7,
-            2,
-            1,
-            2
-          ],
-          "hidden": [],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            [],
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Curved wing",
-          "d": "M 240 455 C 335 385 500 402 550 475 C 600 548 365 604 275 520",
-          "opening": "both",
-          "pos": [
-            0.14,
-            0.5,
-            0.86
-          ],
-          "nuts": [
-            2,
-            1,
-            7
-          ],
-          "hidden": [],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Eye",
-          "d": "M 430 118 Q 455 93 480 118",
-          "opening": "both",
-          "pos": [
-            0.5
-          ],
-          "nuts": [
-            6
-          ],
-          "hidden": [],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            []
-          ],
-          "pathEnd": [
-            []
-          ]
-        }
-      ],
-      "queue": [
-        6,
-        7,
-        2,
-        1,
-        6,
-        7,
-        2
-      ],
-      "totalNuts": 21,
-      "colorCount": 4,
-      "hiddenCount": 0,
-      "lockCount": 0,
-      "solution": [
-        "7/1",
-        "1/1",
-        "1/2",
-        "1/4",
-        "1/3",
-        "2/2",
-        "3/1",
-        "3/2",
-        "3/3",
-        "2/1",
-        "4/1",
-        "4/4",
-        "4/3",
-        "4/2",
-        "5/1",
-        "6/3",
-        "5/2",
-        "5/3",
-        "5/4",
-        "6/1",
-        "6/2"
-      ],
-      "verifiedPeakBuffer": 0
-    },
-    {
-      "id": 20,
-      "name": "Scarab Beetle",
-      "lesson": "Every successful rescue counts down both locks. The first unlocks after 3 rescues, the second after 5 total rescues. Clear the legs to free the curved shells.",
-      "viewBox": "0 0 620 680",
-      "difficulty": "Medium",
-      "crossings": 6,
-      "clearanceOpenings": 2,
-      "initialAvailable": 8,
-      "pipes": [
-        {
-          "name": "Left wing shell",
-          "d": "M 280 155 C 105 110 85 465 280 595",
-          "opening": "both",
-          "pos": [
-            0.15,
-            0.36,
-            0.59,
-            0.82
-          ],
-          "nuts": [
-            0,
-            2,
-            6,
-            4
-          ],
-          "hidden": [
-            1
-          ],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            [
-              3
-            ],
-            [
-              3,
-              5
-            ],
-            [
-              3,
-              5,
-              7
-            ]
-          ],
-          "pathEnd": [
-            [
-              3,
-              5,
-              7
-            ],
-            [
-              5,
-              7
-            ],
-            [
-              7
-            ],
-            [
-              7
-            ]
-          ]
-        },
-        {
-          "name": "Right wing shell",
-          "d": "M 340 155 C 515 110 535 465 340 595",
-          "opening": "both",
-          "pos": [
-            0.15,
-            0.36,
-            0.59,
-            0.82
-          ],
-          "nuts": [
-            2,
-            0,
-            4,
-            6
-          ],
-          "hidden": [
-            2
-          ],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            [
-              4
-            ],
-            [
-              4,
-              6
-            ],
-            [
-              4,
-              6,
-              8
-            ]
-          ],
-          "pathEnd": [
-            [
-              4,
-              6,
-              8
-            ],
-            [
-              6,
-              8
-            ],
-            [
-              8
-            ],
-            [
-              8
-            ]
-          ]
-        },
-        {
-          "name": "Head",
-          "d": "M 230 119 C 160 5 460 5 390 119",
-          "opening": "both",
-          "pos": [
-            0.18,
-            0.5,
-            0.82
-          ],
-          "nuts": [
-            0,
-            2,
-            0
-          ],
-          "hidden": [],
-          "locks": [],
-          "exit": [
-            0
-          ],
-          "exitEnd": [
-            1
-          ],
-          "path": [
-            [],
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Left front leg",
-          "d": "M 65 82 C 65 155 107 197 214 213",
-          "opening": "start",
-          "pos": [
-            0.12,
-            0.43,
-            0.57
-          ],
-          "nuts": [
-            0,
-            4,
-            6
-          ],
-          "hidden": [
-            1
-          ],
-          "locks": [
-            {
-              "t": 0.275,
-              "count": 3
-            }
-          ],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Right front leg",
-          "d": "M 555 82 C 555 155 513 197 406 213",
-          "opening": "start",
-          "pos": [
-            0.12,
-            0.43,
-            0.57
-          ],
-          "nuts": [
-            2,
-            0,
-            4
-          ],
-          "hidden": [],
-          "locks": [
-            {
-              "t": 0.275,
-              "count": 5
-            }
-          ],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Left middle leg",
-          "d": "M 43 394 C 35 305 95 305 182 337",
-          "opening": "start",
-          "pos": [
-            0.12,
-            0.35,
-            0.55
-          ],
-          "nuts": [
-            6,
-            0,
-            2
-          ],
-          "hidden": [],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Right middle leg",
-          "d": "M 577 394 C 585 305 525 305 438 337",
-          "opening": "start",
-          "pos": [
-            0.12,
-            0.35,
-            0.55
-          ],
-          "nuts": [
-            4,
-            6,
-            0
-          ],
-          "hidden": [
-            1
-          ],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Left rear leg",
-          "d": "M 108 638 C 54 554 100 511 243 518",
-          "opening": "start",
-          "pos": [
-            0.2,
-            0.52
-          ],
-          "nuts": [
-            2,
-            4
-          ],
-          "hidden": [],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Right rear leg",
-          "d": "M 512 638 C 566 554 520 511 377 518",
-          "opening": "start",
-          "pos": [
-            0.2,
-            0.52
-          ],
-          "nuts": [
-            6,
-            0
-          ],
-          "hidden": [],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            []
-          ]
-        }
-      ],
-      "queue": [
-        0,
-        2,
-        6,
-        4,
-        0,
-        2,
-        6,
-        4,
-        0
-      ],
-      "totalNuts": 27,
-      "colorCount": 4,
-      "hiddenCount": 4,
-      "lockCount": 2,
-      "solution": [
-        "1/1",
-        "2/1",
-        "4/1",
-        "5/1",
-        "8/1",
-        "5/2",
-        "5/3",
-        "8/2",
-        "1/4",
-        "1/3",
-        "2/2",
-        "6/1",
-        "6/2",
-        "9/1",
-        "6/3",
-        "1/2",
-        "9/2",
-        "2/4",
-        "2/3",
-        "3/1",
-        "3/2",
-        "4/2",
-        "7/1",
-        "3/3",
-        "4/3",
-        "7/2",
-        "7/3"
-      ],
-      "verifiedPeakBuffer": 2
-    },
-    {
-      "id": 21,
-      "name": "Vintage Radio",
-      "lesson": "Rescue five nuts to remove the first lock and eight total to remove the second. Clear the tuning bars and speaker paths while managing your five temporary slots.",
-      "viewBox": "0 0 620 570",
-      "difficulty": "Medium",
-      "crossings": 2,
-      "clearanceOpenings": 2,
-      "initialAvailable": 10,
-      "pipes": [
-        {
-          "name": "Left cabinet",
-          "d": "M 270 150 H 115 Q 55 150 55 210 V 465 Q 55 525 115 525 H 270",
-          "opening": "both",
-          "pos": [
-            0.13,
-            0.31,
-            0.5,
-            0.69,
-            0.87
-          ],
-          "nuts": [
-            5,
-            7,
-            4,
-            1,
-            7
-          ],
-          "hidden": [
-            2
-          ],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            [],
-            [
-              2
-            ],
-            [
-              2
-            ],
-            [
-              2
-            ]
-          ],
-          "pathEnd": [
-            [
-              2
-            ],
-            [
-              2
-            ],
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Right cabinet",
-          "d": "M 350 150 H 505 Q 565 150 565 210 V 465 Q 565 525 505 525 H 350",
-          "opening": "both",
-          "pos": [
-            0.13,
-            0.31,
-            0.5,
-            0.69,
-            0.87
-          ],
-          "nuts": [
-            5,
-            1,
-            3,
-            1,
-            5
-          ],
-          "hidden": [
-            2
-          ],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            [],
-            [
-              2
-            ],
-            [
-              2
-            ],
-            [
-              2
-            ]
-          ],
-          "pathEnd": [
-            [
-              2
-            ],
-            [
-              2
-            ],
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Upper tuning bar",
-          "d": "M 25 218 H 595",
-          "opening": "both",
-          "pos": [
-            0.19,
-            0.49,
-            0.81
-          ],
-          "nuts": [
-            4,
-            3,
-            3
-          ],
-          "hidden": [],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [
-              0
-            ],
-            [
-              0
-            ],
-            [
-              0
-            ]
-          ],
-          "pathEnd": [
-            [
-              1
-            ],
-            [
-              1
-            ],
-            [
-              1
-            ]
-          ]
-        },
-        {
-          "name": "Lower tuning bar",
-          "d": "M 94 275 H 526",
-          "opening": "both",
-          "pos": [
-            0.18,
-            0.49,
-            0.82
-          ],
-          "nuts": [
-            4,
-            5,
-            5
-          ],
-          "hidden": [],
-          "locks": [],
-          "exit": [
-            0
-          ],
-          "exitEnd": [
-            1
-          ],
-          "path": [
-            [],
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Left speaker arc",
-          "d": "M 160 299 C 53 299 53 485 160 485",
-          "opening": "start",
-          "pos": [
-            0.2,
-            0.5,
-            0.8
-          ],
-          "nuts": [
-            3,
-            4,
-            1
-          ],
-          "hidden": [
-            1
-          ],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Right speaker arc",
-          "d": "M 220 299 C 327 299 327 485 220 485",
-          "opening": "start",
-          "pos": [
-            0.2,
-            0.5,
-            0.8
-          ],
-          "nuts": [
-            4,
-            1,
-            7
-          ],
-          "hidden": [
-            1
-          ],
-          "locks": [
-            {
-              "t": 0.35,
-              "count": 5
-            }
-          ],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Upper grille",
-          "d": "M 350 330 H 515",
-          "opening": "start",
-          "pos": [
-            0.22,
-            0.78
-          ],
-          "nuts": [
-            7,
-            3
-          ],
-          "hidden": [],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Middle grille",
-          "d": "M 350 390 H 515",
-          "opening": "start",
-          "pos": [
-            0.18,
-            0.82
-          ],
-          "nuts": [
-            1,
-            7
-          ],
-          "hidden": [
-            1
-          ],
-          "locks": [
-            {
-              "t": 0.5,
-              "count": 8
-            }
-          ],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Lower grille",
-          "d": "M 350 450 H 515",
-          "opening": "start",
-          "pos": [
-            0.22,
-            0.78
-          ],
-          "nuts": [
-            4,
-            3
-          ],
-          "hidden": [],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Antenna",
-          "d": "M 115 113 L 443 35",
-          "opening": "end",
-          "pos": [
-            0.28,
-            0.72
-          ],
-          "nuts": [
-            5,
-            7
-          ],
-          "hidden": [],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            []
-          ]
-        }
-      ],
-      "queue": [
-        7,
-        3,
-        1,
-        5,
-        4,
-        7,
-        3,
-        1,
-        5,
-        4
-      ],
-      "totalNuts": 30,
-      "colorCount": 5,
-      "hiddenCount": 5,
-      "lockCount": 2,
-      "solution": [
-        "1/5",
-        "5/1",
-        "7/1",
-        "7/2",
-        "10/2",
-        "1/4",
-        "8/1",
-        "10/1",
-        "8/2",
-        "1/1",
-        "2/1",
-        "2/2",
-        "1/3",
-        "5/2",
-        "6/1",
-        "1/2",
-        "5/3",
-        "2/5",
-        "2/4",
-        "2/3",
-        "3/3",
-        "3/2",
-        "6/2",
-        "6/3",
-        "4/3",
-        "4/2",
-        "3/1",
-        "4/1",
-        "9/1",
-        "9/2"
-      ],
-      "verifiedPeakBuffer": 4
-    },
-    {
-      "id": 22,
-      "name": "Electric Fan",
-      "lesson": "Rescue four, eight and twelve nuts to remove the three locks. Clear the curved fan frame and blades while managing five temporary slots.",
-      "viewBox": "0 0 620 660",
-      "difficulty": "Medium–Hard",
-      "crossings": 2,
-      "clearanceOpenings": 6,
-      "initialAvailable": 8,
-      "pipes": [
-        {
-          "name": "Left outer frame",
-          "d": "M 278 38 A 210 210 0 0 0 278 452",
-          "opening": "both",
-          "pos": [
-            0.13,
-            0.37,
-            0.63,
-            0.87
-          ],
-          "nuts": [
-            1,
-            1,
-            2,
-            6
-          ],
-          "hidden": [
-            1
-          ],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [
-            7
-          ],
-          "path": [
-            [],
-            [],
-            [],
-            []
-          ],
-          "pathEnd": [
-            [
-              7
-            ],
-            [
-              7
-            ],
-            [
-              7
-            ],
-            [
-              7
-            ]
-          ]
-        },
-        {
-          "name": "Right outer frame",
-          "d": "M 342 38 A 210 210 0 0 1 342 452",
-          "opening": "both",
-          "pos": [
-            0.13,
-            0.37,
-            0.63,
-            0.87
-          ],
-          "nuts": [
-            6,
-            4,
-            4,
-            0
-          ],
-          "hidden": [
-            2
-          ],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [
-            8
-          ],
-          "path": [
-            [],
-            [],
-            [],
-            []
-          ],
-          "pathEnd": [
-            [
-              8
-            ],
-            [
-              8
-            ],
-            [
-              8
-            ],
-            [
-              8
-            ]
-          ]
-        },
-        {
-          "name": "Upper left blade",
-          "d": "M 276.400 108.920 C 184.000 82.880 169.720 187.880 259.600 214.760",
-          "opening": "start",
-          "pos": [
-            0.15,
-            0.5,
-            0.85
-          ],
-          "nuts": [
-            4,
-            2,
-            2
-          ],
-          "hidden": [
-            1
-          ],
-          "locks": [
-            {
-              "t": 0.325,
-              "count": 4
-            }
-          ],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Upper right blade",
-          "d": "M 446.080 211.400 C 472.120 119.000 367.120 104.720 340.240 194.600",
-          "opening": "start",
-          "pos": [
-            0.15,
-            0.5,
-            0.85
-          ],
-          "nuts": [
-            0,
-            4,
-            0
-          ],
-          "hidden": [
-            1
-          ],
-          "locks": [
-            {
-              "t": 0.325,
-              "count": 8
-            }
-          ],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Lower right blade",
-          "d": "M 343.600 381.080 C 436.000 407.120 450.280 302.120 360.400 275.240",
-          "opening": "start",
-          "pos": [
-            0.15,
-            0.5,
-            0.85
-          ],
-          "nuts": [
-            1,
-            1,
-            6
-          ],
-          "hidden": [
-            1
-          ],
-          "locks": [],
-          "exit": [
-            8
-          ],
-          "exitEnd": [],
-          "path": [
-            [
-              8
-            ],
-            [
-              8
-            ],
-            [
-              8
-            ]
-          ],
-          "pathEnd": [
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Lower left blade",
-          "d": "M 173.920 278.600 C 147.880 371.000 252.880 385.280 279.760 295.400",
-          "opening": "start",
-          "pos": [
-            0.15,
-            0.5,
-            0.85
-          ],
-          "nuts": [
-            6,
-            2,
-            2
-          ],
-          "hidden": [],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Central hub",
-          "d": "M 297 207 A 40 40 0 1 0 323 207",
-          "opening": "start",
-          "pos": [
-            0.2,
-            0.5,
-            0.8
-          ],
-          "nuts": [
-            0,
-            0,
-            4
-          ],
-          "hidden": [],
-          "locks": [],
-          "exit": [
-            3
-          ],
-          "exitEnd": [],
-          "path": [
-            [
-              2
-            ],
-            [
-              2,
-              5
-            ],
-            [
-              2,
-              4,
-              5
-            ]
-          ],
-          "pathEnd": [
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Left stand",
-          "d": "M 265 398 V 518",
-          "opening": "end",
-          "pos": [
-            0.24,
-            0.76
-          ],
-          "nuts": [
-            0,
-            6
-          ],
-          "hidden": [],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [
-            9
-          ],
-          "path": [
-            [],
-            []
-          ],
-          "pathEnd": [
-            [
-              0
-            ],
-            []
-          ]
-        },
-        {
-          "name": "Right stand",
-          "d": "M 355 398 V 518",
-          "opening": "end",
-          "pos": [
-            0.24,
-            0.76
-          ],
-          "nuts": [
-            2,
-            6
-          ],
-          "hidden": [],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [
-            9
-          ],
-          "path": [
-            [],
-            []
-          ],
-          "pathEnd": [
-            [
-              1
-            ],
-            []
-          ]
-        },
-        {
-          "name": "Curved base",
-          "d": "M 150 568 Q 310 527 470 568",
-          "opening": "both",
-          "pos": [
-            0.2,
-            0.5,
-            0.8
-          ],
-          "nuts": [
-            4,
-            1,
-            0
-          ],
-          "hidden": [],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Lower base",
-          "d": "M 150 620 H 470",
-          "opening": "start",
-          "pos": [
-            0.2,
-            0.5,
-            0.8
-          ],
-          "nuts": [
-            1,
-            0,
-            0
-          ],
-          "hidden": [
-            1
-          ],
-          "locks": [
-            {
-              "t": 0.35,
-              "count": 12
-            }
-          ],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            [],
-            []
-          ]
-        }
-      ],
-      "queue": [
-        0,
-        2,
-        6,
-        4,
-        1,
-        0,
-        2,
-        6,
-        4,
-        1,
-        0
-      ],
-      "totalNuts": 33,
-      "colorCount": 5,
-      "hiddenCount": 6,
-      "lockCount": 3,
-      "solution": [
-        "4/1",
-        "10/3",
-        "1/1",
-        "1/2",
-        "1/3",
-        "1/4",
-        "3/1",
-        "3/2",
-        "3/3",
-        "2/1",
-        "6/1",
-        "2/2",
-        "2/3",
-        "2/4",
-        "10/2",
-        "6/2",
-        "6/3",
-        "10/1",
-        "4/2",
-        "4/3",
-        "7/1",
-        "7/2",
-        "8/2",
-        "9/2",
-        "9/1",
-        "8/1",
-        "5/1",
-        "5/2",
-        "5/3",
-        "7/3",
-        "11/1",
-        "11/2",
-        "11/3"
-      ],
-      "verifiedPeakBuffer": 4
-    },
-    {
       "id": 23,
-      "name": "Hourglass V2",
-      "lesson": "Rescue five, ten and fifteen nuts to release the three locks. Clear each chamber and manage five temporary slots.",
-      "viewBox": "0 0 620 740",
-      "difficulty": "Medium–Hard",
-      "crossings": 0,
-      "clearanceOpenings": 6,
-      "initialAvailable": 10,
-      "pipes": [
-        {
-          "name": "Top crown",
-          "d": "M 105 34 H 515",
-          "opening": "start",
-          "pos": [
-            0.16,
-            0.5,
-            0.84
-          ],
-          "nuts": [
-            7,
-            1,
-            4
-          ],
-          "hidden": [
-            1
-          ],
-          "locks": [
-            {
-              "t": 0.33,
-              "count": 5
-            }
-          ],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Top rail",
-          "d": "M 105 88 H 515",
-          "opening": "both",
-          "pos": [
-            0.16,
-            0.5,
-            0.84
-          ],
-          "nuts": [
-            3,
-            4,
-            7
-          ],
-          "hidden": [],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Upper left glass",
-          "d": "M 115 135 C 115 222 196 270 278 329",
-          "opening": "start",
-          "pos": [
-            0.12,
-            0.34,
-            0.56
-          ],
-          "nuts": [
-            1,
-            1,
-            4
-          ],
-          "hidden": [
-            1
-          ],
-          "locks": [],
-          "exit": [
-            1
-          ],
-          "exitEnd": [],
-          "path": [
-            [],
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Upper right glass",
-          "d": "M 505 135 C 505 222 424 270 342 329",
-          "opening": "start",
-          "pos": [
-            0.12,
-            0.34,
-            0.56
-          ],
-          "nuts": [
-            5,
-            3,
-            3
-          ],
-          "hidden": [
-            1
-          ],
-          "locks": [],
-          "exit": [
-            1
-          ],
-          "exitEnd": [],
-          "path": [
-            [],
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Lower left glass",
-          "d": "M 115 605 C 115 518 196 470 278 411",
-          "opening": "start",
-          "pos": [
-            0.12,
-            0.34,
-            0.56
-          ],
-          "nuts": [
-            5,
-            3,
-            5
-          ],
-          "hidden": [
-            1
-          ],
-          "locks": [
-            {
-              "t": 0.23,
-              "count": 10
-            }
-          ],
-          "exit": [
-            6
-          ],
-          "exitEnd": [],
-          "path": [
-            [],
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Lower right glass",
-          "d": "M 505 605 C 505 518 424 470 342 411",
-          "opening": "start",
-          "pos": [
-            0.12,
-            0.34,
-            0.56
-          ],
-          "nuts": [
-            4,
-            7,
-            1
-          ],
-          "hidden": [],
-          "locks": [],
-          "exit": [
-            6
-          ],
-          "exitEnd": [],
-          "path": [
-            [],
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Bottom rail",
-          "d": "M 105 652 H 515",
-          "opening": "both",
-          "pos": [
-            0.16,
-            0.5,
-            0.84
-          ],
-          "nuts": [
-            5,
-            4,
-            1
-          ],
-          "hidden": [],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Bottom crown",
-          "d": "M 105 706 H 515",
-          "opening": "start",
-          "pos": [
-            0.16,
-            0.5,
-            0.84
-          ],
-          "nuts": [
-            7,
-            5,
-            7
-          ],
-          "hidden": [
-            1
-          ],
-          "locks": [
-            {
-              "t": 0.33,
-              "count": 15
-            }
-          ],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Upper sand surface",
-          "d": "M 230 263 Q 310 295 390 263",
-          "opening": "start",
-          "pos": [
-            0.18,
-            0.5,
-            0.82
-          ],
-          "nuts": [
-            4,
-            3,
-            3
-          ],
-          "hidden": [],
-          "locks": [],
-          "exit": [
-            2
-          ],
-          "exitEnd": [],
-          "path": [
-            [],
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Upper sand ripple",
-          "d": "M 190 205 Q 310 245 430 205",
-          "opening": "both",
-          "pos": [
-            0.18,
-            0.5,
-            0.82
-          ],
-          "nuts": [
-            3,
-            1,
-            7
-          ],
-          "hidden": [
-            1
-          ],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Lower sand mound",
-          "d": "M 230 477 Q 310 445 390 477",
-          "opening": "end",
-          "pos": [
-            0.18,
-            0.5,
-            0.82
-          ],
-          "nuts": [
-            3,
-            7,
-            5
-          ],
-          "hidden": [],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [
-            5
-          ],
-          "path": [
-            [],
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Lower sand ripple",
-          "d": "M 190 535 Q 310 495 430 535",
-          "opening": "both",
-          "pos": [
-            0.18,
-            0.5,
-            0.82
-          ],
-          "nuts": [
-            3,
-            7,
-            7
-          ],
-          "hidden": [
-            1
-          ],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            [],
-            []
-          ]
-        }
-      ],
-      "queue": [
-        3,
-        7,
-        5,
-        1,
-        4,
-        3,
-        7,
-        5,
-        1,
-        4,
-        3,
-        7
-      ],
-      "totalNuts": 36,
-      "colorCount": 5,
-      "hiddenCount": 7,
-      "lockCount": 3,
-      "solution": [
-        "1/1",
-        "2/1",
-        "2/3",
-        "8/1",
-        "7/1",
-        "10/1",
-        "12/1",
-        "1/2",
-        "7/3",
-        "10/2",
-        "1/3",
-        "2/2",
-        "7/2",
-        "4/1",
-        "4/2",
-        "4/3",
-        "5/1",
-        "10/3",
-        "5/2",
-        "5/3",
-        "8/2",
-        "8/3",
-        "12/2",
-        "3/1",
-        "3/2",
-        "3/3",
-        "12/3",
-        "6/1",
-        "6/2",
-        "6/3",
-        "9/1",
-        "11/3",
-        "9/2",
-        "9/3",
-        "11/2",
-        "11/1"
-      ],
-      "verifiedPeakBuffer": 4
-    },
-    {
-      "id": 24,
-      "name": "Butterfly",
-      "lesson": "Clear the mirrored wings. Rescue 5, 10, 15 and 20 nuts to release the four locks. Manage the five temporary slots.",
-      "viewBox": "0 0 620 680",
-      "difficulty": "Medium–Hard",
-      "crossings": 2,
-      "clearanceOpenings": 2,
-      "initialAvailable": 13,
-      "pipes": [
-        {
-          "name": "Left upper outer wing",
-          "d": "M 260 242 C 174 92 44 72 35 163 C 25 255 118 324 260 348",
-          "opening": "start",
-          "pos": [
-            0.18,
-            0.5,
-            0.82
-          ],
-          "nuts": [
-            0,
-            4,
-            0
-          ],
-          "hidden": [
-            1
-          ],
-          "locks": [
-            {
-              "t": 0.34,
-              "count": 5
-            }
-          ],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Right upper outer wing",
-          "d": "M 360.0 242 C 446.0 92 576.0 72 585.0 163 C 595.0 255 502.0 324 360.0 348",
-          "opening": "start",
-          "pos": [
-            0.18,
-            0.5,
-            0.82
-          ],
-          "nuts": [
-            1,
-            0,
-            1
-          ],
-          "hidden": [
-            1
-          ],
-          "locks": [
-            {
-              "t": 0.34,
-              "count": 10
-            }
-          ],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Left lower outer wing",
-          "d": "M 254 398 C 133 344 43 380 52 484 C 60 586 160 645 260 490",
-          "opening": "start",
-          "pos": [
-            0.18,
-            0.5,
-            0.82
-          ],
-          "nuts": [
-            6,
-            4,
-            6
-          ],
-          "hidden": [
-            1
-          ],
-          "locks": [
-            {
-              "t": 0.34,
-              "count": 15
-            }
-          ],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Right lower outer wing",
-          "d": "M 366.0 398 C 487.0 344 577.0 380 568.0 484 C 560.0 586 460.0 645 360.0 490",
-          "opening": "start",
-          "pos": [
-            0.18,
-            0.5,
-            0.82
-          ],
-          "nuts": [
-            6,
-            6,
-            0
-          ],
-          "hidden": [
-            1
-          ],
-          "locks": [
-            {
-              "t": 0.34,
-              "count": 20
-            }
-          ],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Left upper long rib",
-          "d": "M 105 140 C 118 201 169 261 230 304",
-          "opening": "end",
-          "pos": [
-            0.48,
-            0.68,
-            0.89
-          ],
-          "nuts": [
-            2,
-            2,
-            2
-          ],
-          "hidden": [
-            0
-          ],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Right upper long rib",
-          "d": "M 515.0 140 C 502.0 201 451.0 261 390.0 304",
-          "opening": "end",
-          "pos": [
-            0.48,
-            0.68,
-            0.89
-          ],
-          "nuts": [
-            6,
-            1,
-            4
-          ],
-          "hidden": [
-            1
-          ],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Left upper cross rib",
-          "d": "M 76 178 Q 138 166 195 202",
-          "opening": "start",
-          "pos": [
-            0.18,
-            0.5,
-            0.82
-          ],
-          "nuts": [
-            0,
-            1,
-            1
-          ],
-          "hidden": [],
-          "locks": [],
-          "exit": [
-            0
-          ],
-          "exitEnd": [],
-          "path": [
-            [
-              4
-            ],
-            [
-              4
-            ],
-            [
-              4
-            ]
-          ],
-          "pathEnd": [
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Right upper cross rib",
-          "d": "M 544.0 178 Q 482.0 166 425.0 202",
-          "opening": "start",
-          "pos": [
-            0.18,
-            0.5,
-            0.82
-          ],
-          "nuts": [
-            2,
-            1,
-            2
-          ],
-          "hidden": [],
-          "locks": [],
-          "exit": [
-            1
-          ],
-          "exitEnd": [],
-          "path": [
-            [
-              5
-            ],
-            [
-              5
-            ],
-            [
-              5
-            ]
-          ],
-          "pathEnd": [
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Left lower inner rib",
-          "d": "M 103 441 C 157 425 210 458 190 521 Q 177 553 131 532",
-          "opening": "both",
-          "pos": [
-            0.18,
-            0.5,
-            0.82
-          ],
-          "nuts": [
-            4,
-            4,
-            6
-          ],
-          "hidden": [],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Right lower inner rib",
-          "d": "M 517.0 441 C 463.0 425 410.0 458 430.0 521 Q 443.0 553 489.0 532",
-          "opening": "both",
-          "pos": [
-            0.18,
-            0.5,
-            0.82
-          ],
-          "nuts": [
-            0,
-            6,
-            0
-          ],
-          "hidden": [],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Body",
-          "d": "M 310 232 L 310 627",
-          "opening": "end",
-          "pos": [
-            0.18,
-            0.5,
-            0.82
-          ],
-          "nuts": [
-            2,
-            2,
-            0
-          ],
-          "hidden": [],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Left antenna",
-          "d": "M 209 43 C 248 68 270 112 284 192",
-          "opening": "start",
-          "pos": [
-            0.18,
-            0.5,
-            0.82
-          ],
-          "nuts": [
-            6,
-            2,
-            2
-          ],
-          "hidden": [
-            1
-          ],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Right antenna",
-          "d": "M 411 43 C 372 68 350 112 336 192",
-          "opening": "start",
-          "pos": [
-            0.18,
-            0.5,
-            0.82
-          ],
-          "nuts": [
-            0,
-            6,
-            4
-          ],
-          "hidden": [
-            2
-          ],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            [],
-            []
-          ]
-        }
-      ],
-      "queue": [
-        0,
-        2,
-        6,
-        4,
-        1,
-        0,
-        2,
-        6,
-        4,
-        1,
-        0,
-        2,
-        6
-      ],
-      "totalNuts": 39,
-      "colorCount": 5,
-      "hiddenCount": 8,
-      "lockCount": 4,
-      "solution": [
-        "1/1",
-        "5/3",
-        "5/2",
-        "5/1",
-        "3/1",
-        "4/1",
-        "9/3",
-        "1/2",
-        "1/3",
-        "6/3",
-        "7/1",
-        "2/1",
-        "6/2",
-        "7/2",
-        "2/2",
-        "3/2",
-        "10/1",
-        "10/3",
-        "3/3",
-        "6/1",
-        "10/2",
-        "9/1",
-        "9/2",
-        "2/3",
-        "8/1",
-        "7/3",
-        "4/2",
-        "11/3",
-        "11/2",
-        "11/1",
-        "8/2",
-        "4/3",
-        "13/1",
-        "8/3",
-        "12/1",
-        "12/2",
-        "12/3",
-        "13/2",
-        "13/3"
-      ],
-      "verifiedPeakBuffer": 4
-    },
-    {
-      "id": 25,
       "name": "Lotus Flower",
       "lesson": "Clear the layered lotus petals, then free the inner ribs and leaves. Both locks count down after every successful rescue.",
       "viewBox": "0 0 820 855",
@@ -8216,6 +7462,760 @@
         "9/1"
       ],
       "verifiedPeakBuffer": 4
+    },
+    {
+      "id": 24,
+      "name": "Butterfly",
+      "lesson": "Clear the mirrored wings. Rescue 5, 10, 15 and 20 nuts to release the four locks. Manage the five temporary slots.",
+      "viewBox": "0 0 620 680",
+      "difficulty": "Medium–Hard",
+      "crossings": 2,
+      "clearanceOpenings": 2,
+      "initialAvailable": 13,
+      "pipes": [
+        {
+          "name": "Left upper outer wing",
+          "d": "M 260 242 C 174 92 44 72 35 163 C 25 255 118 324 260 348",
+          "opening": "start",
+          "pos": [
+            0.18,
+            0.5,
+            0.82
+          ],
+          "nuts": [
+            0,
+            4,
+            0
+          ],
+          "hidden": [
+            1
+          ],
+          "locks": [
+            {
+              "t": 0.34,
+              "count": 5
+            }
+          ],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Right upper outer wing",
+          "d": "M 360.0 242 C 446.0 92 576.0 72 585.0 163 C 595.0 255 502.0 324 360.0 348",
+          "opening": "start",
+          "pos": [
+            0.18,
+            0.5,
+            0.82
+          ],
+          "nuts": [
+            1,
+            0,
+            1
+          ],
+          "hidden": [
+            1
+          ],
+          "locks": [
+            {
+              "t": 0.34,
+              "count": 10
+            }
+          ],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Left lower outer wing",
+          "d": "M 254 398 C 133 344 43 380 52 484 C 60 586 160 645 260 490",
+          "opening": "start",
+          "pos": [
+            0.18,
+            0.5,
+            0.82
+          ],
+          "nuts": [
+            6,
+            4,
+            6
+          ],
+          "hidden": [
+            1
+          ],
+          "locks": [
+            {
+              "t": 0.34,
+              "count": 15
+            }
+          ],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Right lower outer wing",
+          "d": "M 366.0 398 C 487.0 344 577.0 380 568.0 484 C 560.0 586 460.0 645 360.0 490",
+          "opening": "start",
+          "pos": [
+            0.18,
+            0.5,
+            0.82
+          ],
+          "nuts": [
+            6,
+            6,
+            0
+          ],
+          "hidden": [
+            1
+          ],
+          "locks": [
+            {
+              "t": 0.34,
+              "count": 20
+            }
+          ],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Left upper long rib",
+          "d": "M 105 140 C 118 201 169 261 230 304",
+          "opening": "end",
+          "pos": [
+            0.48,
+            0.68,
+            0.89
+          ],
+          "nuts": [
+            2,
+            2,
+            2
+          ],
+          "hidden": [
+            0
+          ],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Right upper long rib",
+          "d": "M 515.0 140 C 502.0 201 451.0 261 390.0 304",
+          "opening": "end",
+          "pos": [
+            0.48,
+            0.68,
+            0.89
+          ],
+          "nuts": [
+            6,
+            1,
+            4
+          ],
+          "hidden": [
+            1
+          ],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Left upper cross rib",
+          "d": "M 76 178 Q 138 166 195 202",
+          "opening": "start",
+          "pos": [
+            0.18,
+            0.5,
+            0.82
+          ],
+          "nuts": [
+            0,
+            1,
+            1
+          ],
+          "hidden": [],
+          "locks": [],
+          "exit": [
+            0
+          ],
+          "exitEnd": [],
+          "path": [
+            [
+              4
+            ],
+            [
+              4
+            ],
+            [
+              4
+            ]
+          ],
+          "pathEnd": [
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Right upper cross rib",
+          "d": "M 544.0 178 Q 482.0 166 425.0 202",
+          "opening": "start",
+          "pos": [
+            0.18,
+            0.5,
+            0.82
+          ],
+          "nuts": [
+            2,
+            1,
+            2
+          ],
+          "hidden": [],
+          "locks": [],
+          "exit": [
+            1
+          ],
+          "exitEnd": [],
+          "path": [
+            [
+              5
+            ],
+            [
+              5
+            ],
+            [
+              5
+            ]
+          ],
+          "pathEnd": [
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Left lower inner rib",
+          "d": "M 103 441 C 157 425 210 458 190 521 Q 177 553 131 532",
+          "opening": "both",
+          "pos": [
+            0.18,
+            0.5,
+            0.82
+          ],
+          "nuts": [
+            4,
+            4,
+            6
+          ],
+          "hidden": [],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Right lower inner rib",
+          "d": "M 517.0 441 C 463.0 425 410.0 458 430.0 521 Q 443.0 553 489.0 532",
+          "opening": "both",
+          "pos": [
+            0.18,
+            0.5,
+            0.82
+          ],
+          "nuts": [
+            0,
+            6,
+            0
+          ],
+          "hidden": [],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Body",
+          "d": "M 310 232 L 310 627",
+          "opening": "end",
+          "pos": [
+            0.18,
+            0.5,
+            0.82
+          ],
+          "nuts": [
+            2,
+            2,
+            0
+          ],
+          "hidden": [],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Left antenna",
+          "d": "M 209 43 C 248 68 270 112 284 192",
+          "opening": "start",
+          "pos": [
+            0.18,
+            0.5,
+            0.82
+          ],
+          "nuts": [
+            6,
+            2,
+            2
+          ],
+          "hidden": [
+            1
+          ],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Right antenna",
+          "d": "M 411 43 C 372 68 350 112 336 192",
+          "opening": "start",
+          "pos": [
+            0.18,
+            0.5,
+            0.82
+          ],
+          "nuts": [
+            0,
+            6,
+            4
+          ],
+          "hidden": [
+            2
+          ],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            []
+          ]
+        }
+      ],
+      "queue": [
+        0,
+        2,
+        6,
+        4,
+        1,
+        0,
+        2,
+        6,
+        4,
+        1,
+        0,
+        2,
+        6
+      ],
+      "totalNuts": 39,
+      "colorCount": 5,
+      "hiddenCount": 8,
+      "lockCount": 4,
+      "solution": [
+        "1/1",
+        "5/3",
+        "5/2",
+        "5/1",
+        "3/1",
+        "4/1",
+        "9/3",
+        "1/2",
+        "1/3",
+        "6/3",
+        "7/1",
+        "2/1",
+        "6/2",
+        "7/2",
+        "2/2",
+        "3/2",
+        "10/1",
+        "10/3",
+        "3/3",
+        "6/1",
+        "10/2",
+        "9/1",
+        "9/2",
+        "2/3",
+        "8/1",
+        "7/3",
+        "4/2",
+        "11/3",
+        "11/2",
+        "11/1",
+        "8/2",
+        "4/3",
+        "13/1",
+        "8/3",
+        "12/1",
+        "12/2",
+        "12/3",
+        "13/2",
+        "13/3"
+      ],
+      "verifiedPeakBuffer": 4
+    },
+    {
+      "id": 25,
+      "name": "Rubber Duck V2",
+      "lesson": "Tap accessible nuts, fill matching boxes and enjoy a relaxing final puzzle. No Hidden Nuts or countdown locks.",
+      "viewBox": "0 0 820 760",
+      "difficulty": "Easy",
+      "crossings": 0,
+      "clearanceOpenings": 0,
+      "initialAvailable": 12,
+      "pipes": [
+        {
+          "name": "Rounded head",
+          "d": "M 425 285 C 255 260 260 65 420 55 C 540 45 595 138 550 223",
+          "opening": "both",
+          "pos": [
+            0.14,
+            0.38,
+            0.62,
+            0.86
+          ],
+          "nuts": [
+            6,
+            7,
+            2,
+            6
+          ],
+          "hidden": [],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Beak",
+          "d": "M 635 165 C 785 150 800 255 620 235",
+          "opening": "both",
+          "pos": [
+            0.14,
+            0.86
+          ],
+          "nuts": [
+            6,
+            2
+          ],
+          "hidden": [],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Back and tail",
+          "d": "M 330 302 C 247 397 145 370 83 290",
+          "opening": "both",
+          "pos": [
+            0.14,
+            0.5,
+            0.86
+          ],
+          "nuts": [
+            7,
+            2,
+            7
+          ],
+          "hidden": [],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Left body",
+          "d": "M 60 350 C 32 535 182 715 400 705",
+          "opening": "both",
+          "pos": [
+            0.14,
+            0.38,
+            0.62,
+            0.86
+          ],
+          "nuts": [
+            6,
+            7,
+            6,
+            1
+          ],
+          "hidden": [],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Right body",
+          "d": "M 463 705 C 670 680 772 508 675 363 C 635 316 580 302 550 284",
+          "opening": "start",
+          "pos": [
+            0.14,
+            0.38,
+            0.62,
+            0.86
+          ],
+          "nuts": [
+            7,
+            2,
+            1,
+            2
+          ],
+          "hidden": [],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Curved wing",
+          "d": "M 240 455 C 335 385 500 402 550 475 C 600 548 365 604 275 520",
+          "opening": "both",
+          "pos": [
+            0.14,
+            0.5,
+            0.86
+          ],
+          "nuts": [
+            2,
+            1,
+            7
+          ],
+          "hidden": [],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Eye",
+          "d": "M 430 118 Q 455 93 480 118",
+          "opening": "both",
+          "pos": [
+            0.5
+          ],
+          "nuts": [
+            6
+          ],
+          "hidden": [],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            []
+          ],
+          "pathEnd": [
+            []
+          ]
+        }
+      ],
+      "queue": [
+        6,
+        7,
+        2,
+        1,
+        6,
+        7,
+        2
+      ],
+      "totalNuts": 21,
+      "colorCount": 4,
+      "hiddenCount": 0,
+      "lockCount": 0,
+      "solution": [
+        "7/1",
+        "1/1",
+        "1/2",
+        "1/4",
+        "1/3",
+        "2/2",
+        "3/1",
+        "3/2",
+        "3/3",
+        "2/1",
+        "4/1",
+        "4/4",
+        "4/3",
+        "4/2",
+        "5/1",
+        "6/3",
+        "5/2",
+        "5/3",
+        "5/4",
+        "6/1",
+        "6/2"
+      ],
+      "verifiedPeakBuffer": 0
     },
     {
       "id": 26,
