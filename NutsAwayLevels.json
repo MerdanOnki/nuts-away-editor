@@ -2390,7 +2390,7 @@
           ]
         },
         {
-          "d": "M162 204 L162 326",
+          "d": "M162 214 L162 336",
           "opening": "both",
           "pos": [
             0.1844,
@@ -2423,7 +2423,7 @@
           ]
         },
         {
-          "d": "M410 220 A45 45 0 1 1 406.4 272",
+          "d": "M410 230 A45 45 0 1 1 406.4 282",
           "opening": "start",
           "pos": [
             0.1717,
@@ -2480,7 +2480,7 @@
           "cross": []
         },
         {
-          "d": "M236 113 Q310 69 384 113",
+          "d": "M236 103 Q310 59 384 103",
           "opening": "both",
           "pos": [
             0.2303,
@@ -2610,6 +2610,313 @@
     },
     {
       "id": 13,
+      "name": "Christmas Tree",
+      "lesson": "Clear the garlands and tree frame to open blocked paths. Hidden Nuts reveal only when their full rescue path is clear.",
+      "viewBox": "0 0 440 465",
+      "difficulty": "Medium",
+      "crossings": 6,
+      "clearanceOpenings": 3,
+      "initialAvailable": 3,
+      "pipes": [
+        {
+          "d": "M200 35 Q155 106 106 132 Q98 140 112 140 H145 Q108 195 65 218 Q55 226 70 226 H108 Q75 282 29 321 Q19 332 35 332 H152",
+          "opening": "both",
+          "pos": [
+            0.0521,
+            0.1498,
+            0.9
+          ],
+          "nuts": [
+            7,
+            5,
+            7
+          ],
+          "hidden": [
+            1
+          ],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            [
+              2,
+              3
+            ]
+          ],
+          "pathEnd": [
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              3
+            ],
+            []
+          ],
+          "cross": [
+            2,
+            3
+          ]
+        },
+        {
+          "d": "M240 35 Q285 106 334 132 Q342 140 328 140 H295 Q332 195 375 218 Q385 226 370 226 H332 Q365 282 411 321 Q421 332 405 332 H288",
+          "opening": "both",
+          "pos": [
+            0.0489,
+            0.1498,
+            0.8989
+          ],
+          "nuts": [
+            5,
+            7,
+            5
+          ],
+          "hidden": [
+            2
+          ],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [
+            5
+          ],
+          "path": [
+            [],
+            [],
+            [
+              2,
+              3
+            ]
+          ],
+          "pathEnd": [
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              3
+            ],
+            []
+          ],
+          "cross": [
+            2,
+            3
+          ]
+        },
+        {
+          "d": "M78 158 Q220 230 362 158",
+          "opening": "both",
+          "pos": [
+            0.2502,
+            0.399,
+            0.7507
+          ],
+          "nuts": [
+            6,
+            7,
+            1
+          ],
+          "hidden": [
+            1
+          ],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "pathEnd": [
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1
+            ]
+          ],
+          "cross": [
+            0,
+            1,
+            4
+          ]
+        },
+        {
+          "d": "M40 252 Q220 339 400 252",
+          "opening": "both",
+          "pos": [
+            0.24,
+            0.58,
+            0.76
+          ],
+          "nuts": [
+            1,
+            5,
+            6
+          ],
+          "hidden": [],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [
+              0
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "pathEnd": [
+            [
+              1,
+              4
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ],
+          "cross": [
+            0,
+            1,
+            4
+          ]
+        },
+        {
+          "d": "M220 100 V393",
+          "opening": "both",
+          "pos": [
+            0.4505,
+            0.5529,
+            0.86
+          ],
+          "nuts": [
+            7,
+            5,
+            1
+          ],
+          "hidden": [],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [
+            5
+          ],
+          "path": [
+            [
+              2
+            ],
+            [
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "pathEnd": [
+            [
+              3
+            ],
+            [
+              3
+            ],
+            []
+          ],
+          "cross": [
+            2,
+            3
+          ]
+        },
+        {
+          "d": "M166 355 V407 Q166 426 185 426 H255 Q274 426 274 407 V355",
+          "opening": "start",
+          "pos": [
+            0.1527,
+            0.5007,
+            0.8486
+          ],
+          "nuts": [
+            6,
+            7,
+            5
+          ],
+          "hidden": [],
+          "locks": [],
+          "exit": [
+            0
+          ],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            []
+          ],
+          "cross": []
+        }
+      ],
+      "queue": [
+        7,
+        5,
+        1,
+        6,
+        7,
+        5
+      ],
+      "totalNuts": 18,
+      "colorCount": 4,
+      "hiddenCount": 3,
+      "lockCount": 0,
+      "solution": [
+        "1/1",
+        "1/2",
+        "1/3",
+        "2/1",
+        "2/2",
+        "4/1",
+        "6/1",
+        "6/2",
+        "6/3",
+        "2/3",
+        "3/1",
+        "3/3",
+        "4/3",
+        "3/2",
+        "5/1",
+        "4/2",
+        "5/2",
+        "5/3"
+      ],
+      "verifiedPeakBuffer": 2
+    },
+    {
+      "id": 14,
       "name": "Alarm Clock",
       "lesson": "Clear the clock rings, bells, hands and feet. Eight Hidden Nuts reveal only when their full rescue paths are clear.",
       "viewBox": "0 0 620 630",
@@ -3057,313 +3364,6 @@
         "8/1"
       ],
       "verifiedPeakBuffer": 4
-    },
-    {
-      "id": 14,
-      "name": "Christmas Tree",
-      "lesson": "Clear the garlands and tree frame to open blocked paths. Hidden Nuts reveal only when their full rescue path is clear.",
-      "viewBox": "0 0 440 465",
-      "difficulty": "Medium",
-      "crossings": 6,
-      "clearanceOpenings": 3,
-      "initialAvailable": 3,
-      "pipes": [
-        {
-          "d": "M200 35 Q155 106 106 132 Q98 140 112 140 H145 Q108 195 65 218 Q55 226 70 226 H108 Q75 282 29 321 Q19 332 35 332 H152",
-          "opening": "both",
-          "pos": [
-            0.0521,
-            0.1498,
-            0.9
-          ],
-          "nuts": [
-            7,
-            5,
-            7
-          ],
-          "hidden": [
-            1
-          ],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            [],
-            [
-              2,
-              3
-            ]
-          ],
-          "pathEnd": [
-            [
-              2,
-              3
-            ],
-            [
-              2,
-              3
-            ],
-            []
-          ],
-          "cross": [
-            2,
-            3
-          ]
-        },
-        {
-          "d": "M240 35 Q285 106 334 132 Q342 140 328 140 H295 Q332 195 375 218 Q385 226 370 226 H332 Q365 282 411 321 Q421 332 405 332 H288",
-          "opening": "both",
-          "pos": [
-            0.0489,
-            0.1498,
-            0.8989
-          ],
-          "nuts": [
-            5,
-            7,
-            5
-          ],
-          "hidden": [
-            2
-          ],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [
-            5
-          ],
-          "path": [
-            [],
-            [],
-            [
-              2,
-              3
-            ]
-          ],
-          "pathEnd": [
-            [
-              2,
-              3
-            ],
-            [
-              2,
-              3
-            ],
-            []
-          ],
-          "cross": [
-            2,
-            3
-          ]
-        },
-        {
-          "d": "M78 158 Q220 230 362 158",
-          "opening": "both",
-          "pos": [
-            0.2502,
-            0.399,
-            0.7507
-          ],
-          "nuts": [
-            6,
-            7,
-            1
-          ],
-          "hidden": [
-            1
-          ],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [
-              0
-            ],
-            [
-              0
-            ],
-            [
-              0,
-              4
-            ]
-          ],
-          "pathEnd": [
-            [
-              1,
-              4
-            ],
-            [
-              1,
-              4
-            ],
-            [
-              1
-            ]
-          ],
-          "cross": [
-            0,
-            1,
-            4
-          ]
-        },
-        {
-          "d": "M40 252 Q220 339 400 252",
-          "opening": "both",
-          "pos": [
-            0.24,
-            0.58,
-            0.76
-          ],
-          "nuts": [
-            1,
-            5,
-            6
-          ],
-          "hidden": [],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [
-              0
-            ],
-            [
-              0,
-              4
-            ],
-            [
-              0,
-              4
-            ]
-          ],
-          "pathEnd": [
-            [
-              1,
-              4
-            ],
-            [
-              1
-            ],
-            [
-              1
-            ]
-          ],
-          "cross": [
-            0,
-            1,
-            4
-          ]
-        },
-        {
-          "d": "M220 100 V393",
-          "opening": "both",
-          "pos": [
-            0.4505,
-            0.5529,
-            0.86
-          ],
-          "nuts": [
-            7,
-            5,
-            1
-          ],
-          "hidden": [],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [
-            5
-          ],
-          "path": [
-            [
-              2
-            ],
-            [
-              2
-            ],
-            [
-              2,
-              3
-            ]
-          ],
-          "pathEnd": [
-            [
-              3
-            ],
-            [
-              3
-            ],
-            []
-          ],
-          "cross": [
-            2,
-            3
-          ]
-        },
-        {
-          "d": "M166 355 V407 Q166 426 185 426 H255 Q274 426 274 407 V355",
-          "opening": "start",
-          "pos": [
-            0.1527,
-            0.5007,
-            0.8486
-          ],
-          "nuts": [
-            6,
-            7,
-            5
-          ],
-          "hidden": [],
-          "locks": [],
-          "exit": [
-            0
-          ],
-          "exitEnd": [],
-          "path": [
-            [],
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            [],
-            []
-          ],
-          "cross": []
-        }
-      ],
-      "queue": [
-        7,
-        5,
-        1,
-        6,
-        7,
-        5
-      ],
-      "totalNuts": 18,
-      "colorCount": 4,
-      "hiddenCount": 3,
-      "lockCount": 0,
-      "solution": [
-        "1/1",
-        "1/2",
-        "1/3",
-        "2/1",
-        "2/2",
-        "4/1",
-        "6/1",
-        "6/2",
-        "6/3",
-        "2/3",
-        "3/1",
-        "3/3",
-        "4/3",
-        "3/2",
-        "5/1",
-        "4/2",
-        "5/2",
-        "5/3"
-      ],
-      "verifiedPeakBuffer": 2
     },
     {
       "id": 15,
