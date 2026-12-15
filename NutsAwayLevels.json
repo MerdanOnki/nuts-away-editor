@@ -4675,8 +4675,8 @@
         },
         {
           "name": "Lower tuning bar",
-          "d": "M85 275 L535 275",
-          "opening": "both",
+          "d": "M85 275 L515 275",
+          "opening": "start",
           "pos": [
             0.18,
             0.49,
@@ -4692,9 +4692,7 @@
           "exit": [
             0
           ],
-          "exitEnd": [
-            1
-          ],
+          "exitEnd": [],
           "path": [
             [],
             [],
