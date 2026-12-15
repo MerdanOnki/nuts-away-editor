@@ -4538,17 +4538,17 @@
       "difficulty": "Medium",
       "crossings": 2,
       "clearanceOpenings": 2,
-      "initialAvailable": 10,
+      "initialAvailable": 9,
       "pipes": [
         {
           "name": "Left cabinet",
           "d": "M 270 150 H 115 Q 55 150 55 210 V 465 Q 55 525 115 525 H 270",
           "opening": "both",
           "pos": [
-            0.13,
-            0.31,
-            0.5,
-            0.69,
+            0.0612,
+            0.1461,
+            0.4738,
+            0.6594,
             0.87
           ],
           "nuts": [
@@ -4594,10 +4594,10 @@
           "d": "M 350 150 H 505 Q 565 150 565 210 V 465 Q 565 525 505 525 H 350",
           "opening": "both",
           "pos": [
-            0.13,
-            0.31,
+            0.0829,
+            0.1915,
             0.5,
-            0.69,
+            0.6515,
             0.87
           ],
           "nuts": [
@@ -4681,7 +4681,7 @@
         },
         {
           "name": "Lower tuning bar",
-          "d": "M 94 275 H 526",
+          "d": "M85 275 L535 275",
           "opening": "both",
           "pos": [
             0.18,
@@ -4714,7 +4714,7 @@
         },
         {
           "name": "Left speaker arc",
-          "d": "M 160 299 C 53 299 53 485 160 485",
+          "d": "M160.7 315.2 C72.3 315.2 72.3 468.8 160.7 468.8",
           "opening": "start",
           "pos": [
             0.2,
@@ -4745,7 +4745,7 @@
         },
         {
           "name": "Right speaker arc",
-          "d": "M 220 299 C 327 299 327 485 220 485",
+          "d": "M214.3 315.2 C302.7 315.2 302.7 468.8 214.3 468.8",
           "opening": "start",
           "pos": [
             0.2,
@@ -4760,12 +4760,7 @@
           "hidden": [
             1
           ],
-          "locks": [
-            {
-              "t": 0.35,
-              "count": 5
-            }
-          ],
+          "locks": [],
           "exit": [],
           "exitEnd": [],
           "path": [
@@ -4867,14 +4862,19 @@
           "opening": "end",
           "pos": [
             0.28,
-            0.72
+            0.6362
           ],
           "nuts": [
             5,
             7
           ],
           "hidden": [],
-          "locks": [],
+          "locks": [
+            {
+              "t": 0.8587,
+              "count": 12
+            }
+          ],
           "exit": [],
           "exitEnd": [],
           "path": [
