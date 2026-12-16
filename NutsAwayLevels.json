@@ -6324,16 +6324,16 @@
       "difficulty": "Medium–Hard",
       "crossings": 0,
       "clearanceOpenings": 6,
-      "initialAvailable": 11,
+      "initialAvailable": 10,
       "pipes": [
         {
           "name": "Top crown",
           "d": "M105 29 L515 29",
           "opening": "start",
           "pos": [
-            0.16,
-            0.5,
-            0.84
+            0.161,
+            0.4646,
+            0.7646
           ],
           "nuts": [
             7,
@@ -6362,9 +6362,9 @@
           "d": "M 105 88 H 515",
           "opening": "both",
           "pos": [
-            0.16,
-            0.5,
-            0.84
+            0.3037,
+            0.6256,
+            0.9037
           ],
           "nuts": [
             3,
@@ -6521,9 +6521,9 @@
           "d": "M 105 652 H 515",
           "opening": "both",
           "pos": [
-            0.16,
-            0.5,
-            0.84
+            0.1427,
+            0.428,
+            0.7354
           ],
           "nuts": [
             5,
@@ -6550,9 +6550,9 @@
           "d": "M105 711 L515 711",
           "opening": "start",
           "pos": [
-            0.16,
-            0.5,
-            0.84
+            0.2817,
+            0.589,
+            0.8634
           ],
           "nuts": [
             7,
@@ -6578,8 +6578,8 @@
         },
         {
           "name": "Upper sand surface",
-          "d": "M230 235 Q310 203 390 235",
-          "opening": "start",
+          "d": "M230 240 Q310 208 390 240",
+          "opening": "both",
           "pos": [
             0.18,
             0.5,
@@ -6592,8 +6592,12 @@
           ],
           "hidden": [],
           "locks": [],
-          "exit": [],
-          "exitEnd": [],
+          "exit": [
+            2
+          ],
+          "exitEnd": [
+            3
+          ],
           "path": [
             [],
             [],
@@ -6639,7 +6643,7 @@
         {
           "name": "Lower sand mound",
           "d": "M230 495 Q310 527 390 495",
-          "opening": "end",
+          "opening": "both",
           "pos": [
             0.18,
             0.5,
@@ -6652,7 +6656,9 @@
           ],
           "hidden": [],
           "locks": [],
-          "exit": [],
+          "exit": [
+            4
+          ],
           "exitEnd": [
             5
           ],
