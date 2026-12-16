@@ -7903,331 +7903,10 @@
     },
     {
       "id": 25,
-      "name": "Rubber Duck V2",
-      "lesson": "Tap accessible nuts, fill matching boxes and enjoy a relaxing final puzzle. No Hidden Nuts or countdown locks.",
-      "viewBox": "0 0 820 760",
-      "difficulty": "Easy",
-      "crossings": 0,
-      "clearanceOpenings": 0,
-      "initialAvailable": 12,
-      "pipes": [
-        {
-          "name": "Rounded head",
-          "d": "M 425 285 C 255 260 260 65 420 55 C 540 45 595 138 550 223",
-          "opening": "both",
-          "pos": [
-            0.14,
-            0.38,
-            0.62,
-            0.86
-          ],
-          "nuts": [
-            6,
-            7,
-            2,
-            6
-          ],
-          "hidden": [],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            [],
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Beak",
-          "d": "M 635 165 C 785 150 800 255 620 235",
-          "opening": "both",
-          "pos": [
-            0.14,
-            0.86
-          ],
-          "nuts": [
-            6,
-            2
-          ],
-          "hidden": [],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Back and tail",
-          "d": "M 330 302 C 247 397 145 370 83 290",
-          "opening": "both",
-          "pos": [
-            0.14,
-            0.5,
-            0.86
-          ],
-          "nuts": [
-            7,
-            2,
-            7
-          ],
-          "hidden": [],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Left body",
-          "d": "M 60 350 C 32 535 182 715 400 705",
-          "opening": "both",
-          "pos": [
-            0.14,
-            0.38,
-            0.62,
-            0.86
-          ],
-          "nuts": [
-            6,
-            7,
-            6,
-            1
-          ],
-          "hidden": [],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            [],
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Right body",
-          "d": "M 463 705 C 670 680 772 508 675 363 C 635 316 580 302 550 284",
-          "opening": "start",
-          "pos": [
-            0.14,
-            0.38,
-            0.62,
-            0.86
-          ],
-          "nuts": [
-            7,
-            2,
-            1,
-            2
-          ],
-          "hidden": [],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            [],
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Curved wing",
-          "d": "M 240 455 C 335 385 500 402 550 475 C 600 548 365 604 275 520",
-          "opening": "both",
-          "pos": [
-            0.14,
-            0.5,
-            0.86
-          ],
-          "nuts": [
-            2,
-            1,
-            7
-          ],
-          "hidden": [],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            [],
-            []
-          ]
-        },
-        {
-          "name": "Eye",
-          "d": "M 430 118 Q 455 93 480 118",
-          "opening": "both",
-          "pos": [
-            0.5
-          ],
-          "nuts": [
-            6
-          ],
-          "hidden": [],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            []
-          ],
-          "pathEnd": [
-            []
-          ]
-        }
-      ],
-      "queue": [
-        6,
-        7,
-        2,
-        1,
-        6,
-        7,
-        2
-      ],
-      "totalNuts": 21,
-      "colorCount": 4,
-      "hiddenCount": 0,
-      "lockCount": 0,
-      "solution": [
-        "7/1",
-        "1/1",
-        "1/2",
-        "1/4",
-        "1/3",
-        "2/2",
-        "3/1",
-        "3/2",
-        "3/3",
-        "2/1",
-        "4/1",
-        "4/4",
-        "4/3",
-        "4/2",
-        "5/1",
-        "6/3",
-        "5/2",
-        "5/3",
-        "5/4",
-        "6/1",
-        "6/2"
-      ],
-      "verifiedPeakBuffer": 0
-    },
-    {
-      "id": 26,
-      "name": "New Level",
-      "lesson": "",
-      "viewBox": "0 0 620 630",
-      "initialAvailable": 1,
-      "pipes": [
-        {
-          "d": "M290 335 L290 205",
-          "opening": "start",
-          "pos": [
-            0.3346,
-            0.6808
-          ],
-          "nuts": [
-            6,
-            6
-          ],
-          "hidden": [
-            1
-          ],
-          "locks": [],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            [],
-            []
-          ],
-          "pathEnd": [
-            [],
-            []
-          ]
-        },
-        {
-          "d": "M380 300 L550 300",
-          "opening": "start",
-          "pos": [
-            0.7588
-          ],
-          "nuts": [
-            6
-          ],
-          "hidden": [],
-          "locks": [
-            {
-              "t": 0.3618,
-              "count": 3
-            }
-          ],
-          "exit": [],
-          "exitEnd": [],
-          "path": [
-            []
-          ],
-          "pathEnd": [
-            []
-          ]
-        }
-      ],
-      "queue": [
-        6
-      ],
-      "totalNuts": 3,
-      "colorCount": 1,
-      "hiddenCount": 1,
-      "lockCount": 1,
-      "solution": [],
-      "verifiedPeakBuffer": 0
-    },
-    {
-      "id": 27,
       "name": "Trophy Cup",
       "lesson": "Clear the layered trophy cup. Plan ahead for hidden colors and three simultaneous countdown locks.",
       "viewBox": "0 0 820 910",
-      "difficulty": "Hard",
+      "difficulty": "Super Hard",
       "crossings": 4,
       "clearanceOpenings": 4,
       "initialAvailable": 12,
@@ -8847,6 +8526,258 @@
         "13/3"
       ],
       "verifiedPeakBuffer": 4
+    },
+    {
+      "id": 26,
+      "name": "Rubber Duck V2",
+      "lesson": "Tap accessible nuts, fill matching boxes and enjoy a relaxing final puzzle. No Hidden Nuts or countdown locks.",
+      "viewBox": "0 0 820 760",
+      "difficulty": "Easy",
+      "crossings": 0,
+      "clearanceOpenings": 0,
+      "initialAvailable": 12,
+      "pipes": [
+        {
+          "name": "Rounded head",
+          "d": "M 425 285 C 255 260 260 65 420 55 C 540 45 595 138 550 223",
+          "opening": "both",
+          "pos": [
+            0.14,
+            0.38,
+            0.62,
+            0.86
+          ],
+          "nuts": [
+            6,
+            7,
+            2,
+            6
+          ],
+          "hidden": [],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Beak",
+          "d": "M 635 165 C 785 150 800 255 620 235",
+          "opening": "both",
+          "pos": [
+            0.14,
+            0.86
+          ],
+          "nuts": [
+            6,
+            2
+          ],
+          "hidden": [],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Back and tail",
+          "d": "M 330 302 C 247 397 145 370 83 290",
+          "opening": "both",
+          "pos": [
+            0.14,
+            0.5,
+            0.86
+          ],
+          "nuts": [
+            7,
+            2,
+            7
+          ],
+          "hidden": [],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Left body",
+          "d": "M 60 350 C 32 535 182 715 400 705",
+          "opening": "both",
+          "pos": [
+            0.14,
+            0.38,
+            0.62,
+            0.86
+          ],
+          "nuts": [
+            6,
+            7,
+            6,
+            1
+          ],
+          "hidden": [],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Right body",
+          "d": "M 463 705 C 670 680 772 508 675 363 C 635 316 580 302 550 284",
+          "opening": "start",
+          "pos": [
+            0.14,
+            0.38,
+            0.62,
+            0.86
+          ],
+          "nuts": [
+            7,
+            2,
+            1,
+            2
+          ],
+          "hidden": [],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Curved wing",
+          "d": "M 240 455 C 335 385 500 402 550 475 C 600 548 365 604 275 520",
+          "opening": "both",
+          "pos": [
+            0.14,
+            0.5,
+            0.86
+          ],
+          "nuts": [
+            2,
+            1,
+            7
+          ],
+          "hidden": [],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            [],
+            [],
+            []
+          ],
+          "pathEnd": [
+            [],
+            [],
+            []
+          ]
+        },
+        {
+          "name": "Eye",
+          "d": "M 430 118 Q 455 93 480 118",
+          "opening": "both",
+          "pos": [
+            0.5
+          ],
+          "nuts": [
+            6
+          ],
+          "hidden": [],
+          "locks": [],
+          "exit": [],
+          "exitEnd": [],
+          "path": [
+            []
+          ],
+          "pathEnd": [
+            []
+          ]
+        }
+      ],
+      "queue": [
+        6,
+        7,
+        2,
+        1,
+        6,
+        7,
+        2
+      ],
+      "totalNuts": 21,
+      "colorCount": 4,
+      "hiddenCount": 0,
+      "lockCount": 0,
+      "solution": [
+        "7/1",
+        "1/1",
+        "1/2",
+        "1/4",
+        "1/3",
+        "2/2",
+        "3/1",
+        "3/2",
+        "3/3",
+        "2/1",
+        "4/1",
+        "4/4",
+        "4/3",
+        "4/2",
+        "5/1",
+        "6/3",
+        "5/2",
+        "5/3",
+        "5/4",
+        "6/1",
+        "6/2"
+      ],
+      "verifiedPeakBuffer": 0
     }
   ]
 }
