@@ -6324,7 +6324,7 @@
       "difficulty": "Medium–Hard",
       "crossings": 0,
       "clearanceOpenings": 6,
-      "initialAvailable": 10,
+      "initialAvailable": 11,
       "pipes": [
         {
           "name": "Top crown",
@@ -6343,12 +6343,7 @@
           "hidden": [
             1
           ],
-          "locks": [
-            {
-              "t": 0.33,
-              "count": 5
-            }
-          ],
+          "locks": [],
           "exit": [],
           "exitEnd": [],
           "path": [
@@ -6474,12 +6469,7 @@
           "hidden": [
             1
           ],
-          "locks": [
-            {
-              "t": 0.23,
-              "count": 10
-            }
-          ],
+          "locks": [],
           "exit": [
             6
           ],
@@ -6572,12 +6562,7 @@
           "hidden": [
             1
           ],
-          "locks": [
-            {
-              "t": 0.33,
-              "count": 15
-            }
-          ],
+          "locks": [],
           "exit": [],
           "exitEnd": [],
           "path": [
@@ -6593,7 +6578,7 @@
         },
         {
           "name": "Upper sand surface",
-          "d": "M 230 263 Q 310 295 390 263",
+          "d": "M230 263 Q310 295 390 263",
           "opening": "start",
           "pos": [
             0.18,
@@ -6624,7 +6609,7 @@
         },
         {
           "name": "Upper sand ripple",
-          "d": "M 190 205 Q 310 245 430 205",
+          "d": "M190 155 Q310 195 430 155",
           "opening": "both",
           "pos": [
             0.18,
@@ -6655,7 +6640,7 @@
         },
         {
           "name": "Lower sand mound",
-          "d": "M 230 477 Q 310 445 390 477",
+          "d": "M230 482 Q310 450 390 482",
           "opening": "end",
           "pos": [
             0.18,
@@ -6670,9 +6655,7 @@
           "hidden": [],
           "locks": [],
           "exit": [],
-          "exitEnd": [
-            5
-          ],
+          "exitEnd": [],
           "path": [
             [],
             [],
@@ -6686,7 +6669,7 @@
         },
         {
           "name": "Lower sand ripple",
-          "d": "M 190 535 Q 310 495 430 535",
+          "d": "M190 580 Q310 540 430 580",
           "opening": "both",
           "pos": [
             0.18,
@@ -6733,7 +6716,7 @@
       "totalNuts": 36,
       "colorCount": 5,
       "hiddenCount": 7,
-      "lockCount": 3,
+      "lockCount": 0,
       "solution": [
         "1/1",
         "2/1",
