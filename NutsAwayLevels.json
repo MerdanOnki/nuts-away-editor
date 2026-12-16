@@ -7369,7 +7369,7 @@
       "difficulty": "Hard",
       "crossings": 2,
       "clearanceOpenings": 2,
-      "initialAvailable": 9,
+      "initialAvailable": 10,
       "pipes": [
         {
           "name": "Left outer petal",
@@ -7377,10 +7377,10 @@
           "opening": "end",
           "pos": [
             0.12,
-            0.2617,
-            0.4122,
-            0.5746,
-            0.71
+            0.3069,
+            0.4874,
+            0.6558,
+            0.9025
           ],
           "nuts": [
             2,
@@ -7393,12 +7393,7 @@
             0,
             1
           ],
-          "locks": [
-            {
-              "t": 0.8935,
-              "count": 21
-            }
-          ],
+          "locks": [],
           "exit": [],
           "exitEnd": [],
           "path": [
@@ -7461,9 +7456,9 @@
           "opening": "end",
           "pos": [
             0.12,
-            0.3733,
-            0.6267,
-            0.88
+            0.3232,
+            0.5194,
+            0.8826
           ],
           "nuts": [
             7,
@@ -7474,7 +7469,12 @@
           "hidden": [
             0
           ],
-          "locks": [],
+          "locks": [
+            {
+              "t": 0.7082,
+              "count": 21
+            }
+          ],
           "exit": [],
           "exitEnd": [],
           "path": [
