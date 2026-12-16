@@ -6328,7 +6328,7 @@
       "pipes": [
         {
           "name": "Top crown",
-          "d": "M 105 34 H 515",
+          "d": "M105 29 L515 29",
           "opening": "start",
           "pos": [
             0.16,
@@ -6547,7 +6547,7 @@
         },
         {
           "name": "Bottom crown",
-          "d": "M 105 706 H 515",
+          "d": "M105 711 L515 711",
           "opening": "start",
           "pos": [
             0.16,
@@ -6578,7 +6578,7 @@
         },
         {
           "name": "Upper sand surface",
-          "d": "M230 263 Q310 295 390 263",
+          "d": "M230 235 Q310 203 390 235",
           "opening": "start",
           "pos": [
             0.18,
@@ -6592,9 +6592,7 @@
           ],
           "hidden": [],
           "locks": [],
-          "exit": [
-            2
-          ],
+          "exit": [],
           "exitEnd": [],
           "path": [
             [],
@@ -6609,7 +6607,7 @@
         },
         {
           "name": "Upper sand ripple",
-          "d": "M190 155 Q310 195 430 155",
+          "d": "M190 140 Q310 180 430 140",
           "opening": "both",
           "pos": [
             0.18,
@@ -6640,7 +6638,7 @@
         },
         {
           "name": "Lower sand mound",
-          "d": "M230 482 Q310 450 390 482",
+          "d": "M230 495 Q310 527 390 495",
           "opening": "end",
           "pos": [
             0.18,
@@ -6655,7 +6653,9 @@
           "hidden": [],
           "locks": [],
           "exit": [],
-          "exitEnd": [],
+          "exitEnd": [
+            5
+          ],
           "path": [
             [],
             [],
@@ -6669,7 +6669,7 @@
         },
         {
           "name": "Lower sand ripple",
-          "d": "M190 580 Q310 540 430 580",
+          "d": "M190 590 Q310 550 430 590",
           "opening": "both",
           "pos": [
             0.18,
