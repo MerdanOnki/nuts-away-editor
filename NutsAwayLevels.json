@@ -7079,7 +7079,7 @@
         },
         {
           "name": "East spoke",
-          "d": "M795 410 L495 410",
+          "d": "M805 410 L505 410",
           "opening": "start",
           "pos": [
             0.1,
@@ -7221,7 +7221,7 @@
         },
         {
           "name": "West spoke",
-          "d": "M25 410 L325 410",
+          "d": "M15 410 L315 410",
           "opening": "start",
           "pos": [
             0.1,
