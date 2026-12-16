@@ -6324,7 +6324,7 @@
       "difficulty": "Medium–Hard",
       "crossings": 0,
       "clearanceOpenings": 6,
-      "initialAvailable": 10,
+      "initialAvailable": 8,
       "pipes": [
         {
           "name": "Top crown",
@@ -6360,7 +6360,7 @@
         {
           "name": "Top rail",
           "d": "M 105 88 H 515",
-          "opening": "both",
+          "opening": "end",
           "pos": [
             0.3037,
             0.6256,
@@ -6518,8 +6518,8 @@
         },
         {
           "name": "Bottom rail",
-          "d": "M 105 652 H 515",
-          "opening": "both",
+          "d": "M105 652 L515 652",
+          "opening": "end",
           "pos": [
             0.1427,
             0.428,
